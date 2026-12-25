@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { hasSpeechServer } from "@/lib/speechServer";
 
-export const metadata: Metadata = { title: "Terms of use" };
+export const metadata: Metadata = { title: "Terms of use", description: "The rules for using the app: your account, AI feedback, fair use, Premium and your content." };
 
 const link = (href: string, text: string) => <a href={href} className="underline">{text}</a>;
 

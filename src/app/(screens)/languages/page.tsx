@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { LanguagesIndex } from "@/components/site/LanguagePage";
+import { COURSES, courseName } from "@/lib/course";
+
+const names = new Intl.ListFormat("en-GB", { type: "disjunction" }).format(COURSES.map((c) => courseName(c.meta)));
 
 export const metadata: Metadata = {
-  title: "Languages",
-  description: "Learn to speak Spanish, French, Italian and more, from your first hello to everyday conversations.",
+  title: `Learn a language by speaking: ${COURSES.length} free courses`,
+  description: `Learn ${names} by speaking, from A1 to A2. Free to start.`,
 };
 
 export default function Page() {

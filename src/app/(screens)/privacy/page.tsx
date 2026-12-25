@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { hasSpeechServer } from "@/lib/speechServer";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = { title: "Privacy policy", description: "What we store about you, who handles your voice and words, and how to download or delete it all." };
 
 // Keep this in step with the code: each claim below matches what the app does (see the file named in comments).
 export default function Page() {

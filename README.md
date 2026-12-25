@@ -72,6 +72,12 @@ allow Node through the firewall the first time it asks.
 to any URL, e.g. `/course?theme=dark&lang=pt`. It applies to that
 visit only and doesn't change your saved choice.
 
+**Search engines and shared links:** [`src/lib/site.ts`](src/lib/site.ts) lists
+the pages meant to be found (they go in the sitemap); every other page is an app
+screen, kept out of results in `next.config.ts`. A new page must go in one of the
+two, or `tests/site.test.ts` fails. Set `NEXT_PUBLIC_APP_URL` to the live address
+(on Vercel it defaults to the project's own domain).
+
 ## The app: Voquilo
 
 The app is called **Voquilo**. The design system is

@@ -74,7 +74,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(Promise.all([
     self.registration.showNotification(text(data.title, "Time for Spanish!"), {
       body: text(data.body, "Your next lesson is ready."),
-      icon: "/icons/icon.svg",
+      icon: "/icons/icon-192.png",
       tag: "daily-reminder", // a newer reminder replaces an unread one
       data: { url },
     }),

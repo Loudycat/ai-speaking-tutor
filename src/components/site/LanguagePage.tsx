@@ -5,7 +5,7 @@ import { HERO_BUTTON } from "@/components/home/HomeHero";
 import { ClayIcon, type ClayIconName } from "@/components/ui/ClayIcon";
 import { FlagTile } from "@/components/learn/FlagTile";
 import { cx } from "@/lib/cx";
-import { COURSES, comingSoon, getCourse, type CourseId } from "@/lib/course";
+import { COURSES, comingSoon, courseName, firstPhrase, firstWord, getCourse, type CourseId } from "@/lib/course";
 import { band, bandTitle, Block, card, Cta, PageHero, SectionHead, SiteShell, wrap } from "./Site";
 
 /*
@@ -23,18 +23,16 @@ const unitParts: [ClayIconName, string, string][] = [
   ["check", "A guide", "The grammar and sounds behind the phrases, explained in plain English."],
 ];
 
-const firstPhrase = (example: string) => example.split(/[.!?]\s/)[0].replace(/[.!?]$/, "");
-
 export function LanguagePage({ id }: { id: CourseId }) {
   const course = getCourse(id);
   const { meta, units } = course;
   const a1 = A1_UNITS[id] ?? 13;
-  const hello = firstPhrase(units[0].example);
+  const hello = firstWord(course);
 
   return (
     <SiteShell>
-      <PageHero title={`Learn ${meta.language} by speaking,`} accent="all the way to A2." kind="maya" mood="talk"
-        text={`The ${meta.language} of ${meta.variety}, from your first “${hello}” to everyday conversations. Short lessons you say out loud, with friendly characters.`}>
+      <PageHero title={`Learn ${courseName(meta)} by speaking,`} accent="all the way to A2." kind="maya" mood="talk"
+        text={`${meta.fullName ?? `The ${meta.language} of ${meta.variety}`}, from your first “${hello}” to everyday conversations. Short lessons you say out loud, with friendly characters.`}>
         <Link href="/onboarding" className={cx(HERO_BUTTON, "bg-[#ffffff] text-accent-ink")}>Start free</Link>
         <a href="#units" className={cx(HERO_BUTTON, "bg-[rgb(255_255_255/0.14)] text-[#ffffff]")}>See the units</a>
       </PageHero>

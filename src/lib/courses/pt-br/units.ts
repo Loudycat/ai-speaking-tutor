@@ -12,6 +12,7 @@ import type { CourseMeta, Unit } from "@/lib/course/types";
 export const meta: CourseMeta = {
   id: "pt-br",
   language: "Portuguese (Brazil)",
+  fullName: "Brazilian Portuguese",
   ownName: "Português do Brasil",
   forSpeakers: "English",
   level: "A1",

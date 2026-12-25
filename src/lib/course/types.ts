@@ -15,6 +15,8 @@ export type CourseMeta = {
   id: CourseId;
   /** "Spanish" */
   language: string;
+  /** What people call it, and search for, when `language` is a label: "Brazilian Portuguese" for "Portuguese (Brazil)". */
+  fullName?: string;
   /** The language's own name: "Español" */
   ownName: string;
   /** Who the course is for: "English" (speakers). */
