@@ -8,3 +8,9 @@ export function clipKey(text: string): string {
   const question = /\?\s*$/.test(text) ? "?" : "";
   return text.toLowerCase().replace(/[¿?¡!.,;:"“”«»…]/g, "").replace(/\s+/g, " ").trim() + question;
 }
+
+/** A line's recording in a list of them. Match cards and tapped words drop the question marks: they fall back to the question's recording. */
+export function findClip<T>(lines: Record<string, T> | undefined, text: string): T | undefined {
+  const k = clipKey(text);
+  return lines?.[k] ?? lines?.[k.endsWith("?") ? k.slice(0, -1) : `${k}?`];
+}

@@ -1,5 +1,5 @@
 import type { BuddyKind } from "@/components/buddy/Buddy";
-import { clipKey } from "@/lib/audioKey";
+import { findClip } from "@/lib/audioKey";
 import { getCourse, type CourseId } from "@/lib/course";
 import { activeCourseId, onCourseChange } from "@/lib/courseStore";
 import { spokenText } from "@/lib/textNorm";
@@ -51,11 +51,8 @@ const audioDir = (c: CourseId) => `/audio/${c}/`;
 const PITCH: Record<BuddyKind, number> = { maya: 1, pip: 0.7, sunny: 1.4, momo: 1.15 };
 
 function clipFor(text: string, slow: boolean, who: BuddyKind): { file: string; rate: number } | null {
-  const k = clipKey(text);
-  // Match cards and tapped words drop the question marks: fall back to the question's recording.
-  const find = (lines?: Lines) => lines?.[k] ?? lines?.[k.endsWith("?") ? k.slice(0, -1) : `${k}?`];
   const manifest = manifestOf(activeCourseId());
-  const entry = find(manifest.cast?.[who]) ?? find(manifest.clips);
+  const entry = findClip(manifest.cast?.[who], text) ?? findClip(manifest.clips, text);
   if (!entry) return null;
   const [normal, slowed] = entry;
   // A missing speed borrows the other recording; a normal one is slowed down by the player.

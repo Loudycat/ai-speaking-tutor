@@ -17,6 +17,10 @@
    "280b9ce51fad",
    "edf0e1285e22"
   ],
+  "a amiga": [
+   null,
+   "cdadbc412fa7"
+  ],
   "a banana": [
    "521bc75808d0",
    "a9cac7a44617"
@@ -65,6 +69,10 @@
    "6d7d6a1f6616",
    "c970c3b23d2a"
   ],
+  "a casa tem uma mesa rosa": [
+   "8932fe571e0e",
+   "64e8ae4ef0ec"
+  ],
   "a cebola": [
    "d5a015df18da",
    "5ee8b66dd004"
@@ -76,6 +84,10 @@
   "a chave do quarto por favor": [
    "d9025d2e92e8",
    "939510dbd80e"
+  ],
+  "a coisa": [
+   null,
+   "e5c53012bd87"
   ],
   "a conta por favor": [
    "905557da9d69",
@@ -169,9 +181,17 @@
    "3a179938a142",
    "669a8914af35"
   ],
+  "a minha avó faz café": [
+   "cd822aff5608",
+   "ce18ca2b1f5d"
+  ],
   "a minha família": [
    "d1ad540edb3a",
    "3cb21216181a"
+  ],
+  "a minha filha toma banho": [
+   "23226bff3a24",
+   "67c6882614fb"
   ],
   "a minha irmã": [
    "5dc7cc512948",
@@ -184,6 +204,14 @@
   "a minha irmã tem dez anos": [
    "352826e37b3e",
    "169be90fbcb4"
+  ],
+  "a minha mãe vive lá": [
+   "d2daa1503c52",
+   "ac5ee33c1ff8"
+  ],
+  "a mulher assa o pão": [
+   "c30979fb1091",
+   "1dc169774665"
   ],
   "a música": [
    "26667cfe5b50",
@@ -200,6 +228,10 @@
   "à noite janto e vejo televisão deito-me às onze": [
    "d43acec05011",
    "a65bad444afe"
+  ],
+  "a palavra": [
+   null,
+   "508a5086da84"
   ],
   "a pé": [
    "a1e4c9c27886",
@@ -249,6 +281,10 @@
    "6c8ff90743d6",
    "1aa39605b97b"
   ],
+  "a que horas sai o comboio?": [
+   "3f779c7dffc4",
+   "404d9f7a736d"
+  ],
   "a que horas te deitas": [
    "e2778c2d9153",
    null
@@ -260,6 +296,14 @@
   "a que horas?": [
    "00fd27524a99",
    "d307b605a81a"
+  ],
+  "a reserva": [
+   null,
+   "944cd18594e7"
+  ],
+  "a rua é perto do rio": [
+   "f69d999edebf",
+   "8b11ff65b8c6"
   ],
   "a sala": [
    "26a5a6d57cf2",
@@ -345,6 +389,10 @@
    "e0ef9f280c7d",
    null
   ],
+  "acho que": [
+   null,
+   "a870041387a0"
+  ],
   "acho que a minha cidade é bonita": [
    "b8c0fb749dfc",
    "e2b88454dd0c"
@@ -379,7 +427,7 @@
   ],
   "acordei": [
    "4998f50e6832",
-   null
+   "94b461af29d5"
   ],
   "acordo": [
    "8082b017f964",
@@ -531,7 +579,7 @@
   ],
   "almocei": [
    "4de37501ec19",
-   null
+   "3439aa8c2256"
   ],
   "almocei ao meio-dia": [
    "3cf4c6f8d620",
@@ -547,11 +595,11 @@
   ],
   "alta": [
    "09fc9ec1c9da",
-   null
+   "7f1c3d93c260"
   ],
   "amanhã": [
    "e59ad6b91b2d",
-   null
+   "6137ad23938a"
   ],
   "amanhã é sábado": [
    "cbbadb995bf4",
@@ -587,7 +635,7 @@
   ],
   "aniversário": [
    "32c5d109f573",
-   null
+   "3351864fbc17"
   ],
   "ano": [
    "75e5d85a4a02",
@@ -599,7 +647,7 @@
   ],
   "antes": [
    "36ed1ffd2a5e",
-   null
+   "2e652645b866"
   ],
   "antes era tímida": [
    "98b8d7b9bff0",
@@ -781,6 +829,14 @@
    "54a253ac93e3",
    "34b50fcf3bbd"
   ],
+  "asa": [
+   "cb2896266f5d",
+   "0f713e048603"
+  ],
+  "assa": [
+   "a48c0e647c07",
+   "e714d7478440"
+  ],
   "até": [
    "a120d01129ea",
    null
@@ -803,7 +859,7 @@
   ],
   "atravessa": [
    "fed1133c41db",
-   null
+   "a6480f93b0c6"
   ],
   "atravessa a rua": [
    "f2b0d1aa76d4",
@@ -823,11 +879,19 @@
   ],
   "avião": [
    "aaa82074976c",
-   null
+   "633ca86b4904"
+  ],
+  "aviões": [
+   "a18db81f18bd",
+   "d48c37d742ea"
   ],
   "avó": [
    "c4379ada5be6",
-   null
+   "1bb8466c1363"
+  ],
+  "avô": [
+   "ad6e9cc46446",
+   "299b0f44f2fa"
   ],
   "avós": [
    "461fba45a899",
@@ -851,7 +915,7 @@
   ],
   "banho": [
    "a8a86d7b9482",
-   null
+   "244640512716"
   ],
   "barata": [
    "49f7ad5b5f7b",
@@ -871,7 +935,7 @@
   ],
   "bebe": [
    "3216b2cfede8",
-   null
+   "aafbac3e20e1"
   ],
   "bebe mais água": [
    "b1761ad932c6",
@@ -1035,7 +1099,7 @@
   ],
   "bom": [
    "fabfd04c609c",
-   null
+   "c6486ab90cc8"
   ],
   "bom dia": [
    "191d647b612c",
@@ -1119,7 +1183,7 @@
   ],
   "brincava": [
    "9149da989577",
-   null
+   "1f2d2c0548c7"
   ],
   "brincava na rua": [
    "9cb22f25cb34",
@@ -1141,9 +1205,13 @@
    "944157393274",
    null
   ],
+  "caça": [
+   "f96e6d41a38e",
+   "f416fc612bc2"
+  ],
   "café": [
    "65651972c32e",
-   null
+   "bee9a8534985"
   ],
   "calças": [
    "43487832cd0d",
@@ -1163,7 +1231,7 @@
   ],
   "cansada": [
    "60cc9228983f",
-   null
+   "259f06d97058"
   ],
   "cansado": [
    "99c0e8de5c7d",
@@ -1179,7 +1247,11 @@
   ],
   "caro": [
    "4328fe9f1522",
-   null
+   "ff7e0a354e21"
+  ],
+  "carro": [
+   "44b99a82e969",
+   "7b89faed2bb2"
   ],
   "carta": [
    "71848316b1e1",
@@ -1187,15 +1259,15 @@
   ],
   "cartão": [
    "bd114244b9db",
-   null
+   "d58cf4e5af29"
   ],
   "casa": [
    "9e00f65d7929",
-   null
+   "1d23287e67da"
   ],
   "casaco": [
    "7ce56e93e78b",
-   null
+   "31c5a91f6c50"
   ],
   "castanhos": [
    "e9dddcda7818",
@@ -1233,9 +1305,13 @@
    "119ad6efd7bf",
    null
   ],
+  "chame uma ambulância": [
+   "666a41737e71",
+   "9b118ff5c250"
+  ],
   "chamo-me": [
    "042ccc402e0c",
-   null
+   "cd5bde9c031e"
   ],
   "chamo-me marta": [
    "a1391f8d9b3b",
@@ -1307,7 +1383,7 @@
   ],
   "cinema": [
    "56a3082548bd",
-   null
+   "f9abd945cb91"
   ],
   "cinquenta": [
    "7b2c4e50b7ca",
@@ -1399,7 +1475,7 @@
   ],
   "combinado": [
    "383d77b9b51f",
-   null
+   "5bd35ccdf678"
   ],
   "combinado até amanhã": [
    "e5e4ca17c0f6",
@@ -1452,6 +1528,10 @@
   "como": [
    "d1417b72579e",
    null
+  ],
+  "como chego ao centro?": [
+   "5f5e9efe2491",
+   "cbbf06e402e2"
   ],
   "como é a tua amiga": [
    "51d3068b69c7",
@@ -1609,13 +1689,17 @@
    "6627d7471dc3",
    "599a6ea680cf"
   ],
+  "companhia": [
+   "00521bc28f2e",
+   "47966d074a07"
+  ],
   "comprido": [
    "e11e651f517e",
    null
   ],
   "comprimido": [
    "d12902108c81",
-   null
+   "6072dac81e2b"
   ],
   "concordo": [
    "3bea5577ce0b",
@@ -1639,7 +1723,7 @@
   ],
   "condomínio": [
    "99caccc09fa6",
-   null
+   "601fb101b768"
   ],
   "constipada": [
    "17864cd6a583",
@@ -1651,11 +1735,11 @@
   ],
   "consulta": [
    "d1e9d3ef3bb3",
-   null
+   "ed25444d2179"
   ],
   "conta": [
    "f89ebe7ea867",
-   null
+   "8cd2fe3e9ef0"
   ],
   "contigo": [
    "ceb09b021d3d",
@@ -1669,9 +1753,13 @@
    "76e1b99107a5",
    null
   ],
+  "coração": [
+   "2b6e60982177",
+   "d0ff15a95936"
+  ],
   "correr": [
    "a73f13e9fe95",
-   null
+   "0f937f8b8c05"
   ],
   "correu": [
    "44a3e17ce18c",
@@ -1733,6 +1821,10 @@
    "6d8f610d7e07",
    null
   ],
+  "de nada": [
+   "04085c98bce0",
+   "ef99c3a091c9"
+  ],
   "de onde é o senhor?": [
    "cdadc288f4ca",
    "1b5ff24b04d2"
@@ -1744,6 +1836,10 @@
   "de onde és?": [
    "9544a049f1f4",
    "cc7ff69522bd"
+  ],
+  "de que linha?": [
+   "6c1cdc8557ad",
+   "c0a495994ab2"
   ],
   "debaixo": [
    "0f8e51d8133b",
@@ -1759,7 +1855,7 @@
   ],
   "deito-me": [
    "35d7b86e10cc",
-   null
+   "3a30fa93be10"
   ],
   "deito-me às onze": [
    "008757f9984d",
@@ -1831,7 +1927,7 @@
   ],
   "desculpe": [
    "a685cd25aa94",
-   null
+   "2c9f9718e184"
   ],
   "desculpe não percebi pode repetir por favor?": [
    "3e5629740da6",
@@ -1843,7 +1939,7 @@
   ],
   "desde": [
    "dbf839cae4b8",
-   null
+   "b2e471f04faa"
   ],
   "desde quando": [
    "bc579b617c79",
@@ -1875,7 +1971,7 @@
   ],
   "devias": [
    "3d99b6a879d6",
-   null
+   "355fad1e7fe3"
   ],
   "devias dormir mais": [
    "5db2885fe12f",
@@ -1919,11 +2015,11 @@
   ],
   "direita": [
    "2c7a493d9fa3",
-   null
+   "d6a93fc97547"
   ],
   "divertido": [
    "c7368135e05a",
-   null
+   "0bb7468aa9d4"
   ],
   "diz": [
    "0d79a097e47d",
@@ -1975,7 +2071,7 @@
   ],
   "dois": [
    "4cb57bd35372",
-   null
+   "0b277063f761"
   ],
   "dois euros e cinquenta": [
    "0c7357ace35e",
@@ -2213,6 +2309,10 @@
    "251aebdda4c5",
    "e72fc98724f4"
   ],
+  "ela lava as mãos": [
+   "dea290becd55",
+   "dd10732493c8"
+  ],
   "ela não está de momento": [
    "4beab76bd74a",
    "1b9e8210dc76"
@@ -2232,6 +2332,10 @@
   "ela tem olhos castanhos": [
    "8538c584f66f",
    "c40b4ee81027"
+  ],
+  "ela tem os olhos castanhos": [
+   "33dbc0c878ff",
+   "8722d93e8a3c"
   ],
   "ela trabalha num hospital": [
    "b3bf2fc28344",
@@ -2343,7 +2447,7 @@
   ],
   "ementa": [
    "41ef3fde9c2d",
-   null
+   "f310b9d56b48"
   ],
   "emprego": [
    "570318e1ef87",
@@ -2423,7 +2527,7 @@
   ],
   "era": [
    "b12dcdd9e846",
-   null
+   "311c0515da12"
   ],
   "era muito divertido": [
    "6e065e3484c1",
@@ -2587,7 +2691,7 @@
   ],
   "estação": [
    "0f4cd67dbc9e",
-   null
+   "b44477f698bf"
   ],
   "estão": [
    "d68c1d796a94",
@@ -2616,6 +2720,10 @@
   "estás num hotel e o rececionista fala muito depressa o que lhe dizes?": [
    "d6384cc728ef",
    "4125bbeacdb7"
+  ],
+  "estava delicioso": [
+   "ec2a6c6cca2d",
+   "40d68bb8b147"
   ],
   "este": [
    "c8f274f61a31",
@@ -2835,11 +2943,15 @@
   ],
   "euros": [
    "a394ab304a9f",
-   null
+   "0c2ad0758a34"
   ],
   "fala": [
    "7cfff2166f05",
    null
+  ],
+  "fala inglês?": [
+   "7a8974498683",
+   "cda2cf198767"
   ],
   "fala-me da tua família": [
    "d8a4292edbe8",
@@ -2851,7 +2963,7 @@
   ],
   "falar": [
    "7e9bbea05a14",
-   null
+   "8786fce5311a"
   ],
   "fale": [
    "9f2a3cec5751",
@@ -2911,7 +3023,7 @@
   ],
   "febre": [
    "0e5915a439b4",
-   null
+   "e83d19b7bf85"
   ],
   "feliz": [
    "5c189908a2a8",
@@ -2977,6 +3089,10 @@
    "3b65c6c91b38",
    null
   ],
+  "filho": [
+   "4d2248d5822b",
+   "2733b3ce408c"
+  ],
   "filhos": [
    "c042626db0b7",
    null
@@ -2993,6 +3109,10 @@
    "ddfc7cde6f0d",
    null
   ],
+  "fio": [
+   "c6c2efb8fde9",
+   "07a70367551c"
+  ],
   "fique": [
    "02e0372f3e1d",
    null
@@ -3003,7 +3123,7 @@
   ],
   "fiquei": [
    "9dae700b2418",
-   null
+   "51fff6f1f867"
   ],
   "fiquei num hotel": [
    "26a3484fb279",
@@ -3099,7 +3219,7 @@
   ],
   "frango": [
    "4e36c26cb26f",
-   null
+   "cacd7125921f"
   ],
   "frente": [
    "0f738ded3482",
@@ -3195,7 +3315,7 @@
   ],
   "gostava": [
    "db21847d8045",
-   null
+   "be5124c9c10b"
   ],
   "gostava de aprender a dançar": [
    "4837dd23f03b",
@@ -3224,6 +3344,10 @@
   "gosto": [
    "5ea13f759e7b",
    null
+  ],
+  "gosto de": [
+   null,
+   "183143c69eed"
   ],
   "gosto de café – eu também": [
    "31d380dc804d",
@@ -3363,7 +3487,7 @@
   ],
   "hora": [
    "aa855b16ede4",
-   null
+   "221a4aeb1334"
   ],
   "horas": [
    "be666ed8ef31",
@@ -3375,7 +3499,7 @@
   ],
   "hotel": [
    "8d09fa27e88d",
-   null
+   "fc477a7baf9e"
   ],
   "ideia": [
    "83114361171d",
@@ -3511,7 +3635,7 @@
   ],
   "julho": [
    "70b7f0c8f048",
-   null
+   "66cbdf4dcaa5"
   ],
   "júlia": [
    "c29ca71b084d",
@@ -3527,7 +3651,11 @@
   ],
   "lá": [
    "478556228f30",
-   null
+   "a7946a881cdf"
+  ],
+  "lã": [
+   "b20f4a3b558c",
+   "9efba956891e"
   ],
   "lado": [
    "410fb2f20fc4",
@@ -3548,6 +3676,10 @@
   "leio muito": [
    "dfa9716f7964",
    "4e0502c19c55"
+  ],
+  "leite": [
+   "94ff61d66694",
+   "3c872842805b"
   ],
   "lento": [
    "d83cc084ca32",
@@ -3593,13 +3725,21 @@
    "d7b7ff0480a8",
    null
   ],
+  "limão": [
+   "17bb9b2f5ba5",
+   "ac5dc849ca22"
+  ],
+  "limões": [
+   "94c683e85e05",
+   "7a7d7fdaf7fb"
+  ],
   "lisboa": [
    "daa1b23f5380",
    null
   ],
   "livre": [
    "1bdfa8e8d4e3",
-   null
+   "b0616f9b361b"
   ],
   "livro": [
    "6dc06be3fb4d",
@@ -3611,7 +3751,7 @@
   ],
   "longe": [
    "839da13c57fd",
-   null
+   "5eb19d148f01"
   ],
   "maçãs": [
    "476b68a19945",
@@ -3619,7 +3759,7 @@
   ],
   "mãe": [
    "67dd68ef5eb3",
-   null
+   "41a952e36d33"
   ],
   "mãe irmão": [
    "e4892fc60667",
@@ -3635,7 +3775,7 @@
   ],
   "mais": [
    "ea3282f85656",
-   null
+   "aa20414988c2"
   ],
   "mais alguma coisa": [
    "441737bf3296",
@@ -3644,6 +3784,10 @@
   "mais alguma coisa?": [
    "f03590e13299",
    "fbdb19f80cc2"
+  ],
+  "mais devagar por favor": [
+   "e824ce5e7962",
+   "f90274d5c30e"
   ],
   "mais nada obrigado": [
    "084d40ca9815",
@@ -3659,11 +3803,19 @@
   ],
   "mala": [
    "18f30563e193",
-   null
+   "aff0c33048f2"
   ],
   "manhã": [
    "69c704328943",
-   null
+   "1a3920d18843"
+  ],
+  "mão": [
+   "5d5739a5d84d",
+   "455ef36e065e"
+  ],
+  "mãos": [
+   "4e1d1e661121",
+   "b7929b652b91"
   ],
   "marcar": [
    "bebe3cb49e9c",
@@ -3727,7 +3879,7 @@
   ],
   "melhor": [
    "77d82f10d193",
-   null
+   "8292007e3275"
   ],
   "mês": [
    "9c7063801d4b",
@@ -3735,7 +3887,7 @@
   ],
   "mesa": [
    "5d4caa357118",
-   null
+   "e45b42655756"
   ],
   "metro": [
    "46652549308d",
@@ -3755,7 +3907,7 @@
   ],
   "minha": [
    "6f79ecf98eea",
-   null
+   "7d889f9b1367"
   ],
   "minutos": [
    "0facf237e1fc",
@@ -3963,7 +4115,7 @@
   ],
   "mulher": [
    "9d31cf066137",
-   null
+   "f145a4ee5b82"
   ],
   "multibanco": [
    "8cb034fc94a3",
@@ -4048,6 +4200,10 @@
   "não foi muito bom": [
    "d54e8b8462cd",
    "f86071605c2f"
+  ],
+  "não funciona": [
+   "484638399388",
+   "4b024c8dfdb5"
   ],
   "não gosto de esperar": [
    "7e006ddb6fa8",
@@ -4247,7 +4403,7 @@
   ],
   "novidade": [
    "b53bdc0bc15e",
-   null
+   "afb7d2355d7c"
   ],
   "novidades": [
    "63a8acfffbbc",
@@ -4337,6 +4493,10 @@
    "33257ecca5cf",
    "cf4b7f7ab8e2"
   ],
+  "o avião tem dois pilotos": [
+   "be331300fe5e",
+   "a8773e390b1d"
+  ],
   "o bolo": [
    "521b144ecb7b",
    "25b3f2f4931c"
@@ -4352,6 +4512,10 @@
   "o café": [
    "a0825b5f190b",
    "96177c08e633"
+  ],
+  "o carro é caro": [
+   "0ba5b9e47d0e",
+   "e30dd0bfe9ec"
   ],
   "o casaco": [
    "e7ff03bda2b5",
@@ -4388,6 +4552,10 @@
   "o duche não funciona": [
    "aaf6215e1049",
    "f759b8a2ec3a"
+  ],
+  "o e-mail": [
+   null,
+   "877659a357b9"
   ],
   "o elevador": [
    "503f17f1bb65",
@@ -4481,6 +4649,10 @@
    "f0b7e4af77f9",
    "09b2b6c1d890"
   ],
+  "o meu avô vive no hotel": [
+   "b49c4a9c8501",
+   "b1b78dae6116"
+  ],
   "o meu e-mail é": [
    "498580335451",
    "8ee6aeec2b37"
@@ -4541,6 +4713,10 @@
    "f874e594a360",
    "a0b72c0acbcb"
   ],
+  "o pão está bom": [
+   "e8be28702353",
+   "956493b8c5d7"
+  ],
   "o passaporte": [
    "8b277af2e4ec",
    "ac4645e5ae34"
@@ -4556,6 +4732,10 @@
   "o pequeno-almoço": [
    "1a10f8e0808f",
    "5bd9df4d7b04"
+  ],
+  "o pequeno-almoço é leite e pão": [
+   "6a33446dcd27",
+   "26cd5aacb12a"
   ],
   "o pequeno-almoço está incluído": [
    "c74f40f4b7ac",
@@ -4701,6 +4881,10 @@
    "17ca3d86a1ba",
    "0da61220303d"
   ],
+  "o restaurante é pequeno": [
+   "7b420d74d1e7",
+   "e69355210406"
+  ],
   "o sapato": [
    "5ec085b0b74b",
    "1107ed981c36"
@@ -4732,6 +4916,10 @@
   "o táxi": [
    "7d12e3fb40f9",
    "81c774b152aa"
+  ],
+  "o telemóvel": [
+   null,
+   "8e5cdbb627c5"
   ],
   "o tomate": [
    "456713c8c73d",
@@ -4819,7 +5007,15 @@
   ],
   "obrigado": [
    "0416e6f402ff",
-   null
+   "479a44928510"
+  ],
+  "obrigado / obrigada": [
+   "ef555342aa51",
+   "29063011c023"
+  ],
+  "obrigado o telemóvel é novo": [
+   "2a672f7ff72f",
+   "ffa01fd4010f"
   ],
   "oh não as melhoras": [
    null,
@@ -4872,6 +5068,10 @@
   "olá como te chamas e de onde és?": [
    "4b59fac49e7b",
    "c3c0c99281b6"
+  ],
+  "olá como te chamas?": [
+   "3f4ac78bf1a8",
+   "d389f73a4d91"
   ],
   "olá então conheces a júlia conheceste-a na universidade ou no trabalho?": [
    null,
@@ -4969,6 +5169,10 @@
    "23016649467a",
    "536e013b2402"
   ],
+  "olho": [
+   "80d70af82b1d",
+   "4b5e39e90fe9"
+  ],
   "olhos": [
    "d11a9aa5e605",
    null
@@ -4991,7 +5195,11 @@
   ],
   "onde fica a estação?": [
    "03be90f446bc",
-   null
+   "dfcb64b658e1"
+  ],
+  "onde fica a farmácia?": [
+   "946642a3c9f9",
+   "024dba3e6c38"
   ],
   "onde fica o elevador": [
    "fe274fc0d3f7",
@@ -5089,6 +5297,10 @@
    "15e399840ad4",
    null
   ],
+  "os filhos": [
+   null,
+   "af3d4c67bdfe"
+  ],
   "os olhos": [
    "2c518e60e2a2",
    "cfae1a6ddd01"
@@ -5145,6 +5357,10 @@
    "04e48a8cb4c4",
    null
   ],
+  "pães": [
+   "512090227780",
+   "0db69679089d"
+  ],
   "pagar": [
    "7c150d6e7046",
    null
@@ -5179,7 +5395,7 @@
   ],
   "pão": [
    "d75cef8acb93",
-   null
+   "47abe04cf370"
   ],
   "para": [
    "7cf5e81bb947",
@@ -5257,9 +5473,13 @@
    "b4fd498f9669",
    null
   ],
+  "pastel de nata": [
+   null,
+   "e52e7e4bac9b"
+  ],
   "pé": [
    "026d2c3940e3",
-   null
+   "21df90ce59ab"
   ],
   "peço desculpa vamos ajudar já": [
    null,
@@ -5279,11 +5499,15 @@
   ],
   "pequeno": [
    "b9d7372e695b",
-   null
+   "cbe9e2b02a10"
   ],
   "pequeno-almoço": [
    "2b740dc50e57",
    null
+  ],
+  "pêra": [
+   "f4eaaad006af",
+   "12f9caf18fe2"
   ],
   "percebi": [
    "672613d48e2d",
@@ -5327,7 +5551,11 @@
   ],
   "pode": [
    "23013995e968",
-   null
+   "0caad066ce5a"
+  ],
+  "pôde": [
+   "bb6a6c5f3e62",
+   "0b8522686e81"
   ],
   "pode ajudar-me": [
    "f142a84e9986",
@@ -5337,6 +5565,14 @@
    "3b84f6415f25",
    "d182dac7ba37"
   ],
+  "pode dar-me uma toalha?": [
+   "af20e53f55a1",
+   "416d192bcad2"
+  ],
+  "pode deixar-me aqui por favor": [
+   "5143edebfd24",
+   "7b86b5558576"
+  ],
   "pode pôr num saco": [
    "e0764627ab54",
    null
@@ -5344,6 +5580,10 @@
   "pode pôr num saco?": [
    "6ce69476d08a",
    "f8cb735da25a"
+  ],
+  "pode pôr o café aqui": [
+   "42cfe8d861a3",
+   "ad02aadfac0b"
   ],
   "pode repetir por favor": [
    "8b8e9a58791b",
@@ -5435,11 +5675,19 @@
   ],
   "por": [
    "563f13364df1",
-   null
+   "0e768abc56ab"
   ],
   "pôr": [
    "d4e234f7c202",
-   null
+   "2542fef58c83"
+  ],
+  "por favor": [
+   "1925bf207e95",
+   "3bac7d8e3d1c"
+  ],
+  "por noite": [
+   null,
+   "e951b248bb40"
   ],
   "porto": [
    "3f6fd07cdc64",
@@ -5503,7 +5751,7 @@
   ],
   "praia": [
    "c3bd47f6afa0",
-   null
+   "41a26db972a1"
   ],
   "prato": [
    "fe72052f0085",
@@ -5516,6 +5764,10 @@
   "prazer o que fazes tiago?": [
    "7132582efce9",
    "aec3c3b6c123"
+  ],
+  "prazer sam gostas de londres?": [
+   "11c1f2175952",
+   "606292fbc66f"
   ],
   "precisas de uma coisa mas não sabes a palavra o que dizes?": [
    "f83c2fd0bf4f",
@@ -5603,7 +5855,7 @@
   ],
   "provar": [
    "c400222ecade",
-   null
+   "09f5a31d0e10"
   ],
   "próxima": [
    "481d8d9379ae",
@@ -5987,7 +6239,7 @@
   ],
   "queijo": [
    "d4e8bc5055c9",
-   null
+   "fd7af84a6b15"
   ],
   "quem": [
    "5251ae673dd6",
@@ -6117,13 +6369,25 @@
    "d6449ab45bcf",
    null
   ],
+  "quero falar com a mulher": [
+   "3b3352d5e2ba",
+   "51c56dd17f07"
+  ],
+  "quero mais dois pães": [
+   "8bed5623f456",
+   "2ed57c121b55"
+  ],
+  "quero pão e limão": [
+   "e94f5518717f",
+   "a2f749ddb9e1"
+  ],
   "quero viajar mais": [
    "7ed707750063",
    "f6720bbadbbc"
   ],
   "quilo": [
    "ee9fe482ae56",
-   null
+   "6ad6c41cd7df"
   ],
   "rápido": [
    "c4f96207e1d9",
@@ -6135,7 +6399,7 @@
   ],
   "recado": [
    "2b0bda7cb2af",
-   null
+   "b3ded841cb1d"
   ],
   "receção boa noite qual é o problema?": [
    "af9efddabaf5",
@@ -6159,7 +6423,7 @@
   ],
   "renda": [
    "d6d909355f15",
-   null
+   "6880cb479039"
   ],
   "repetir": [
    "35f1fd7623a7",
@@ -6183,19 +6447,27 @@
   ],
   "restaurante": [
    "f2f4a3dee16b",
-   null
+   "9b72d6c90e31"
   ],
   "restaurantes": [
    "482afdec6778",
    null
   ],
+  "rio": [
+   "38be4ee6613b",
+   "ffdd063b0584"
+  ],
   "roma": [
    "5021bc15a70a",
    null
   ],
+  "rosa": [
+   "ef3fef4477ca",
+   "c01953f5b962"
+  ],
   "rua": [
    "0452f3debf96",
-   null
+   "987859947e10"
   ],
   "rui": [
    "38c5283fe802",
@@ -6375,7 +6647,11 @@
   ],
   "sim": [
    "ff1ee93b5c2f",
-   null
+   "0ce0315781e5"
+  ],
+  "sim / não": [
+   "90b252bc545a",
+   "1fba5cbb5943"
   ],
   "sim a minha irmã não está aqui": [
    "b7007728ba54",
@@ -6392,6 +6668,10 @@
   "sim aqui tem o meu passaporte": [
    "279e28ae1921",
    "2f5092374c38"
+  ],
+  "sim de manhã tomo café": [
+   "fe14e40ff19d",
+   "701d80116863"
   ],
   "sim e a cozinha fica ao lado da sala": [
    "24ba8731625d",
@@ -6475,7 +6755,7 @@
   ],
   "simpática": [
    "033323fecaa3",
-   null
+   "4296a60f046a"
   ],
   "simpático": [
    "ef9095862094",
@@ -6513,6 +6793,10 @@
    "b816ba1ef1d9",
    "d7a5a373e1b4"
   ],
+  "socorro": [
+   "c66c49913988",
+   "cb570c61b5f6"
+  ],
   "sofá": [
    "6bbf38534f5a",
    null
@@ -6528,6 +6812,14 @@
   "sou": [
    "1665e9643715",
    null
+  ],
+  "sou alérgico / alérgica a amendoins": [
+   "c18050327d69",
+   "33b138429337"
+  ],
+  "sou da": [
+   null,
+   "f992e97d0eea"
   ],
   "sou da inglaterra": [
    "e23ca785c4d0",
@@ -6577,6 +6869,10 @@
    "d36db3d88187",
    "9071c434ce65"
   ],
+  "sou vegetariano / vegetariana": [
+   "3b60e34efdf0",
+   "58f6a65e82d8"
+  ],
   "sumo": [
    "c4baf42293df",
    null
@@ -6595,11 +6891,11 @@
   ],
   "tamanho": [
    "5ea685d2cb67",
-   null
+   "d931c3a7d452"
   ],
   "também": [
    "6acf965c54f8",
-   null
+   "8432c69f0d5d"
   ],
   "também acho": [
    "926ead3569bc",
@@ -6619,7 +6915,7 @@
   ],
   "telemóvel": [
    "c5b7c3aff189",
-   null
+   "9f7a38d6ac48"
   ],
   "televisão": [
    "308b397c3a81",
@@ -6779,7 +7075,7 @@
   ],
   "tempo": [
    "e1c29589e27e",
-   null
+   "990d7188025c"
   ],
   "tenho": [
    "e107b37cae1e",
@@ -6804,6 +7100,10 @@
   "tenho trinta anos": [
    "6a6d98b2b777",
    "2ce16af12acf"
+  ],
+  "tenho um filho e um trabalho novo": [
+   "bfa97a5b27f2",
+   "4987950a81fd"
   ],
   "tenho um irmão": [
    "234ac86efdeb",
@@ -7023,7 +7323,7 @@
   ],
   "trabalho": [
    "d1e12a84dfce",
-   null
+   "e9af440170e8"
   ],
   "trabalho de segunda a sexta": [
    "6baa0187a500",
@@ -7137,6 +7437,10 @@
    "76ba55a1acfa",
    null
   ],
+  "um bilhete para o porto por favor": [
+   "f4da731218b9",
+   "cb0bbbf20c2f"
+  ],
   "um café": [
    "7f2f60d29851",
    "81e9b632dab3"
@@ -7192,6 +7496,10 @@
   "um pastel de nata": [
    "bc0d01bf1571",
    "7624f8f2a662"
+  ],
+  "um quarto de casal por favor": [
+   "e0e1a73baeb8",
+   "b1c14b263cb9"
   ],
   "um quarto para uma pessoa": [
    "f1146b1b032d",
@@ -7255,7 +7563,7 @@
   ],
   "vaga": [
    "a2cd0aba94b6",
-   null
+   "b48047149bd9"
   ],
   "vai": [
    "4e4a6d3f85a0",
@@ -7323,7 +7631,7 @@
   ],
   "varanda": [
    "89dcc7443855",
-   null
+   "203480d5a8e1"
   ],
   "vegetariano": [
    "861b59ddc642",
@@ -7371,7 +7679,7 @@
   ],
   "viagem": [
    "92fa51f9fe65",
-   null
+   "1fff0559e744"
   ],
   "viajámos": [
    "bd067a7cf495",
@@ -7415,7 +7723,7 @@
   ],
   "vira": [
    "c867c51b62eb",
-   null
+   "853598fccb13"
   ],
   "vira à direita": [
    "91e585c16c27",
@@ -7491,7 +7799,7 @@
   ],
   "vivia": [
    "724e0ebf677b",
-   null
+   "437445c85bb3"
   ],
   "vivia numa aldeia": [
    "ba5e6b772bf1",
@@ -7547,7 +7855,7 @@
   ],
   "voo": [
    "124185ab48c9",
-   null
+   "8ad8a16bbb59"
   ],
   "vou": [
    "6647d25f203c",
@@ -19021,6 +19329,7 @@
    "62b96c0c1bf1",
    "54b202bef5da",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "04162edacbf6",
@@ -19082,6 +19391,7 @@
    "544064f7e5e5",
    "a6c71f93583f",
    "042ccc402e0c",
+   "cd5bde9c031e",
    "6bb6f96fdd52",
    "f086a2921f00",
    "ce61bb6b2793",
@@ -19216,6 +19526,7 @@
    "cf3858598d85",
    "204dbb3364be",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "51bb6da4f3de",
    "cc56b79632f7",
@@ -19330,7 +19641,8 @@
    "3d213e18a0e8",
    "f763f613ef0d",
    "dfaf5acdff33",
-   "bf98fefb5ed8"
+   "bf98fefb5ed8",
+   "f992e97d0eea"
   ],
   "2": [
    "6b7ff7e46570",
@@ -19338,6 +19650,7 @@
    "969688e6629b",
    "8b6f1717a665",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "04162edacbf6",
@@ -19366,6 +19679,7 @@
    "fcfcc31de82e",
    "bd9b81605444",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "bb0b6b598043",
    "4b63fbb007cf",
@@ -19384,10 +19698,12 @@
    "97c1612d8377",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "29ea19de0bc4",
    "7949690bacf3",
    "56c674f9e331",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "58e2c1a76c12",
    "c4baf42293df",
@@ -19504,6 +19820,7 @@
    "850b116c12f1",
    "5d125062f9bf",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "5f0d337e2a9b",
    "7b2c4e50b7ca",
    "5205ba0a3e19",
@@ -19554,10 +19871,12 @@
    "0b1342aa19bd",
    "1f79a4b2bf5b",
    "f89ebe7ea867",
+   "8cd2fe3e9ef0",
    "9bbce5fcda66",
    "7c150d6e7046",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "9805547d4eca",
    "bab96272bb78",
    "7455eb1dacd0",
@@ -19691,7 +20010,8 @@
    "027d0ce19afc",
    "1632a9a199c3",
    "521b144ecb7b",
-   "25b3f2f4931c"
+   "25b3f2f4931c",
+   "e52e7e4bac9b"
   ],
   "3": [
    "6b7ff7e46570",
@@ -19729,6 +20049,7 @@
    "bd9b81605444",
    "cf3858598d85",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "bc55b5d93241",
    "47f7436aab71",
@@ -19736,8 +20057,10 @@
    "eede6e6e5bb0",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "29ea19de0bc4",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "58e2c1a76c12",
    "933b9fe7ecc8",
@@ -19750,6 +20073,7 @@
    "850b116c12f1",
    "5d125062f9bf",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "5f0d337e2a9b",
    "c65b8e840a4b",
    "05d8e4a6eb24",
@@ -19761,6 +20085,7 @@
    "7c150d6e7046",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "7455eb1dacd0",
    "82586ba990dc",
    "067c4498e912",
@@ -19787,10 +20112,14 @@
    "e3831737f28b",
    "17e51c212e9a",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "3232f74aa54e",
    "9e00f65d7929",
+   "1d23287e67da",
    "a8a86d7b9482",
+   "244640512716",
    "8d09fa27e88d",
+   "fc477a7baf9e",
    "b372106e8c18",
    "c7b33c057ce5",
    "46cd37414acb",
@@ -19843,6 +20172,7 @@
    "9159e745c22b",
    "50348bea4afd",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "4e0ee7d9e5c1",
    "0f738ded3482",
    "9451823023c4",
@@ -19895,6 +20225,7 @@
    "8cedf881f5ce",
    "8467853c1a14",
    "839da13c57fd",
+   "5eb19d148f01",
    "9d7936e74b3d",
    "71cd8cc1a817",
    "508fcbff5dc1",
@@ -19948,6 +20279,7 @@
    "e5ba31e48036",
    "e54a08161f95",
    "026d2c3940e3",
+   "21df90ce59ab",
    "6647d25f203c",
    "7cf5e81bb947",
    "46652549308d",
@@ -20008,6 +20340,7 @@
    "2350073022ce",
    "4df9fd0d0a1f",
    "03be90f446bc",
+   "dfcb64b658e1",
    "426c848054c9",
    "413713a39f01",
    "731dbfa7d57f",
@@ -20074,6 +20407,7 @@
    "969688e6629b",
    "8b6f1717a665",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "04162edacbf6",
@@ -20094,6 +20428,7 @@
    "fcfcc31de82e",
    "204dbb3364be",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "bb0b6b598043",
    "72b5216a3490",
@@ -20104,6 +20439,7 @@
    "76ba55a1acfa",
    "7949690bacf3",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "58e2c1a76c12",
    "9f65b911d199",
@@ -20124,6 +20460,7 @@
    "9eb5924e66f0",
    "850b116c12f1",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "5f0d337e2a9b",
    "7b2c4e50b7ca",
    "63dc65e60da2",
@@ -20134,6 +20471,7 @@
    "6da2919e515a",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "9805547d4eca",
    "7455eb1dacd0",
    "82586ba990dc",
@@ -20162,9 +20500,11 @@
    "3b8bad33f820",
    "dff8a201bcf5",
    "ee9fe482ae56",
+   "6ad6c41cd7df",
    "476b68a19945",
    "3f9e78fb13a8",
    "d4e8bc5055c9",
+   "fd7af84a6b15",
    "99329f990edb",
    "ef90b070e8eb",
    "b7457ebca150",
@@ -20224,10 +20564,12 @@
    "3b48c4c518de",
    "b41433419247",
    "ea3282f85656",
+   "aa20414988c2",
    "2d42df36dc4d",
    "f32e0e75665d",
    "213b17a01d9d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "fb5bea96b473",
    "81aa1747747a",
@@ -20289,7 +20631,9 @@
    "255c3cde94c3",
    "4b78a3be1a90",
    "4cb57bd35372",
+   "0b277063f761",
    "4328fe9f1522",
+   "ff7e0a354e21",
    "723f440accca",
    "28809d5d27cd",
    "18d837a95adf",
@@ -20339,7 +20683,9 @@
    "601adee8c0cc",
    "1de0b48f293a",
    "23013995e968",
+   "0caad066ce5a",
    "d4e234f7c202",
+   "2542fef58c83",
    "10259fd8a847",
    "65c4cea2d14a",
    "a83e5eb2a3e3",
@@ -20517,6 +20863,7 @@
    "bd9b81605444",
    "cf3858598d85",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "d40adde6414a",
    "72b5216a3490",
@@ -20525,6 +20872,7 @@
    "eede6e6e5bb0",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "3dc1a628e0fe",
    "454e1de54292",
@@ -20548,14 +20896,17 @@
    "aa989b5a152b",
    "9249e341d4f4",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "c7b33c057ce5",
    "d97a289dcc53",
    "516a19cb9896",
    "9159e745c22b",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "8cedf881f5ce",
    "9d7936e74b3d",
    "026d2c3940e3",
+   "21df90ce59ab",
    "6647d25f203c",
    "df7bccd1a91d",
    "93d03a7c5a60",
@@ -20567,6 +20918,7 @@
    "788f461de8bb",
    "47f125fbd61c",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "272cb7ce55c1",
    "3432b2e06d49",
@@ -20593,6 +20945,7 @@
    "03056783ddfc",
    "70b3ce416aa2",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "53b360bc1d23",
    "910906cd5bda",
    "ddfc7cde6f0d",
@@ -20647,6 +21000,7 @@
    "5812ae58bcba",
    "be666ed8ef31",
    "aa855b16ede4",
+   "221a4aeb1334",
    "38855b01b982",
    "193f52bbed25",
    "f17e2d534626",
@@ -20697,6 +21051,7 @@
    "fbb2b0952e08",
    "9885c73c6112",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -20752,6 +21107,7 @@
    "abbb86885891",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "2f9670c9e97f",
    "17a28c26e0c0",
    "e2c0392c8047",
@@ -20889,12 +21245,14 @@
    "3a5ba935f347",
    "204dbb3364be",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "bc55b5d93241",
    "76ba55a1acfa",
    "7949690bacf3",
    "56c674f9e331",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "9f65b911d199",
    "bda05084284e",
@@ -20913,6 +21271,7 @@
    "850b116c12f1",
    "5d125062f9bf",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "f67c1d67dc14",
    "561c85ea966d",
    "961fb88fd8fe",
@@ -20922,6 +21281,7 @@
    "7c150d6e7046",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "7455eb1dacd0",
    "82586ba990dc",
    "70580fe8c63e",
@@ -20930,6 +21290,7 @@
    "34f9195cd8bf",
    "9159e745c22b",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "68d2db2d9603",
    "5d3d1d6f477a",
    "081157993cdf",
@@ -20947,9 +21308,11 @@
    "788f461de8bb",
    "47f125fbd61c",
    "ea3282f85656",
+   "aa20414988c2",
    "2d42df36dc4d",
    "213b17a01d9d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "22b971cb8394",
@@ -20958,8 +21321,10 @@
    "112198a665de",
    "7567ecce03ee",
    "4328fe9f1522",
+   "ff7e0a354e21",
    "1fb606e9d030",
    "23013995e968",
+   "0caad066ce5a",
    "65c4cea2d14a",
    "e107b37cae1e",
    "e692202f0217",
@@ -20990,6 +21355,7 @@
    "1c93d20b2782",
    "812202816dd9",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "7e19bce6478e",
    "a1e30ce7fdb5",
    "dd140895b4b3",
@@ -21287,12 +21653,17 @@
    "1a623755deb0",
    "da158504e59c",
    "ea78064c50ef",
-   "675621925af6"
+   "675621925af6",
+   "944cd18594e7",
+   "e951b248bb40",
+   "484638399388",
+   "4b024c8dfdb5"
   ],
   "7": [
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "a120d01129ea",
@@ -21308,6 +21679,7 @@
    "544064f7e5e5",
    "a6c71f93583f",
    "042ccc402e0c",
+   "cd5bde9c031e",
    "f086a2921f00",
    "3a23d70e6b96",
    "d29270c39035",
@@ -21352,6 +21724,7 @@
    "8e778f426568",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "b375bc68201e",
    "3dc1a628e0fe",
@@ -21368,12 +21741,14 @@
    "6647d25f203c",
    "df7bccd1a91d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "22b971cb8394",
    "774d655163f9",
    "255c3cde94c3",
    "4b78a3be1a90",
    "4cb57bd35372",
+   "0b277063f761",
    "f956c09ae4eb",
    "1f8dd36f1f76",
    "100a10b47b9b",
@@ -21384,6 +21759,7 @@
    "8b7bc5c4ad5b",
    "03056783ddfc",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "2a24a4355a07",
    "193f52bbed25",
    "f17e2d534626",
@@ -21394,6 +21770,7 @@
    "fbb2b0952e08",
    "9885c73c6112",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -21406,6 +21783,7 @@
    "45c562b82300",
    "03dc6bab3730",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "7b7d7381760d",
    "88244a4990c8",
    "5d0715699910",
@@ -21432,7 +21810,9 @@
    "3cb21216181a",
    "4553e8e912de",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "67dd68ef5eb3",
+   "41a952e36d33",
    "c8f274f61a31",
    "7a025dd64903",
    "6a03a981b211",
@@ -21545,6 +21925,7 @@
    "75ccd5538e14",
    "00117aa5dcdb",
    "9d31cf066137",
+   "f145a4ee5b82",
    "c042626db0b7",
    "3b65c6c91b38",
    "fa6f97875475",
@@ -21692,7 +22073,9 @@
    "efd7d3b77da4",
    "81e57c41f810",
    "4827a9357122",
-   "c1a2220d1371"
+   "c1a2220d1371",
+   "af3d4c67bdfe",
+   "cdadbc412fa7"
   ],
   "8": [
    "6b7ff7e46570",
@@ -21707,6 +22090,7 @@
    "0250280af7bb",
    "544064f7e5e5",
    "042ccc402e0c",
+   "cd5bde9c031e",
    "6bb6f96fdd52",
    "f086a2921f00",
    "ae7b78ea9c41",
@@ -21733,11 +22117,13 @@
    "fcfcc31de82e",
    "bd9b81605444",
    "0416e6f402ff",
+   "479a44928510",
    "72b5216a3490",
    "32405db88d52",
    "47f7436aab71",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "f1d83e89b387",
    "7455eb1dacd0",
    "70580fe8c63e",
@@ -21746,6 +22132,7 @@
    "34f9195cd8bf",
    "ef64088b236f",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "255c3cde94c3",
@@ -21754,6 +22141,7 @@
    "83a8a9220564",
    "35f15a9e93e6",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "53b360bc1d23",
    "910906cd5bda",
    "ddfc7cde6f0d",
@@ -21779,6 +22167,7 @@
    "dd140895b4b3",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "6ec14b531f88",
    "1af6ba88be80",
    "90168877b9a5",
@@ -21797,6 +22186,7 @@
    "a5eeebebd5c9",
    "4553e8e912de",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "179c161483a5",
    "a9fde0cb5cbb",
    "09ce8f5a5955",
@@ -21876,6 +22266,7 @@
    "5ce3e8dbc341",
    "fd7f90ae8a25",
    "d1e12a84dfce",
+   "e9af440170e8",
    "08d4388c6f4e",
    "831be83b4f9b",
    "2ecc962c803c",
@@ -21946,6 +22337,7 @@
    "47f0aaaf98c4",
    "e899e83ecb92",
    "c5b7c3aff189",
+   "9f7a38d6ac48",
    "2b27d66dcdde",
    "6a5854fabdf5",
    "42923afbb82a",
@@ -22122,7 +22514,9 @@
    "39522a66dea6",
    "9fb04a53e0ba",
    "e05c40529bc1",
-   "191b5119cb3b"
+   "191b5119cb3b",
+   "8e5cdbb627c5",
+   "877659a357b9"
   ],
   "9": [
    "6b7ff7e46570",
@@ -22159,6 +22553,7 @@
    "8e345ff0e6ff",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "c4baf42293df",
    "0111f950ca11",
@@ -22173,16 +22568,19 @@
    "cc36596f1d27",
    "9159e745c22b",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "8cedf881f5ce",
    "9d7936e74b3d",
    "71cd8cc1a817",
    "df7bccd1a91d",
    "4f1687ad7176",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "22b971cb8394",
    "4b78a3be1a90",
    "23013995e968",
+   "0caad066ce5a",
    "2a24a4355a07",
    "104d719d2b39",
    "9ce340bbeaa7",
@@ -22201,6 +22599,7 @@
    "b3289d5da3fb",
    "914b54fe0a07",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "c8f274f61a31",
    "6a03a981b211",
    "16cb460687f8",
@@ -22245,6 +22644,7 @@
    "64b342ae92c7",
    "b04f34402561",
    "09fc9ec1c9da",
+   "7f1c3d93c260",
    "5b6b9bc88eb5",
    "944157393274",
    "8da0cb28d28b",
@@ -22302,6 +22702,7 @@
    "a8c1edef53cd",
    "ef9095862094",
    "033323fecaa3",
+   "4296a60f046a",
    "de0816591146",
    "cbfd13549619",
    "f431c8532d35",
@@ -22350,6 +22751,7 @@
    "285cce817028",
    "99c0e8de5c7d",
    "60cc9228983f",
+   "259f06d97058",
    "5c189908a2a8",
    "c043dde5046d",
    "818f89c7c098",
@@ -22511,6 +22913,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "0c569ddc2451",
    "fc2610248171",
@@ -22521,6 +22924,7 @@
    "544064f7e5e5",
    "a6c71f93583f",
    "042ccc402e0c",
+   "cd5bde9c031e",
    "6bb6f96fdd52",
    "f086a2921f00",
    "3a23d70e6b96",
@@ -22550,6 +22954,7 @@
    "76ba55a1acfa",
    "7949690bacf3",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "58e2c1a76c12",
    "97fb4de5e64a",
@@ -22558,6 +22963,7 @@
    "65fa1c6d09b0",
    "850b116c12f1",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "f67c1d67dc14",
    "961fb88fd8fe",
    "fea87b819db0",
@@ -22570,7 +22976,9 @@
    "201301fc0eea",
    "14d6de04bfd8",
    "9e00f65d7929",
+   "1d23287e67da",
    "a8a86d7b9482",
+   "244640512716",
    "c7b33c057ce5",
    "5e8d684df099",
    "1f4484608df0",
@@ -22581,6 +22989,7 @@
    "4943f0d604f0",
    "df7bccd1a91d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "d4cff7b375d5",
    "8d38cca78f5e",
@@ -22589,6 +22998,7 @@
    "0c7357ace35e",
    "1e6970ae1493",
    "4cb57bd35372",
+   "0b277063f761",
    "1fb606e9d030",
    "db39b86c0599",
    "10259fd8a847",
@@ -22695,6 +23105,7 @@
    "8db75dba6c71",
    "bd7206b792d1",
    "b9d7372e695b",
+   "cbe9e2b02a10",
    "825ac67a4c81",
    "6677f306d712",
    "e35feec4e6c1",
@@ -22744,6 +23155,7 @@
    "6dc06be3fb4d",
    "589400cfbb40",
    "5d4caa357118",
+   "e45b42655756",
    "410fb2f20fc4",
    "3d096b0ad2c4",
    "1a85f8ad0ce3",
@@ -22801,11 +23213,14 @@
    "ade44bfdd215",
    "62702c7092bb",
    "d6d909355f15",
+   "6880cb479039",
    "d445801a3857",
    "9c7063801d4b",
    "89dcc7443855",
+   "203480d5a8e1",
    "e0fc6f231a9f",
    "99caccc09fa6",
+   "601fb101b768",
    "13cbf7315eb9",
    "ac44fdebd438",
    "db3d96e128f4",
@@ -22926,6 +23341,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "04162edacbf6",
@@ -22954,6 +23370,7 @@
    "47f7436aab71",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "933b9fe7ecc8",
    "f67c1d67dc14",
    "3710cdaec446",
@@ -22961,6 +23378,7 @@
    "9bbce5fcda66",
    "70580fe8c63e",
    "9e00f65d7929",
+   "1d23287e67da",
    "e917a0f53e5e",
    "9159e745c22b",
    "4943f0d604f0",
@@ -22970,11 +23388,13 @@
    "6e5eb49a0b65",
    "33c1042cff85",
    "ea3282f85656",
+   "aa20414988c2",
    "c38ddea328e8",
    "e28fb0a11fe2",
    "255c3cde94c3",
    "03056783ddfc",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "53b360bc1d23",
    "910906cd5bda",
    "22cc716e0096",
@@ -22986,6 +23406,7 @@
    "8cca7bf33220",
    "40faa1de42ef",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -22995,6 +23416,7 @@
    "22a4e71f94e9",
    "737dfdc2d103",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "ca8b95b2b64e",
    "1af6ba88be80",
    "11fe4a6ac4cf",
@@ -23017,6 +23439,7 @@
    "e2288a78280a",
    "bade3a96b46f",
    "d1e12a84dfce",
+   "e9af440170e8",
    "7b07d05d73ee",
    "907637b8263a",
    "aa484c36aa6d",
@@ -23027,6 +23450,7 @@
    "fcd4f864d85f",
    "8f486e712ae4",
    "60cc9228983f",
+   "259f06d97058",
    "302aedcbb1e3",
    "c43bb0ab5d88",
    "dc66982a1ef5",
@@ -23097,6 +23521,7 @@
    "b232e86291b5",
    "308b397c3a81",
    "35d7b86e10cc",
+   "3a30fa93be10",
    "2be75541fd58",
    "1b44ef62d39e",
    "aebc98a3bde0",
@@ -23338,19 +23763,23 @@
    "bd9b81605444",
    "cf3858598d85",
    "0416e6f402ff",
+   "479a44928510",
    "9deceaa70a01",
    "65651972c32e",
+   "bee9a8534985",
    "4a07b1ad7fd1",
    "d9bdbb4ac688",
    "9bbce5fcda66",
    "0d40082f9c4e",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "9159e745c22b",
    "cd6138940323",
    "6647d25f203c",
    "788f461de8bb",
    "47f125fbd61c",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "272cb7ce55c1",
    "687daca43f71",
@@ -23358,6 +23787,7 @@
    "4b78a3be1a90",
    "100a10b47b9b",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "53b360bc1d23",
    "910906cd5bda",
    "ddfc7cde6f0d",
@@ -23373,6 +23803,7 @@
    "fbb2b0952e08",
    "9885c73c6112",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -23387,6 +23818,7 @@
    "abbb86885891",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "f86125050c1a",
    "58e462a6deea",
    "98372648dd9b",
@@ -23480,6 +23912,7 @@
    "beb1236e12a6",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "7804198ed955",
    "1acee734005c",
    "0b26a9f406ca",
@@ -23524,6 +23957,7 @@
    "902ee6a20be2",
    "713fd74b5ad5",
    "c3bd47f6afa0",
+   "41a26db972a1",
    "29c92720ac68",
    "191577089e04",
    "008e80ff1e41",
@@ -23571,6 +24005,7 @@
    "e37e33d4e7a0",
    "c9a2b6191d95",
    "56a3082548bd",
+   "f9abd945cb91",
    "d6449ab45bcf",
    "c78f0223bdc2",
    "ffac9233e3d7",
@@ -23678,12 +24113,14 @@
    "49b51cd1f009",
    "4ede6b51f2be",
    "a0469f68effc",
-   "df165fbd4dab"
+   "df165fbd4dab",
+   "183143c69eed"
   ],
   "13": [
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "a120d01129ea",
@@ -23724,6 +24161,7 @@
    "9deceaa70a01",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "4c08740b91f2",
    "d9bdbb4ac688",
    "5d125062f9bf",
@@ -23736,6 +24174,7 @@
    "6647d25f203c",
    "df7bccd1a91d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "4b78a3be1a90",
    "e107b37cae1e",
@@ -23744,6 +24183,7 @@
    "03056783ddfc",
    "70b3ce416aa2",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "910906cd5bda",
    "0fd460417584",
    "bc1813082b93",
@@ -23754,6 +24194,7 @@
    "2a24a4355a07",
    "193f52bbed25",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -23762,11 +24203,13 @@
    "8e6ffc3b7ea5",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "3f9ba92441d8",
    "f8ac917e5c63",
    "0f54a0165413",
    "4553e8e912de",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "3f44d34ec355",
    "54205a16514d",
    "09ce8f5a5955",
@@ -23792,8 +24235,10 @@
    "1a3e3e470db8",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "713fd74b5ad5",
    "c3bd47f6afa0",
+   "41a26db972a1",
    "44f2e3df4cc6",
    "d38d700ae48a",
    "d6449ab45bcf",
@@ -23910,6 +24355,7 @@
    "c83189e680f2",
    "3a75413d534f",
    "32c5d109f573",
+   "3351864fbc17",
    "67af3dacde91",
    "f51f89b21e21",
    "287992aba6fc",
@@ -23952,6 +24398,7 @@
    "efb01165ffe3",
    "dc75b87bbac1",
    "e1c29589e27e",
+   "990d7188025c",
    "184f6d0e566e",
    "c76146f3e225",
    "4e4a6d3f85a0",
@@ -23988,6 +24435,7 @@
    "f43e6c0ce78f",
    "008343fc1ed1",
    "70b7f0c8f048",
+   "66cbdf4dcaa5",
    "999fb4d9c61b",
    "957c96831eed",
    "6e746cd15721",
@@ -24066,6 +24514,7 @@
   ],
   "14": [
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "0250280af7bb",
    "544064f7e5e5",
@@ -24099,12 +24548,14 @@
    "9eb5924e66f0",
    "850b116c12f1",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "5f0d337e2a9b",
    "f67c1d67dc14",
    "934022c8e17f",
    "9bbce5fcda66",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "9805547d4eca",
    "7455eb1dacd0",
    "82586ba990dc",
@@ -24116,6 +24567,7 @@
    "9159e745c22b",
    "50348bea4afd",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "ef64088b236f",
    "4943f0d604f0",
    "71cd8cc1a817",
@@ -24124,15 +24576,18 @@
    "6647d25f203c",
    "f00607a64b7e",
    "ea3282f85656",
+   "aa20414988c2",
    "2d42df36dc4d",
    "213b17a01d9d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "22b971cb8394",
    "4211c78dbd31",
    "e28fb0a11fe2",
    "4328fe9f1522",
+   "ff7e0a354e21",
    "2e5c0eed2842",
    "6fa382f5a7c6",
    "380bc4d7fef0",
@@ -24166,6 +24621,7 @@
    "f15048477b18",
    "bd7206b792d1",
    "b9d7372e695b",
+   "cbe9e2b02a10",
    "5dc5f22c3c39",
    "f0ce3adbb6b7",
    "38bd74b8c5cb",
@@ -24179,6 +24635,7 @@
    "8404ef61602d",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "4bd5eccc1479",
    "3c216b3bd04f",
    "94e58f38e637",
@@ -24205,6 +24662,7 @@
    "53dcd8db17eb",
    "120060d26f5a",
    "7ce56e93e78b",
+   "31c5a91f6c50",
    "dcfe6aa00f6a",
    "b6e09fac939b",
    "d6d081b79491",
@@ -24255,6 +24713,7 @@
    "77d415309565",
    "bbcb10956eca",
    "5ea685d2cb67",
+   "d931c3a7d452",
    "c14ed0521ddb",
    "8182d7caf1e4",
    "51167caf2f73",
@@ -24306,6 +24765,7 @@
    "e47d7cf5474a",
    "23a7f4bc3b71",
    "c400222ecade",
+   "09f5a31d0e10",
    "91f158cffd80",
    "686429af8dbc",
    "c3459947826d",
@@ -24472,6 +24932,7 @@
   ],
   "15": [
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "04162edacbf6",
@@ -24500,10 +24961,12 @@
    "fcfcc31de82e",
    "204dbb3364be",
    "0416e6f402ff",
+   "479a44928510",
    "76ba55a1acfa",
    "7949690bacf3",
    "56c674f9e331",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "58e2c1a76c12",
    "9f65b911d199",
@@ -24522,13 +24985,16 @@
    "97326b08f2ed",
    "850b116c12f1",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "5f0d337e2a9b",
    "934022c8e17f",
    "905557da9d69",
    "6da2919e515a",
    "f89ebe7ea867",
+   "8cd2fe3e9ef0",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "9805547d4eca",
    "7455eb1dacd0",
    "82586ba990dc",
@@ -24546,6 +25012,7 @@
    "9159e745c22b",
    "50348bea4afd",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "8cedf881f5ce",
    "71cd8cc1a817",
    "7cf5e81bb947",
@@ -24554,15 +25021,19 @@
    "6e5eb49a0b65",
    "59d28c6a8dd8",
    "ea3282f85656",
+   "aa20414988c2",
    "213b17a01d9d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "22b971cb8394",
    "e28fb0a11fe2",
    "4cb57bd35372",
+   "0b277063f761",
    "2e5c0eed2842",
    "6fa382f5a7c6",
    "9de1cbd6e94e",
    "23013995e968",
+   "0caad066ce5a",
    "e107b37cae1e",
    "e692202f0217",
    "d0ed0aa4be62",
@@ -24579,6 +25050,7 @@
    "3db25799165a",
    "2e59ae8f6ed7",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "19bb81bebd24",
    "98372648dd9b",
@@ -24601,6 +25073,7 @@
    "818f89c7c098",
    "a114d19a8616",
    "5d4caa357118",
+   "e45b42655756",
    "c0458da07cd4",
    "1d03a9419686",
    "38bd74b8c5cb",
@@ -24673,6 +25146,7 @@
    "fcd6dbb9364f",
    "12d25b5b04c3",
    "41ef3fde9c2d",
+   "f310b9d56b48",
    "d1411857064c",
    "db8a888cae06",
    "fe72052f0085",
@@ -24726,9 +25200,11 @@
    "a583b61d7169",
    "54b487c04c01",
    "4e36c26cb26f",
+   "cacd7125921f",
    "07d69ad0ef00",
    "bc7fee991205",
    "d75cef8acb93",
+   "47abe04cf370",
    "8d892f52cba2",
    "9443c5b7208d",
    "76e1b99107a5",
@@ -24894,6 +25370,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "cea5eeed9abe",
    "d1417b72579e",
@@ -24903,6 +25380,7 @@
    "544064f7e5e5",
    "a6c71f93583f",
    "042ccc402e0c",
+   "cd5bde9c031e",
    "6bb6f96fdd52",
    "f086a2921f00",
    "6d8f610d7e07",
@@ -24918,6 +25396,7 @@
    "76ba55a1acfa",
    "7949690bacf3",
    "563f13364df1",
+   "0e768abc56ab",
    "97fb4de5e64a",
    "b375bc68201e",
    "332a1ed7dc62",
@@ -24931,8 +25410,10 @@
    "850b116c12f1",
    "5d125062f9bf",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "9805547d4eca",
    "7455eb1dacd0",
    "82586ba990dc",
@@ -24944,14 +25425,17 @@
    "34f9195cd8bf",
    "ef64088b236f",
    "839da13c57fd",
+   "5eb19d148f01",
    "9d7936e74b3d",
    "026d2c3940e3",
+   "21df90ce59ab",
    "6647d25f203c",
    "7cf5e81bb947",
    "df7bccd1a91d",
    "6e5eb49a0b65",
    "213b17a01d9d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "22b971cb8394",
    "774d655163f9",
@@ -25068,11 +25552,13 @@
    "133cd45866ce",
    "4bfc8d0f558b",
    "0e5915a439b4",
+   "e83d19b7bf85",
    "08799d08322d",
    "70e1974a4adf",
    "17864cd6a583",
    "17af07240fa7",
    "77d82f10d193",
+   "8292007e3275",
    "39c69e8a363c",
    "8636c16b0898",
    "47162703a012",
@@ -25118,9 +25604,11 @@
    "3eda8a7c893f",
    "2302057aacdd",
    "dbf839cae4b8",
+   "b2e471f04faa",
    "83cf8c9a26eb",
    "c338254504bb",
    "d1e9d3ef3bb3",
+   "ed25444d2179",
    "a28830f6e401",
    "0a87b12ca81e",
    "1bbc5e77e393",
@@ -25168,6 +25656,7 @@
    "f4ec8f666de6",
    "a8c30d24a17f",
    "d12902108c81",
+   "6072dac81e2b",
    "a1840492fbdb",
    "b6ef978e7c8d",
    "0c2b909c0684",
@@ -25281,6 +25770,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "df7e23bb9f23",
    "a120d01129ea",
    "0aab43a805f3",
@@ -25307,6 +25797,7 @@
    "72b5216a3490",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "58e2c1a76c12",
    "c4baf42293df",
@@ -25321,18 +25812,23 @@
    "f1d83e89b387",
    "70580fe8c63e",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "9e00f65d7929",
+   "1d23287e67da",
    "c7b33c057ce5",
    "e917a0f53e5e",
    "4ecc824e239b",
    "8467853c1a14",
    "839da13c57fd",
+   "5eb19d148f01",
    "9d7936e74b3d",
    "e5ba31e48036",
    "e54a08161f95",
    "026d2c3940e3",
+   "21df90ce59ab",
    "6e5eb49a0b65",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "22b971cb8394",
@@ -25360,6 +25856,7 @@
    "13a0de64b4cf",
    "4f06b943bdf2",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -25368,6 +25865,7 @@
    "964818c74785",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "4a3f5d21205d",
    "4af90c0633d7",
    "0f54a0165413",
@@ -25378,12 +25876,14 @@
    "59c4913b4bb5",
    "a46d8359a846",
    "d1e12a84dfce",
+   "e9af440170e8",
    "c5033052a6f3",
    "ec3065d6400c",
    "29047953a226",
    "e50f50cc2c18",
    "e2fedf0e2ee6",
    "60cc9228983f",
+   "259f06d97058",
    "818f89c7c098",
    "a114d19a8616",
    "1abd83919701",
@@ -25404,6 +25904,7 @@
    "f53b16d124bc",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "51b7120c8616",
    "3b2aaa170fc2",
    "fe32fc365eaf",
@@ -25435,9 +25936,11 @@
    "42946d171d06",
    "f6989b59faaa",
    "4998f50e6832",
+   "94b461af29d5",
    "09b7b2212a19",
    "ffca405c3887",
    "4de37501ec19",
+   "3439aa8c2256",
    "06370b815339",
    "7cbdd4486107",
    "6603b0137756",
@@ -25538,6 +26041,7 @@
    "b941bbb9ee1e",
    "d4d2b74e9742",
    "aaa82074976c",
+   "633ca86b4904",
    "37c39065e83a",
    "91c5e6c9c5c6",
    "9b8916fa0ab4",
@@ -25588,6 +26092,7 @@
    "21819dd34394",
    "81cbcea071be",
    "b53bdc0bc15e",
+   "afb7d2355d7c",
    "fe468240f3fa",
    "570318e1ef87",
    "f5bfe43f0f6f",
@@ -25694,6 +26199,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "df7e23bb9f23",
    "a120d01129ea",
    "0250280af7bb",
@@ -25721,6 +26227,7 @@
    "72b5216a3490",
    "47f7436aab71",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "58e2c1a76c12",
    "a8b886bf4d1d",
@@ -25732,8 +26239,11 @@
    "26ee6a00bf1b",
    "ff4b5d61de82",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "9e00f65d7929",
+   "1d23287e67da",
    "8d09fa27e88d",
+   "fc477a7baf9e",
    "9159e745c22b",
    "9bc4a1ed4dfd",
    "9d7936e74b3d",
@@ -25747,7 +26257,9 @@
    "33c1042cff85",
    "4df9fd0d0a1f",
    "ea3282f85656",
+   "aa20414988c2",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "4211c78dbd31",
    "e28fb0a11fe2",
@@ -25756,6 +26268,7 @@
    "35f15a9e93e6",
    "8b7bc5c4ad5b",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "53b360bc1d23",
    "910906cd5bda",
    "ddfc7cde6f0d",
@@ -25772,6 +26285,7 @@
    "13a0de64b4cf",
    "4f06b943bdf2",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "be504dd5761b",
    "9ce340bbeaa7",
@@ -25783,12 +26297,14 @@
    "abbb86885891",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "1245a0180fc6",
    "937bd6580a41",
    "3ecd960eb0d7",
    "58e462a6deea",
    "0f54a0165413",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "c8f274f61a31",
    "a9fde0cb5cbb",
    "fd8f13611445",
@@ -25819,8 +26335,10 @@
    "70bb62d0d130",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "713fd74b5ad5",
    "c3bd47f6afa0",
+   "41a26db972a1",
    "29c92720ac68",
    "0cf8f6b9b3a9",
    "b98a795c7cfe",
@@ -25832,6 +26350,7 @@
    "f43e6c0ce78f",
    "008343fc1ed1",
    "70b7f0c8f048",
+   "66cbdf4dcaa5",
    "2aa8aafba780",
    "550e00d3591e",
    "3b47b416d398",
@@ -25844,9 +26363,11 @@
    "3764bd67e61a",
    "d4d2b74e9742",
    "aaa82074976c",
+   "633ca86b4904",
    "e58029207f5c",
    "5a1dcc507490",
    "b53bdc0bc15e",
+   "afb7d2355d7c",
    "efe30902b28a",
    "f39f979ae836",
    "d4c9237c4e9e",
@@ -25863,6 +26384,7 @@
    "8b5c5e879f5b",
    "838514f6a8cc",
    "c4379ada5be6",
+   "1bb8466c1363",
    "ae07922c40db",
    "269df10e8ad0",
    "062c9a102123",
@@ -25956,10 +26478,12 @@
    "b64daeb317a0",
    "9e90dacf1116",
    "db21847d8045",
+   "be5124c9c10b",
    "f0b92d45c7b4",
    "1acb872cf41a",
    "3c085c311255",
    "7e9bbea05a14",
+   "8786fce5311a",
    "74aea3bbccb0",
    "4b88759e0376",
    "7fb2b1143a8b",
@@ -26122,6 +26646,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "04162edacbf6",
@@ -26170,7 +26695,9 @@
    "70580fe8c63e",
    "cc36596f1d27",
    "9e00f65d7929",
+   "1d23287e67da",
    "8d09fa27e88d",
+   "fc477a7baf9e",
    "68c9d9b28267",
    "e917a0f53e5e",
    "9159e745c22b",
@@ -26182,6 +26709,7 @@
    "1e324645aca8",
    "33c1042cff85",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "774d655163f9",
    "10259fd8a847",
@@ -26190,6 +26718,7 @@
    "bd50be8de2fb",
    "03056783ddfc",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "53b360bc1d23",
    "910906cd5bda",
    "ddfc7cde6f0d",
@@ -26208,12 +26737,14 @@
    "83114361171d",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "4a3f5d21205d",
    "6ec14b531f88",
    "7c55f677ca1b",
    "0f54a0165413",
    "eeaa41bff543",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "7bde77c83670",
    "4bcaf2891462",
    "e3bb5c53c793",
@@ -26238,8 +26769,10 @@
    "5c808e236d6f",
    "713fd74b5ad5",
    "c3bd47f6afa0",
+   "41a26db972a1",
    "9dbd7b02a673",
    "56a3082548bd",
+   "f9abd945cb91",
    "50cb4355e148",
    "4bd5eccc1479",
    "3a75413d534f",
@@ -26248,6 +26781,7 @@
    "17864cd6a583",
    "17af07240fa7",
    "77d82f10d193",
+   "8292007e3275",
    "83cf8c9a26eb",
    "1460c6d2de3d",
    "d839de1a620c",
@@ -26270,12 +26804,14 @@
    "bcf4bebc2b4e",
    "838514f6a8cc",
    "c4379ada5be6",
+   "1bb8466c1363",
    "ae07922c40db",
    "f39bc9451b64",
    "439056020c5c",
    "a292fecdc2d8",
    "12ba96ddddee",
    "db21847d8045",
+   "be5124c9c10b",
    "74aea3bbccb0",
    "77a9a3ea409a",
    "dc67b442cd13",
@@ -26299,6 +26835,7 @@
    "22c426cf1834",
    "ac90616a7e74",
    "9dae700b2418",
+   "51fff6f1f867",
    "60e98d284131",
    "633da35955d0",
    "6ee178ec69aa",
@@ -26342,6 +26879,7 @@
    "dfb6c2189878",
    "f71a9a7e77d5",
    "f2f4a3dee16b",
+   "9b72d6c90e31",
    "f772ba7cb347",
    "788a794292df",
    "1d480c9e55ea",
@@ -26385,6 +26923,7 @@
    "dc74d7a57183",
    "e80f5c1eba67",
    "c7368135e05a",
+   "0bb7468aa9d4",
    "cebe5e53966f",
    "93eec1f4ea06",
    "f95059d15add",
@@ -26430,6 +26969,7 @@
    "735dd69f61c7",
    "20d2eba9fd37",
    "69c704328943",
+   "1a3920d18843",
    "6daec542b6a3",
    "6c109d8d1e1f",
    "f5b48a7406bc",
@@ -26539,6 +27079,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "df7e23bb9f23",
    "cea5eeed9abe",
@@ -26566,6 +27107,7 @@
    "72b5216a3490",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "b375bc68201e",
    "3dc1a628e0fe",
@@ -26574,7 +27116,9 @@
    "70580fe8c63e",
    "ff4b5d61de82",
    "9e00f65d7929",
+   "1d23287e67da",
    "8d09fa27e88d",
+   "fc477a7baf9e",
    "e917a0f53e5e",
    "34f9195cd8bf",
    "9159e745c22b",
@@ -26586,6 +27130,7 @@
    "6e5eb49a0b65",
    "33c1042cff85",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "9de1cbd6e94e",
@@ -26634,9 +27179,11 @@
    "8404ef61602d",
    "5c808e236d6f",
    "c3bd47f6afa0",
+   "41a26db972a1",
    "d6449ab45bcf",
    "d725acf620e0",
    "e1c29589e27e",
+   "990d7188025c",
    "afb63000754d",
    "4c216b3fa02d",
    "a3d702dbc5f8",
@@ -26649,6 +27196,7 @@
    "984116ed141d",
    "d4d2b74e9742",
    "aaa82074976c",
+   "633ca86b4904",
    "834b8837b760",
    "e15850576da8",
    "2beb874d991e",
@@ -26672,6 +27220,7 @@
    "8529d2c94bb9",
    "0c972564a220",
    "9dae700b2418",
+   "51fff6f1f867",
    "d45f3f0f9a92",
    "199059549dee",
    "a82cb04b9a8f",
@@ -26746,6 +27295,7 @@
    "dcea9c711a5f",
    "77d4fc4631c7",
    "478556228f30",
+   "a7946a881cdf",
    "faa310c91ce1",
    "5bf74ccc1165",
    "51f393130635",
@@ -26790,7 +27340,9 @@
    "8db4f089106f",
    "41e65b18b71f",
    "18f30563e193",
+   "aff0c33048f2",
    "124185ab48c9",
+   "8ad8a16bbb59",
    "87fbfe0a28a7",
    "a8b8689deb23",
    "726995ef72d0",
@@ -26850,6 +27402,7 @@
    "a647717d5708",
    "3e86440cf8ad",
    "92fa51f9fe65",
+   "1fff0559e744",
    "92e3f8a50110",
    "d03a0f134cc5",
    "096e193f2492",
@@ -26952,6 +27505,7 @@
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "df7e23bb9f23",
    "a120d01129ea",
    "0c569ddc2451",
@@ -27003,11 +27557,14 @@
    "524d305cc3c3",
    "ff4b5d61de82",
    "9e00f65d7929",
+   "1d23287e67da",
    "68c9d9b28267",
    "e917a0f53e5e",
    "df7bccd1a91d",
    "ea3282f85656",
+   "aa20414988c2",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "4211c78dbd31",
    "e107b37cae1e",
    "6976cc7062ac",
@@ -27030,7 +27587,9 @@
    "198d33908b66",
    "4553e8e912de",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "67dd68ef5eb3",
+   "41a952e36d33",
    "e171968f216a",
    "8ba1bc228826",
    "6f24bd8fa0fe",
@@ -27058,6 +27617,7 @@
    "c43bb0ab5d88",
    "bd7206b792d1",
    "b9d7372e695b",
+   "cbe9e2b02a10",
    "5dc5f22c3c39",
    "f0ce3adbb6b7",
    "1a85f8ad0ce3",
@@ -27074,6 +27634,7 @@
    "1544f95557ca",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "e50436fd0021",
    "4f4adf30b1b4",
    "6cd57a8cde6c",
@@ -27101,6 +27662,7 @@
    "df87e771500b",
    "efe30902b28a",
    "c4379ada5be6",
+   "1bb8466c1363",
    "439056020c5c",
    "a1e4b6bb3df1",
    "932dfcf4ccc0",
@@ -27109,6 +27671,7 @@
    "1e25a2652ec1",
    "412289ffbbae",
    "c7368135e05a",
+   "0bb7468aa9d4",
    "b3c36dd4bd43",
    "a8098738da21",
    "416ccaf27451",
@@ -27132,8 +27695,10 @@
    "7e261795fe24",
    "d709175af37d",
    "b12dcdd9e846",
+   "311c0515da12",
    "151dcf3cf905",
    "724e0ebf677b",
+   "437445c85bb3",
    "c7d726cd61db",
    "777afce67840",
    "bb8800e20af0",
@@ -27192,6 +27757,7 @@
    "c8daadc752fa",
    "9b687d84450c",
    "36ed1ffd2a5e",
+   "2e652645b866",
    "266aaabb0ddd",
    "6f596d3d032a",
    "24c5dc5027eb",
@@ -27281,7 +27847,9 @@
    "dcbaebaef80b",
    "bbd0f3e21a5b",
    "9149da989577",
+   "1f2d2c0548c7",
    "0452f3debf96",
+   "987859947e10",
    "41f76b56d197",
    "dcb83217ff61",
    "214a32542d9c",
@@ -27413,6 +27981,7 @@
    "969688e6629b",
    "8b6f1717a665",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "04162edacbf6",
    "a120d01129ea",
@@ -27442,6 +28011,7 @@
    "fcfcc31de82e",
    "204dbb3364be",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "bc55b5d93241",
    "a5384c2ad5f1",
@@ -27449,8 +28019,10 @@
    "8e345ff0e6ff",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "58e2c1a76c12",
    "9f65b911d199",
@@ -27463,6 +28035,7 @@
    "9eb5924e66f0",
    "850b116c12f1",
    "a394ab304a9f",
+   "0c2ad0758a34",
    "7b2c4e50b7ca",
    "5205ba0a3e19",
    "ad2efb96a236",
@@ -27474,10 +28047,12 @@
    "c65b8e840a4b",
    "05d8e4a6eb24",
    "f89ebe7ea867",
+   "8cd2fe3e9ef0",
    "9bbce5fcda66",
    "7c150d6e7046",
    "f1d83e89b387",
    "bd114244b9db",
+   "d58cf4e5af29",
    "bab96272bb78",
    "7455eb1dacd0",
    "82586ba990dc",
@@ -27492,6 +28067,7 @@
    "516a19cb9896",
    "9159e745c22b",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "4e0ee7d9e5c1",
    "0f738ded3482",
    "9451823023c4",
@@ -27502,7 +28078,9 @@
    "df7bccd1a91d",
    "33c1042cff85",
    "ea3282f85656",
+   "aa20414988c2",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "22b971cb8394",
    "4211c78dbd31",
@@ -27513,6 +28091,7 @@
    "601adee8c0cc",
    "1de0b48f293a",
    "23013995e968",
+   "0caad066ce5a",
    "e107b37cae1e",
    "e692202f0217",
    "d0ed0aa4be62",
@@ -27522,6 +28101,7 @@
    "39cf8de64694",
    "834756cc85fb",
    "e59ad6b91b2d",
+   "6137ad23938a",
    "bdaaf6dc0185",
    "9f750873b3c1",
    "e0394dcc9c3d",
@@ -27535,10 +28115,12 @@
    "81d83f63151b",
    "f5f8ad249886",
    "1bdfa8e8d4e3",
+   "b0616f9b361b",
    "104d719d2b39",
    "abbd8098c7f3",
    "9cbf7785129d",
    "383d77b9b51f",
+   "5bd35ccdf678",
    "7c55f677ca1b",
    "1af6ba88be80",
    "3f9ba92441d8",
@@ -27580,15 +28162,19 @@
    "d2337ee67623",
    "be7db735d656",
    "d1e9d3ef3bb3",
+   "ed25444d2179",
    "68873502f553",
    "bcf4bebc2b4e",
    "7e9bbea05a14",
+   "8786fce5311a",
    "a167c006ca3d",
    "69c704328943",
+   "1a3920d18843",
    "091ed6e524c2",
    "416ccaf27451",
    "74e54cab5c4c",
    "478556228f30",
+   "a7946a881cdf",
    "bc08ec0cb702",
    "081bd8ce10d4",
    "98b8d7b9bff0",
@@ -27663,6 +28249,7 @@
    "9a5cb91484f3",
    "a127330799fa",
    "2b0bda7cb2af",
+   "b3ded841cb1d",
    "a06bfc097164",
    "477f1a3fccb4",
    "d7b7ff0480a8",
@@ -27718,6 +28305,7 @@
    "607c253d922e",
    "bebe3cb49e9c",
    "a2cd0aba94b6",
+   "b48047149bd9",
    "8adf5aab29a4",
    "07ad3349e95a",
    "f46c2f92ddd8",
@@ -27874,6 +28462,7 @@
    "969688e6629b",
    "8b6f1717a665",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "1094eb4da5a3",
    "d1417b72579e",
    "0250280af7bb",
@@ -27900,6 +28489,7 @@
    "29ea19de0bc4",
    "56c674f9e331",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "bda05084284e",
    "97fb4de5e64a",
@@ -27929,6 +28519,7 @@
    "9159e745c22b",
    "50348bea4afd",
    "2c7a493d9fa3",
+   "d6a93fc97547",
    "4e0ee7d9e5c1",
    "0f738ded3482",
    "9451823023c4",
@@ -27939,6 +28530,7 @@
    "8cedf881f5ce",
    "9d7936e74b3d",
    "026d2c3940e3",
+   "21df90ce59ab",
    "6647d25f203c",
    "46652549308d",
    "cf0084c25441",
@@ -27946,7 +28538,9 @@
    "cdc271078fdd",
    "3b48c4c518de",
    "ea3282f85656",
+   "aa20414988c2",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "d4cff7b375d5",
    "e04afd3b4bec",
@@ -28003,9 +28597,11 @@
    "4bfc8d0f558b",
    "17af07240fa7",
    "77d82f10d193",
+   "8292007e3275",
    "3eda8a7c893f",
    "8752b51ece62",
    "d12902108c81",
+   "6072dac81e2b",
    "41e5f6b42029",
    "1eb69e0893c6",
    "427c1b18a1ed",
@@ -28013,6 +28609,7 @@
    "9cb22f25cb34",
    "31b2ca2e4fe1",
    "0452f3debf96",
+   "987859947e10",
    "36b5820dcade",
    "9115a20df7db",
    "609109d77a51",
@@ -28036,7 +28633,9 @@
    "6e3696ce1435",
    "416aa3dc4343",
    "c867c51b62eb",
+   "853598fccb13",
    "fed1133c41db",
+   "a6480f93b0c6",
    "3ef53aabc9f7",
    "c29b9dbd711c",
    "f6b7fd5bf536",
@@ -28132,8 +28731,10 @@
    "7582844ab979",
    "00afdb5c6e3f",
    "3d99b6a879d6",
+   "355fad1e7fe3",
    "0cc364e52451",
    "3216b2cfede8",
+   "aafbac3e20e1",
    "bd22cfb205a5",
    "93fb642a7b0d",
    "d3a15aab6d25",
@@ -28321,13 +28922,16 @@
    "70580fe8c63e",
    "aa989b5a152b",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "c7b33c057ce5",
    "34f9195cd8bf",
    "839da13c57fd",
+   "5eb19d148f01",
    "9d7936e74b3d",
    "e5ba31e48036",
    "e54a08161f95",
    "026d2c3940e3",
+   "21df90ce59ab",
    "6647d25f203c",
    "7cf5e81bb947",
    "46652549308d",
@@ -28335,8 +28939,10 @@
    "0d0ef5cbe028",
    "04bd3ad9702b",
    "ea3282f85656",
+   "aa20414988c2",
    "2d42df36dc4d",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "774d655163f9",
@@ -28345,6 +28951,7 @@
    "ca3286cc3b1d",
    "e28fb0a11fe2",
    "4328fe9f1522",
+   "ff7e0a354e21",
    "e107b37cae1e",
    "494501cb4107",
    "61b15f661a52",
@@ -28363,6 +28970,7 @@
    "99a7c7fa8332",
    "baaf1731fed6",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "c8f274f61a31",
    "1c4f751f934f",
    "fd8f13611445",
@@ -28383,10 +28991,12 @@
    "b4eb0148292e",
    "5c808e236d6f",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "1fb7b7b4e904",
    "b79452a43d1b",
    "713fd74b5ad5",
    "c3bd47f6afa0",
+   "41a26db972a1",
    "421301f2ae40",
    "bed0abeb983e",
    "ebc21e1f02a0",
@@ -28396,15 +29006,18 @@
    "505b4861f0b7",
    "2c29ec7cba07",
    "77d82f10d193",
+   "8292007e3275",
    "c51829bbc6e9",
    "ffca405c3887",
    "1eb69e0893c6",
    "b15568edb5f1",
    "aaa82074976c",
+   "633ca86b4904",
    "5f40a46f6937",
    "062c9a102123",
    "a292fecdc2d8",
    "db21847d8045",
+   "be5124c9c10b",
    "4bcf739f26a6",
    "5ba0bf3b176a",
    "633da35955d0",
@@ -28415,7 +29028,9 @@
    "0a44486f95dd",
    "6f049ef8437b",
    "724e0ebf677b",
+   "437445c85bb3",
    "36ed1ffd2a5e",
+   "2e652645b866",
    "773cadd835f7",
    "6e065e3484c1",
    "4ac99292dd68",
@@ -28677,12 +29292,14 @@
    "bc57e433cdc7",
    "f0474227fa22",
    "334331f78620",
-   "c24af832c419"
+   "c24af832c419",
+   "a870041387a0"
   ],
   "25": [
    "6b7ff7e46570",
    "b2a4a6ed8ac1",
    "fabfd04c609c",
+   "c6486ab90cc8",
    "df7e23bb9f23",
    "0c569ddc2451",
    "fc2610248171",
@@ -28693,6 +29310,7 @@
    "544064f7e5e5",
    "a6c71f93583f",
    "042ccc402e0c",
+   "cd5bde9c031e",
    "6bb6f96fdd52",
    "f086a2921f00",
    "97704936e38d",
@@ -28723,8 +29341,10 @@
    "47f7436aab71",
    "76ba55a1acfa",
    "65651972c32e",
+   "bee9a8534985",
    "7949690bacf3",
    "563f13364df1",
+   "0e768abc56ab",
    "b5dd26ed853c",
    "9f65b911d199",
    "a8b886bf4d1d",
@@ -28745,6 +29365,7 @@
    "1407eb42eb48",
    "ff4b5d61de82",
    "0f4cd67dbc9e",
+   "b44477f698bf",
    "8cedf881f5ce",
    "7cf5e81bb947",
    "3aff705bd0ee",
@@ -28755,7 +29376,9 @@
    "788f461de8bb",
    "47f125fbd61c",
    "ea3282f85656",
+   "aa20414988c2",
    "ff1ee93b5c2f",
+   "0ce0315781e5",
    "c38ddea328e8",
    "687daca43f71",
    "774d655163f9",
@@ -28763,6 +29386,7 @@
    "220bc498a709",
    "1de0b48f293a",
    "23013995e968",
+   "0caad066ce5a",
    "10259fd8a847",
    "6976cc7062ac",
    "900cf97c3d49",
@@ -28791,8 +29415,10 @@
    "0f54a0165413",
    "092940616592",
    "6f79ecf98eea",
+   "7d889f9b1367",
    "7bde77c83670",
    "9d31cf066137",
+   "f145a4ee5b82",
    "4f452780d9e5",
    "6f24bd8fa0fe",
    "c29ca71b084d",
@@ -28806,6 +29432,7 @@
    "2b27d66dcdde",
    "29047953a226",
    "09fc9ec1c9da",
+   "7f1c3d93c260",
    "944157393274",
    "e11e651f517e",
    "d11a9aa5e605",
@@ -28813,12 +29440,15 @@
    "b75fdfd4184b",
    "6b763f843e31",
    "033323fecaa3",
+   "4296a60f046a",
    "a114d19a8616",
    "2967d0a571cf",
    "b9d7372e695b",
+   "cbe9e2b02a10",
    "6dc06be3fb4d",
    "589400cfbb40",
    "5d4caa357118",
+   "e45b42655756",
    "410fb2f20fc4",
    "3d096b0ad2c4",
    "afe67f001793",
@@ -28830,6 +29460,7 @@
    "d231c76a10f2",
    "1115f60605f9",
    "6acf965c54f8",
+   "8432c69f0d5d",
    "29c92720ac68",
    "6348b9ab9177",
    "f677ccb72c08",
@@ -28850,6 +29481,7 @@
    "a729ac9a1163",
    "75b35f7e57a4",
    "f2f4a3dee16b",
+   "9b72d6c90e31",
    "3f62270cfbee",
    "3c5eec7bf174",
    "e44da4eea3ec",
@@ -28906,6 +29538,7 @@
    "711c0d2cfaae",
    "24c8a6867a29",
    "a685cd25aa94",
+   "2c9f9718e184",
    "27d8fe63eb38",
    "bae12fecdaa0",
    "69c7e1a0ffbc",
@@ -29031,6 +29664,7 @@
    "2f237a8c9553",
    "f386b8db58e3",
    "a73f13e9fe95",
+   "0f937f8b8c05",
    "4cff590d8882",
    "d68c1d796a94",
    "1aae81959872",
@@ -29134,7 +29768,9 @@
    "731239be76bc",
    "faceac5f471e",
    "20f814655637",
-   "bfe8fece49b1"
+   "bfe8fece49b1",
+   "508a5086da84",
+   "e5c53012bd87"
   ]
  }
 }

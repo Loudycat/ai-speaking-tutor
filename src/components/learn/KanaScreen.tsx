@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useCourseId } from "@/lib/courseStore";
-import { kanaSteps, readingOf } from "@/lib/courses/ja/kana";
+import { kanaSteps, readingOf, soundOf } from "@/lib/courses/ja/kana";
 import { speak } from "@/lib/speak";
 import { cx } from "@/lib/cx";
 import { AppPage, panel } from "./ui";
@@ -29,7 +29,7 @@ export function KanaScreen() {
                 <h2 className="font-bold">{s.title} <span className="ml-2 text-sm font-normal text-ink-muted">with Unit {s.slot === 1 ? "1" : `slot ${s.slot}`}</span></h2>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {s.kana.map((k) => (
-                    <button key={k} type="button" onClick={() => speak(k)} className="flex min-w-16 flex-col items-center px-2 rounded-xl border-2 border-line bg-surface-2 py-2">
+                    <button key={k} type="button" onClick={() => speak(soundOf(k), true)} className="flex min-w-16 flex-col items-center px-2 rounded-xl border-2 border-line bg-surface-2 py-2">
                       <span lang="ja" className="text-3xl whitespace-nowrap">{k}</span>
                       <span className="text-sm text-ink-muted">{readingOf(k)}</span>
                     </button>

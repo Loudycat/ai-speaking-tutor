@@ -32,3 +32,6 @@ export const kanaSteps: KanaStep[] = [
 
 /** The sound of a kana (は shows as "ha", を as "o"), for the chart. */
 export const readingOf = (kana: string) => (kana === "ー" ? "(long)" : kanaToRomaji(kana));
+
+/** What is said when a kana is tapped: its katakana, which can only be read one way (は alone may come out as the particle "wa"). The long mark is heard on an "a". */
+export const soundOf = (kana: string) => (kana === "ー" ? "アー" : toKata(kana));
