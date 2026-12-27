@@ -1,16 +1,55 @@
 # Names for the app
 
-Researched 25 December 2026. Web addresses were checked that day at the official registries. **Nothing is reserved yet, so please don't share these names outside the team until we have bought the address.**
+Researched 25 to 27 December 2026. Web addresses were last checked on 27 December at the official registries. **Nothing is reserved yet, so please don't share these names outside the team until we have bought the address.**
 
 ## The short version
 
-1. **First choice: Blabrio.** "Bla" is chatter in most European languages, and ["brio"](https://en.wiktionary.org/wiki/brio) is spirit or liveliness in Spanish, Italian, Portuguese, French and English. It did well in every check, and I found nobody using it.
-2. **Runner-up: Cantalina.** The easiest to hear and spell. It sounds warm and calm, but it says "sing" more than "speak".
-3. **Best meaning: Blamigo.** "Bla" plus "amigo", a friend to chat with. Our four characters could be "the Blamigos". The problem is that English listeners often misspell it.
-4. All three are free as .com, .app and .ai. The .com and .app together cost about $20 for the first year.
+1. **First choice: Loudcat.** Two short words everyone knows. Our home page says "Speak out loud", and our tutor, Maya, is a cat.
+2. **Also good: Loudlion, Loudkitty and Hellobanana.** Loudlion is the same idea with a roar. Loudkitty is cuter, and even its .com is free. Hellobanana is silly, but nobody misspells it.
+3. **If we prefer one made-up word: Blabrio.** It did well in every check, and its .com, .app and .ai are all free.
+4. loudcat.app costs about $8 for the first year. loudcat.com belongs to someone else, but getloudcat.com and loudcatapp.com are free.
 5. Before deciding, say the names out loud to friends. Before launch, have a professional check the trademark.
 
-## The five finalists
+## Simple and catchy names (27 December)
+
+The team asked for simple, catchy names, so these are made of everyday words. I looked at about 370.
+
+| Name | The idea | Spelled right, 8 languages | Spelled right, English | Web address | Watch out for |
+|---|---|---|---|---|---|
+| **Loudcat** | "Speak out loud" + Maya the cat | 29 of 32 | 12 of 16 | .app and .ai free. The .com has been taken since 2006, with an empty page | Sometimes written "loud cats" or "loud cap". In US slang, ["loud"](https://www.urbandictionary.com/define.php?term=loud) can mean strong marijuana. [A music label](https://loudcatmusic.bandcamp.com/) and [a London social media agency](https://loudcat.social/) use the name |
+| **Loudlion** | The same idea, with a roar | 14 of 16 | 16 of 16 | .app and .ai free. The .com is for sale | [A London marketing agency](https://www.loudlion.io/) uses it. We have no lion character |
+| **Loudkitty** | The same idea, cuter | 10 of 16 | 16 of 16 | .com, .app and .ai free | Harder to spell outside English. Can sound like an app for children |
+| **Hellobanana** | Two words the whole world knows, and a banana is a toy phone | 16 of 16 | 16 of 16 | .app and .ai free. The .com is taken | Says little about learning to speak. "Banana" is sometimes an insult for Asian people. [A New York beauty wholesaler](https://www.hellobananany.com/) uses it |
+| **Mayasays** | Like the game "Simon says" | 3 of 16 | 13 of 16 | .com, .app and .ai free | Only works well for English speakers |
+
+"Spelled right" is the voice test explained further down. None of the five is close to an app name on the App Store in the US, Germany, Spain, Brazil or France.
+
+What they could say:
+
+- **Loudcat:** "From scaredy-cat to Loudcat." A ["scaredy-cat"](https://www.collinsdictionary.com/dictionary/english/scaredy-cat) is someone who is easily frightened, which is how many people feel about speaking a new language.
+- **Loudlion:** "Find your roar."
+- **Hellobanana:** "Pick up and say hello."
+- **Mayasays:** "Maya says it. Then you say it."
+
+Two very common English words survive in every language. Names with "say" or "meow" don't, because each language writes those sounds its own way.
+
+Simple names I dropped:
+
+| Name | Why |
+|---|---|
+| Bigmeow | 2 of 16, and a US studio [applied for the trademark](https://uspto.report/TM/99170754) in 2025 |
+| Loudfox | 12 of 16, and [a UK marketing agency](https://loudfox.uk/) uses it |
+| Loudmouse | [A US trademark in education](https://www.trademarkia.com/loudmouse-99036313) |
+| Speakitty, Speakabit | Both are already speaking apps ([Speakabit](https://play.google.com/store/apps/details?id=com.inovasiti.speakabit)) |
+| Bananatalk, Hablabla | A language exchange app and a Spanish practice site |
+| Chattycat, Echocat, Hellozoo | Already apps ([chatbot](https://apps.apple.com/us/app/chatty-cat/id6447483990?mt=12), [radio](https://apps.apple.com/us/app/echocat-ham-radio-remote/id6766321194), [pet shop](https://play.google.com/store/apps/details?id=com.hellozoo.android)) |
+| Sayboo, Hihola, Holacat | Misheard too often: 0, 9 and 11 of 16 |
+
+## Made-up names (25 December)
+
+This was the first list. Blabrio is still the best of these.
+
+### The five finalists
 
 | Name | Where it comes from | Spelled right, 8 languages | Spelled right, English | Web address | Watch out for |
 |---|---|---|---|---|---|
@@ -22,17 +61,17 @@ Researched 25 December 2026. Web addresses were checked that day at the official
 
 "Spelled right" is the voice test explained below. For comparison, Toyota got 13 of 16 in the eight-language test, which is about 26 of 32.
 
-## What each name could say
+### What each name could say
 
 - **Blabrio:** "Speak with brio."
 - **Cantalina:** "Find your voice."
 - **Blamigo:** "No blame, amigo." In German, ["sich blamieren"](https://www.duden.de/rechtschreibung/blamieren) means to make a fool of yourself, which is exactly what our learners are afraid of. So: "the friend you can make a fool of yourself with." A German podcast already jokes with the plural, [Dos Blamigos](https://podcasts.apple.com/us/podcast/dos-blamigos/id1558992697).
 
-## How I narrowed it down
+### How I narrowed it down
 
 1. **What rivals are called.** I read the names of 1,914 language apps on the US App Store. The crowded parts are learn (633), ling or lang (250), speak or speech (182), AI (166), voc, vox or voice (53) and talk (50). I avoided them. Talkly uses "talk", and Voquilo sounds like part of the "voc" group.
 2. **Free web address.** I looked up 2,141 ideas in the official .com registry, and 539 were free.
-3. **Say it, write it.** An AI voice said "The app is called …" in our eight languages, and a speech-to-text tool wrote down what it heard. I tested 69 names this way, with two voices each and four for the finalists, plus two known names (Toyota and Memrise) for comparison. The finalists also had an English-only test: eight voices, each with an American and a British accent.
+3. **Say it, write it.** An AI voice said "The app is called …" in our eight languages, and a speech-to-text tool wrote down what it heard. For the made-up list I tested 69 names this way, with two voices each and four for the finalists, plus two known names (Toyota and Memrise) for comparison. The finalists also had an English-only test: eight voices, each with an American and a British accent.
 4. **Conflicts and bad meanings.** For the leaders I checked the App Store in the US, Germany, Spain, Brazil and France, a slang dictionary (the page for Cocorita would not open), web search and a free trademark search site.
 
 Made-up words also have a legal advantage: they are [the easiest kind of name to protect](https://www.uspto.gov/trademarks/basics/strong-trademarks).
@@ -44,7 +83,7 @@ The voice test showed which sounds to avoid:
 - **V turns into something else.** Miavo came back as "mialvo" or "miau".
 - **A soft first syllable gets lost in English.** Blamigo came back as "blimigo".
 
-## Good names I dropped
+### Good names I dropped
 
 | Name | Why |
 |---|---|
@@ -61,14 +100,14 @@ If none of the five fits, these also have a free .com: Blabina, Blarita and Imit
 
 - **Real people.** The voice test used AI voices and an AI listener.
 - **Native speakers.** Nobody has yet told us how these names feel in each language.
-- **Trademarks.** The [free search site](https://www.trademarkelite.com/) showed nothing for Blabrio, Cantalina, Blamigo or Lunabla, and one lapsed US trademark for Cocorita, a cocktail. That is a first look, not legal clearance.
-- **Social media.** On YouTube, @blabrio and @blamigo are free and @cantalina is taken. Instagram, TikTok and X need a look by hand.
+- **Trademarks.** The [free search site](https://www.trademarkelite.com/) showed nothing for Loudlion, Loudkitty, Hellobanana, Mayasays, Blabrio, Cantalina, Blamigo or Lunabla. It showed two dead US trademarks: Loudcat, for bags and clothes, and Cocorita, a cocktail. That is a first look, not legal clearance.
+- **Social media.** On YouTube, @loudkitty, @mayasays, @blabrio and @blamigo are free. @loudcat, @loudlion, @hellobanana and @cantalina are taken. Instagram, TikTok and X need a look by hand.
 - **Voquilo and Talkly.** I did not test them, because that means sending our working names to outside services.
 
 ## How to choose this weekend
 
-1. **Buy the favourite's .com and .app first.** Current prices are [about $11 a year for .com, and about $8 for .app in the first year, then $14](https://costgoat.com/pricing/cloudflare-domains). A .ai address has to be bought for two years, about $160.
-2. **Send a voice note** with the three names to 5 to 10 friends who have not seen them written. Ask them to write each one down and guess what the app does.
+1. **Buy the favourite's address first.** For Loudcat that is loudcat.app, plus getloudcat.com or loudcatapp.com. Current prices are [about $11 a year for .com, and about $8 for .app in the first year, then $14](https://costgoat.com/pricing/cloudflare-domains). A .ai address has to be bought for two years, about $160.
+2. **Send a voice note** with your two or three favourites to 5 to 10 friends who have not seen them written. Ask them to write each one down and guess what the app does.
 3. **Ask one native speaker per language** whether any of them sounds bad or silly.
 4. **Pick the name most people spell right and like saying.**
 5. **Before launch, pay for a proper trademark check** in the US and the EU, for software and education.
