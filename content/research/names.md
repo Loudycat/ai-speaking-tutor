@@ -4,20 +4,68 @@ Researched 25 to 27 December 2026. Web addresses were last checked on 27 Decembe
 
 ## The short version
 
-1. **First choice: Bye Bye Shy.** It says what the app does: you stop being shy about speaking. It rhymes, it is three tiny words, and people everywhere already say "bye bye".
-2. **Four more good ones, each with its own mood:** Easier Said (grown-up), Nice Accent (a compliment), Repeat After Meow (funny) and Talkadabra (magic).
-3. All five got 16 of 16 in the English voice test. Across our eight languages, Bye Bye Shy and Nice Accent did best, with 28 of 32.
-4. byebyeshy.app costs about $8 for the first year. The .com belongs to someone else and shows an empty page.
-5. Before deciding, ask a German speaker about the word "shy", and say the names out loud to friends. Before launch, have a professional check the trademark.
+1. **First choice: Cancan.** It is one short word that people in many countries already know. In French it means gossip, and in English you hear "can! can!". So the slogan writes itself: "Can you speak Spanish? You can-can."
+2. **Three more good words:** Dabra is the easiest to own, Mambo is the easiest to say, and Catchy has a cat inside.
+3. The address youcancan.app is free. The normal price is about $8 for the first year. The word alone (cancan.com, .app and .ai) is taken.
+4. Before deciding, ask a French speaker how "cancan" feels, and say the names out loud to friends. Before launch, have a professional check the trademark. The founder of a Romanian news site called Cancan already has one in the EU.
 
-## The five best names (27 December)
+## One-word names (27 December)
 
-The first simple list, with Loudcat, was mostly an animal next to "loud" or "say". So I started again from the meaning. These are phrases people already know that also say something about speaking. I checked about 240 ideas.
+Names like Duolingo and Babbel are one word, so this list is too. I started from short words that people in many countries already say.
+
+| Name | The idea | Spelled right, 8 languages | Spelled right, English | Web address | Watch out for |
+|---|---|---|---|---|---|
+| **Cancan** | [Gossip](https://en.wiktionary.org/wiki/cancan) in French, "can! can!" in English, and a cheerful dance | 14 of 16 | 5 of 8 | youcancan.app and speakcancan.com free. The .com, .app and .ai of the word alone are taken | In English some people write "Kankan". [A Romanian celebrity news site](https://ro.wikipedia.org/wiki/Cancan_%28ziar%29) and [a small habit tracker](https://apps.apple.com/us/app/cancan-make-your-everyday/id6755475322) have the same name. Gossip is not always kind. The dance is a little cheeky, and the slang dictionary has a few crude jokes about it |
+| **Dabra** | The end of "abracadabra": you say it, and it happens | 13 of 16 | 7 of 8 | dabra.app free. The .com and .ai are taken | Some people will read "da bra". Dabra is also a town in India, where a few small tutoring apps use the name |
+| **Mambo** | A happy dance that everyone can say. It is also a [casual hello](https://lexifari.com/phrases/greetings) in Swahili | 16 of 16 | 8 of 8 | heymambo.app and speakmambo.com free. The .com, .app and .ai are taken | Very crowded: [a supermarket chain in Brazil](https://www.mambo.com.br/quem-somos), [a kitchen robot in Spain](https://cecotec.es/es/robots-de-cocina/mambo-11090) and [a small Swedish language game for children](https://apps.apple.com/us/app/mambo/id1157995641) |
+| **Catchy** | Easy to remember, with a cat inside | 10 of 16 | 7 of 8 | heycatchy.app and heycatchy.com free. The .com, .app and .ai are taken | Says nothing about speaking. Several small apps have the name, and one US trademark covers an app that recognises songs |
+
+I found no language app called Cancan, Dabra or Catchy on the App Store or Google Play.
+
+What they could say:
+
+- **Cancan:** "Can you speak Spanish? You can-can."
+- **Dabra:** "Say it, and it happens."
+- **Mambo:** "Mambo italiano. Mambo español."
+- **Catchy:** "Languages that stick."
+
+Cancan also comes with two good stories for a speaking app:
+
+- An old story says the French word comes from scholars in Paris who argued about how to *pronounce* a Latin word. [It may not be true](https://books.openedition.org/pupvd/30877?lang=en), so we should say "the story goes".
+- One of the best-known English tongue twisters is ["Can you can a can as a canner can can a can?"](https://www.berlitz.com/blog/english-tongue-twisters)
+
+How many trademark records exist for each word, on a free search site:
+
+| Name | US | EU |
+|---|---|---|
+| Cancan | 7. I saw none for software or teaching | 10, five of them active. The site doesn't show what they cover |
+| Dabra | 2, both dead | 0 |
+| Mambo | 74. Of the ten I could see, one active record covers software | 25. Of the ten I could see, eight are active |
+| Catchy | 10, one of them for the song app | 3, all active |
+
+One-word names I dropped:
+
+| Name | Why |
+|---|---|
+| Caramba | 12 of 16, and 4 of 8 in English. Germans wrote it with a K, and [Karamba](https://www.crunchbase.com/organization/karamba) is an online casino |
+| Chachacat | 14 of 16, and 7 of 8 in English. chachacat.app is free, but it is one more cat mix |
+| Okidoki | 6 of 16, and 1 of 8 in English, because people spell "okey-dokey" in many ways |
+| Ditto | 11 of 16, and 8 of 8 in English, but [an online language school](https://ditto-online.com/) has the name |
+| Motto | 8 of 16, and 8 of 8 in English, but [an agency for English courses](https://motto.ie/) has the name |
+| Limba | Means "language" in Romanian. Already [a language app](https://apps.apple.com/us/app/limba-cours-de-langues-audio/id6748860563) |
+| Unshy | Already [an app for social anxiety](https://apps.apple.com/us/app/unshy-beat-social-anxiety/id6747142039) |
+| Pronto | Already [a big messaging app](https://apps.apple.com/us/app/pronto-team-communication/id1258991852) in the education part of the App Store |
+| Zungo | From the German word for tongue. 11 of 16, and 6 of 8 in English. zungo.app is free, but it is a made-up word |
+| Loudo, Abracat, Miambo, Bello, Mello, Hopla, Kazoo | Misheard too often: 3, 3, 3, 4, 4, 5 and 6 of 16 |
+
+## Phrase names (27 December)
+
+These are phrases people already know that also say something about speaking. I checked about 240 ideas. They are too long for the name of an app, but they make good slogans.
 
 | Name | The idea | Spelled right, 8 languages | Spelled right, English | Web address | Watch out for |
 |---|---|---|---|---|---|
 | **Bye Bye Shy** | Wave goodbye to being shy | 28 of 32 | 16 of 16 | .app and .ai free. The .com has been taken since 2013, with an empty page | In German, "shy" sounds like the first part of "Scheiße", a swear word. A rival, [Gliglish](https://gliglish.com/), has the line "Bye bye fear, hello confidence!" on its home page |
-| **Easier Said** | From "easier said than done" | 25 of 32 | 16 of 16 | .app and .ai free. The .com has been taken since 2011 | You need good English to get the joke. Small, unrelated users: [a dictation tool for Mac](https://github.com/lousykiller/easier-said-releases), [a copywriter](https://www.easier-said.com/about) and a record label |
+| **Easier Said** | From "easier said than done" | 25 of 32 | 16 of 16 | .app and .ai free. The .com has been taken since 2011 | You need good English to get the joke. Small, unrelated users: [a dictation tool for Mac](https://github.com/lousykiller/easier-said-releases), a copywriter and a record label |
 | **Nice Accent** | The compliment every learner wants to hear | 28 of 32 | 16 of 16 | .app and .ai free. The .com belongs to a domain seller | Can sound like an app for pronunciation only. Some people don't like comments about their accent |
 | **Repeat After Meow** | "Repeat after me", said by our cat | 26 of 32 | 16 of 16 | .com, .app and .ai free | Too long to fit under an app icon. Could be mistaken for a cat translator. Ties us to the cat |
 | **Talkadabra** | "Talk" + "abracadabra" | 14 of 32 | 16 of 16 | .com, .app and .ai free | Hard to spell outside English, and misheard twice in the English part of the eight-language test. Sounds a little like [TalkAbroad](https://www.talkabroad.com/), which sells conversation practice |
@@ -61,7 +109,7 @@ Slogans that work with any name:
 
 ## The first simple list (27 December)
 
-This list came before the five above. The names are made of everyday words, and I looked at about 370.
+This list came before the phrase names. The names are made of everyday words, and I looked at about 370.
 
 | Name | The idea | Spelled right, 8 languages | Spelled right, English | Web address | Watch out for |
 |---|---|---|---|---|---|
@@ -146,21 +194,21 @@ What the voice test taught me:
 - **Very common English words survive in every language.** "Bye bye", "nice" and "hello" came back right almost everywhere.
 - **Names with "say" or "meow" as one word don't.** Each language writes those sounds its own way.
 - **Double letters disappear.** Affabla came back as "afabla".
-- **K and C get mixed up.** Amikovo came back as "amicovo", and Talkadabra as "tocadabra".
+- **K and C get mixed up.** Amikovo came back as "amicovo", Talkadabra as "tocadabra", and Cancan as "kankan" in English.
 - **V turns into something else.** Miavo came back as "mialvo" or "miau".
 - **A soft first syllable gets lost in English.** Blamigo came back as "blimigo".
 
 ## What is still unchecked
 
 - **Real people.** The voice test used AI voices and an AI listener.
-- **Native speakers.** Nobody has yet told us how these names feel in each language. The most important question is how "Bye Bye Shy" sounds to Germans.
-- **Trademarks.** The [free search site](https://www.trademarkelite.com/) showed nothing for Bye Bye Shy, Easier Said, Nice Accent, Repeat After Meow, Talkadabra, Loudlion, Loudkitty, Hellobanana, Mayasays, Blabrio, Cantalina, Blamigo or Lunabla. It showed two dead US trademarks: Loudcat, for bags and clothes, and Cocorita, a cocktail. That is a first look, not legal clearance.
-- **Social media.** On YouTube, @byebyeshy, @niceaccent, @repeataftermeow, @talkadabra, @loudkitty, @mayasays, @blabrio and @blamigo are free. @easiersaid, @loudcat, @loudlion, @hellobanana and @cantalina are taken. Instagram, TikTok and X need a look by hand.
+- **Native speakers.** Nobody has yet told us how these names feel in each language. The most important question is how "Cancan" feels to French speakers.
+- **Trademarks.** The numbers for the one-word names are in their own section above. For Cancan, a professional should look first at the EU trademark that belongs to the founder of the Romanian news site. For the older lists I searched only US records. The [free search site](https://www.trademarkelite.com/) showed nothing for Bye Bye Shy, Easier Said, Nice Accent, Repeat After Meow, Talkadabra, Loudlion, Loudkitty, Hellobanana, Mayasays, Blabrio, Cantalina, Blamigo or Lunabla. It showed two dead US trademarks: Loudcat, for bags and clothes, and Cocorita, a cocktail. That is a first look, not legal clearance.
+- **Social media.** On YouTube, @speakcancan, @cancanapp, @dabra, @heycatchy, @speakmambo, @byebyeshy, @niceaccent, @repeataftermeow, @talkadabra, @loudkitty, @mayasays, @blabrio and @blamigo are free. @cancan, @youcancan, @mambo, @heymambo, @easiersaid, @loudcat, @loudlion, @hellobanana and @cantalina are taken. Instagram, TikTok and X need a look by hand.
 - **Voquilo and Talkly.** I did not test them, because that means sending our working names to outside services.
 
 ## How to choose this weekend
 
-1. **Buy the favourite's address first.** For Bye Bye Shy that is byebyeshy.app, plus getbyebyeshy.com or byebyeshyapp.com. Current prices are [about $11 a year for .com, and about $8 for .app in the first year, then $14](https://costgoat.com/pricing/cloudflare-domains). A .ai address has to be bought for two years, about $160.
+1. **Buy the favourite's address first.** For Cancan that is youcancan.app, plus speakcancan.com. For Dabra it is dabra.app. Normal prices are [about $11 a year for .com, and about $8 for .app in the first year, then $14](https://costgoat.com/pricing/cloudflare-domains). Some short .app names cost more, so check the price before paying. A .ai address has to be bought for two years, about $160.
 2. **Send a voice note** with your two or three favourites to 5 to 10 friends who have not seen them written. Ask them to write each one down and guess what the app does.
 3. **Ask one native speaker per language** whether any of them sounds bad or silly.
 4. **Pick the name most people spell right and like saying.**
