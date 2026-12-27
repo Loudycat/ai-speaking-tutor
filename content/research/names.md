@@ -45,6 +45,11 @@ Simple names I dropped:
 | Chattycat, Echocat, Hellozoo | Already apps ([chatbot](https://apps.apple.com/us/app/chatty-cat/id6447483990?mt=12), [radio](https://apps.apple.com/us/app/echocat-ham-radio-remote/id6766321194), [pet shop](https://play.google.com/store/apps/details?id=com.hellozoo.android)) |
 | Sayboo, Hihola, Holacat | Misheard too often: 0, 9 and 11 of 16 |
 
+Other simple names. I checked their addresses on 27 December, but not their trademarks or how they sound:
+
+- **.com and .app free:** Chattermelon, Howdysay, Howdyasay, Saykitty, Saypup, Saynoodle, Blabcat, Blabbycat, Blabberry, Blabjam, Ciaolala, Bonhola, Hiheyhola, Purroar, Boldmeow, Chattermeow, Speakzoo, Peachysay, Yippysay, Hoopsay.
+- **.app free, .com taken:** Loudpanda, Loudtiger, Loudbunny, Loudzoo, Loudhello, Loudlemon, Loudmango, Loudling, Loudo, Ciaocat, Ciaomiao, Catstongue, Catmic, Catsay, Speakcat, Chattyzoo, Chattykitty, Chattyfrog, Mightymeow, Tinyroar, Tomayto, Saybonjour, Saybravo, Sayciao, Saywow, Sayyay, Sayberry, Saybean, Saybit, Sayaloud, Saymama, Sayhuh, Icansay, Cansay, Ohsay, Pipsays, Ohmaya, Holahey, Halola, Micpop, Vozoo, Talkabit, Chatabit, Chatberry, Natterly, Bloopy, Bonmot.
+
 ## Made-up names (25 December)
 
 This was the first list. Blabrio is still the best of these.
@@ -94,7 +99,7 @@ The voice test showed which sounds to avoid:
 | Miabla | Sounds almost the same as Yabla |
 | Bocarina | Already a brand of [nose flute](https://www.danmoi.com/clarytone-bocarina-noseflute) |
 
-If none of the five fits, these also have a free .com: Blabina, Blarita and Imitando (14 of 16), Serenatina and Blabuela (13 of 16), Braverina (12 of 16), Boldita (11 of 16).
+If none of the five fits, these also have a free .com: Blabina, Blarita and Imitando (14 of 16), Blabuela (13 of 16), Braverina (12 of 16), Boldita (11 of 16). Serenatina was on this list too, but someone registered serenatina.com on 27 December.
 
 ## What is still unchecked
 
