@@ -53,7 +53,7 @@ All three share one frame: full screen without the side menu, as in lessons. A c
 
 1. **Meet the people.** One picture, one sentence, one Start button.
 2. **Line by line.** The speaker's character talks and the others listen. Again, Slow and English are the only extra buttons. Tap a word for its meaning.
-3. **A question in the middle**, right after the line it is about.
+3. **A few questions**, after the whole story. A wrong answer shows the line that has the answer. (First built with each question in the middle of the story, then moved: 358 of the 425 stories stopped four times in about 12 lines, which broke the flow. No study we found compares the two for listening in a new language.)
 4. **Now you play a part.** The learner says one character's lines and the others answer.
 5. **The end.** Saved words go to Review, and the next story is offered. The full text stays available to read again.
 
@@ -84,7 +84,7 @@ Add one **Practice** tab to the phone's bottom menu, holding Stories, Free talk 
 
 | Order | Step | Why here | What it needs |
 |---|---|---|---|
-| 1 | Stories (built 28 December 2026) | The biggest change, and every picture and voice already exists | Each of the 1,691 questions now has the number of the line it is about |
+| 1 | Stories (built 28 December 2026) | The biggest change, and every picture and voice already exists | Each of the 1,691 questions now has the number of the line that answers it |
 | 2 | Free talk | Uses the same frame and today's pictures | A "get ready" and a "do it again" screen, and a new talk screen |
 | 3 | Sound clinic | Uses the same frame and today's words | One guided run in place of five tabs, and two kinds of opening. Hearing the words in all four voices needs 684 more short clips, well under $1 to record |
 | 4 | Phone menu | One Practice tab only makes sense when all three are good | A small change to the menu |

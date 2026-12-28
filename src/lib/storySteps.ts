@@ -5,12 +5,11 @@ import type { Story, StoryLine } from "@/lib/course";
 /** One screen of a story: a line someone says, or a question. Both count from 0. */
 export type StoryStep = { k: "line"; i: number } | { k: "ask"; q: number };
 
-/** The story in order: each line, then the questions that line settles. */
-export const stepsOf = (story: Story): StoryStep[] =>
-  story.lines.flatMap((_, i): StoryStep[] => [
-    { k: "line", i },
-    ...story.questions.flatMap((q, n): StoryStep[] => (q.line === i + 1 ? [{ k: "ask", q: n }] : [])),
-  ]);
+/** The whole story first, without stopping, then its questions in the order the story answers them. */
+export const stepsOf = (story: Story): StoryStep[] => [
+  ...story.lines.map((_, i): StoryStep => ({ k: "line", i })),
+  ...story.questions.map((_, q) => q).sort((a, b) => story.questions[a].line - story.questions[b].line).map((q): StoryStep => ({ k: "ask", q })),
+];
 
 /** Who speaks in a story, in the order they first speak. */
 export const peopleIn = (story: Story): string[] => [...new Set(story.lines.map((l) => l.who))];

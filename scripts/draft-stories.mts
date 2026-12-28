@@ -180,7 +180,7 @@ ${profile.extra}
 English:
 - American English (apartment, elevator, vacation, movies, soccer). Translate the meaning naturally; keep what is said, not a word-for-word gloss.
 
-Questions: 4 per story, each answerable from the story alone, with 3 options and exactly one right. Wrong options must be clearly wrong given the story (not nearly right). Spread the right answers over positions 0, 1 and 2. Ask about what happened and what was said, in simple English. Each question is shown right after one line: give that line's number, counted from 1. It is the first line after which the answer is certain; when a plan is agreed over several lines, the line that agrees to it. Ask at most two questions after the same line.
+Questions: 4 per story, each answerable from the story alone, with 3 options and exactly one right. Wrong options must be clearly wrong given the story (not nearly right). Spread the right answers over positions 0, 1 and 2. Ask about what happened and what was said, in simple English. They are asked after the story, and a wrong answer shows the line that has the answer: give that line's number, counted from 1. It is the first line after which the answer is certain; when a plan is agreed over several lines, the line that agrees to it.
 
 Glossary: for every word in your lines that is not in the existing glossary, give the key (lower case, without ¿ ? ¡ ! , .; keep apostrophes and hyphens: ${courseId === "fr" ? "j'ai, d'accord, est-ce" : "no changes"}) and a short English meaning for how it is used here. A person's name: "Name (a name)". If the word is a verb form, say so: "I have (from avoir)" style, briefly.`;
 

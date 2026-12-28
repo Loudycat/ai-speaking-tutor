@@ -26,7 +26,7 @@ const VOICES: Voice[] = ["maya", "pip", "sunny", "momo"];
 
 type Phase =
   | { k: "start" }
-  /** Line by line, with a question after the line it is about. */
+  /** The story line by line, then the questions about it. */
   | { k: "read"; at: number }
   /** Choosing whose lines to say. */
   | { k: "cast" }
@@ -57,7 +57,7 @@ function useVoice() {
   return { say, soon, stop, talking };
 }
 
-/** One story as a little play: meet the people, follow it line by line, answer as you go, then play a part yourself. */
+/** One story as a little play: meet the people, follow it line by line, answer a few questions, then play a part yourself. */
 export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; next?: Story; onExit: () => void; onNext: () => void }) {
   usePreloadCast();
   const { meta, glossary, storyVoices } = useActiveCourse();
@@ -126,6 +126,7 @@ export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; nex
         <Frame long key={phase.at} foot={<Foot right={<Go key={done ? "go" : "wait"} autoFocus={done} disabled={!done} onClick={() => read(phase.at + 1)}>Continue</Go>} />}
           scene={<Asks voice={host} mood={!done ? "think" : mine === q.answer ? "happy" : "listen"} top={top(progress)}><h1 id="ask" className="text-xl font-bold text-balance sm:text-3xl">{q.q}</h1></Asks>}>
           <div className="mx-auto w-full max-w-[640px] px-5 pt-5">
+            <p className="mb-2.5 font-bold text-ink-muted">Question {phase.at - story.lines.length + 1} of {total}</p>
             <div role="radiogroup" aria-labelledby="ask" className="grid gap-2.5">
               {q.options.map((o, k) => {
                 const good = done && k === q.answer, bad = done && k === mine && !good;

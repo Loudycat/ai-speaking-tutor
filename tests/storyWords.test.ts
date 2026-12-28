@@ -28,12 +28,14 @@ for (const { meta, stories, glossary } of COURSES) {
     }
   });
 
-  test(`${meta.language}: the player shows every line once and asks every question once, after the line that settles it`, () => {
+  test(`${meta.language}: the player tells the whole story first, then asks every question once, in the story's order`, () => {
     for (const s of stories) {
       const steps = stepsOf(s);
       assert.deepEqual(steps.flatMap((x) => (x.k === "line" ? [x.i] : [])), s.lines.map((_, i) => i), `story ${s.id}: lines`);
       assert.deepEqual(steps.flatMap((x) => (x.k === "ask" ? [x.q] : [])).sort(), s.questions.map((_, i) => i), `story ${s.id}: a question has a line number that isn't in the story`);
-      steps.forEach((x, n) => { if (x.k === "ask") assert.ok(steps.slice(0, n).some((y) => y.k === "line" && y.i === s.questions[x.q].line - 1), `story ${s.id}: “${s.questions[x.q].q}” comes too early`); });
+      const asked = steps.slice(s.lines.length).map((x) => (x.k === "ask" ? s.questions[x.q].line : assert.fail(`story ${s.id}: a line comes after a question`)));
+      assert.deepEqual(asked, [...asked].sort((a, b) => a - b), `story ${s.id}: questions out of order`);
+      for (const n of asked) assert.ok(Number.isInteger(n) && n >= 1 && n <= s.lines.length, `story ${s.id}: line ${n} isn't in the story`);
     }
   });
 }
