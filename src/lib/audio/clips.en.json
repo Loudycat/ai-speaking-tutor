@@ -1133,6 +1133,10 @@
    "86e79704ec58",
    "cefde08f4ec2"
   ],
+  "could you stop here please?": [
+   "46ab9bd69316",
+   "b6a40c0c5181"
+  ],
   "could you take a message": [
    "bbcaf9ab4214",
    null
@@ -1328,6 +1332,10 @@
   "do you have something for a headache?": [
    "757d34fffa64",
    "52b1b4cc790b"
+  ],
+  "do you have something for a sore throat?": [
+   "50479521b278",
+   "70acab9d53fb"
   ],
   "do you have this in black": [
    "cbb74aeaf58c",
@@ -1604,6 +1612,10 @@
   "excuse me where's the bus stop?": [
    "b4e84d463a2e",
    "936a604d0ff1"
+  ],
+  "excuse me where's the station?": [
+   "bf6435a098c4",
+   "5d9ae0e61ac6"
   ],
   "expensive": [
    "7ca24c936b57",
@@ -3149,6 +3161,10 @@
    "ddb7d7d84e8f",
    "0a3cf7afe084"
   ],
+  "i live in": [
+   "37fe13624f80",
+   "83eb60128c70"
+  ],
   "i live in a small town": [
    "95214b1e08c6",
    "81e7de0a8244"
@@ -3425,6 +3441,10 @@
    "853bf319b2f8",
    null
   ],
+  "i'd like some soup": [
+   "2f0f2b77fae2",
+   "3bbac836f752"
+  ],
   "i'd like to": [
    null,
    "e0d7896a38d1"
@@ -3620,6 +3640,10 @@
   "i'm free on saturday": [
    "71ae4206b18c",
    "63096b74c126"
+  ],
+  "i'm from": [
+   "772e9a493178",
+   "fc19f31b50cf"
   ],
   "i'm from brazil": [
    "e727abf99d33",
@@ -4836,6 +4860,10 @@
   "my husband is a doctor": [
    "96b2221b49af",
    "ac77a62a93de"
+  ],
+  "my name is": [
+   "39e2896153ca",
+   "af4151529391"
   ],
   "my name is anna": [
    "9d6e84de7a7b",
@@ -6461,6 +6489,10 @@
    "748cf8857796",
    "6d4065fc9356"
   ],
+  "thank you goodbye": [
+   "89f6e3ea736c",
+   "b80eded85144"
+  ],
   "thank you ma'am": [
    "47c7536b2ecc",
    null
@@ -7012,6 +7044,10 @@
   "to / the": [
    "4a3432fe2ed4",
    null
+  ],
+  "to the airport please": [
+   "6c08694cf9bb",
+   "17f8abc65fd1"
   ],
   "today": [
    "f6e6746f11e9",

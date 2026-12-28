@@ -27,6 +27,7 @@ for (const c of COURSES) {
     "sound clinic": c.drills.flatMap((d) => [...d.items.flat(), ...d.sentences].map((w) => w.es)),
     phrasebook: c.phrasebook.flatMap((k) => k.phrases.map((p) => p.es)),
     "free-talk example": c.taste.filter((l) => l.who === "partner").map((l) => l.es),
+    "free-talk phrases": c.scenarios.flatMap((s) => s.starters.map((p) => p.es)),
     ...(id === "ja" && { "kana chart": kanaSteps.flatMap((s) => s.kana.map(soundOf)) }),
   };
   for (const [kind, lines] of Object.entries(spoken)) {

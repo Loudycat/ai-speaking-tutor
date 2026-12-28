@@ -1,27 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Cast, usePreloadCast } from "@/components/buddy/Cast";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
 import type { Story, Voice } from "@/lib/course";
 import { useActiveCourse } from "@/lib/courseStore";
-import { listenMessage, scoreSpeech, useCanListen, useListen, type Score } from "@/lib/listen";
+import { listenMessage, useCanListen } from "@/lib/listen";
 import { useOnline } from "@/lib/online";
 import { useOpenPractice } from "@/lib/practiceClock";
 import { addToReview } from "@/lib/progressStore";
 import { sfx } from "@/lib/sfx";
-import { speakAs, stopSpeaking } from "@/lib/speak";
 import { useSpeakingPause } from "@/lib/speakingPause";
 import { bareWord, isName, peopleIn, stepsOf, wordsIn } from "@/lib/storySteps";
 import { recordQuiz, recordReadAloud, understood, useStories } from "@/lib/storyStore";
 import { ProgressBar } from "./LessonStep";
+import { Foot, Frame, Go, Heard, helpName, MicButton, Said, Tool, Top, useSayLine, useVoice, type VoiceControl } from "./Player";
 import { Asks, Scene, type Player } from "./Scene";
 import { SpeakingPaused } from "./ui";
 
-/** Enough of the words were heard: the play goes on by itself. */
-const GOOD = 80;
 const VOICES: Voice[] = ["maya", "pip", "sunny", "momo"];
 
 type Phase =
@@ -34,28 +32,6 @@ type Phase =
   | { k: "end" }
   /** The whole story on one page, to read or hear again. */
   | { k: "text"; back: "start" | "end" };
-
-/** Says one thing at a time. Anything newer, and leaving the page, cancels what was to come after it. */
-function useVoice() {
-  const turn = useRef(0);
-  const [talking, setTalking] = useState(false);
-  const stop = useCallback(() => { turn.current++; stopSpeaking(); setTalking(false); }, []);
-  /** Say a line. `then` runs once it has been heard, after a breath. */
-  const say = useCallback((who: Voice, text: string, how: { slow?: boolean; faster?: number; /** A word on its own: nobody on the stage is talking. */ aside?: boolean } = {}, then?: () => void) => {
-    const mine = ++turn.current, began = Date.now();
-    setTalking(!how.aside);
-    speakAs(who, text, how.slow, () => {
-      if (turn.current !== mine) return;
-      setTalking(false);
-      // A device that can't play it "ends" at once: leave time to read the line.
-      if (then) setTimeout(() => { if (turn.current === mine) then(); }, Math.max(350, 1500 - (Date.now() - began)));
-    }, how.faster);
-  }, []);
-  /** Go on in a moment, unless something else happens first. */
-  const soon = useCallback((ms: number, then: () => void) => { const mine = ++turn.current; setTimeout(() => { if (turn.current === mine) then(); }, ms); }, []);
-  useEffect(() => stop, [stop]);
-  return { say, soon, stop, talking };
-}
 
 /** One story as a little play: meet the people, follow it line by line, answer a few questions, then play a part yourself. */
 export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; next?: Story; onExit: () => void; onNext: () => void }) {
@@ -105,7 +81,7 @@ export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; nex
   const finish = (score: number | null) => { voice.stop(); setActed(score); setPhase({ k: "end" }); if (pct >= 67) sfx.win(); };
 
   const stand = (mood: Player["mood"], talker?: string): Player[] => names.map((name) => ({ name, voice: voiceOf(name), mood: name === talker ? "talk" : mood }));
-  const top = (progress?: number) => <Top title={story.title} progress={progress} onExit={onExit} />;
+  const top = (progress?: number) => <Top leave="Leave and go back to all stories" onExit={onExit}>{progress !== undefined && <ProgressBar title={story.title} progress={progress} className="bg-[rgb(35_25_63/0.14)]" />}</Top>;
 
   if (phase.k === "text") return <WholeStory story={story} onBack={() => { voice.stop(); setWord(null); setPhase({ k: phase.back }); }} voice={voice} voiceOf={voiceOf} words={words} meaning={meaning} saved={saved} onSave={save} onListen={practice.touch} />;
 
@@ -235,21 +211,20 @@ function Casting({ story, people, top, onPick, onSkip }: { story: Story; people:
 }
 
 function Act({ story, me, i, voice, voiceOf, english, onEnglish, top, onSaid, onLine, onDone }: {
-  story: Story; me: string; i: number; voice: ReturnType<typeof useVoice>; voiceOf: (who: string) => Voice; english: boolean; onEnglish: () => void; top: ReactNode;
+  story: Story; me: string; i: number; voice: VoiceControl; voiceOf: (who: string) => Voice; english: boolean; onEnglish: () => void; top: ReactNode;
   onSaid: () => void; onLine: (i: number) => void; onDone: (score: number | null) => void;
 }) {
   const { id: course, htmlLang: lang } = useActiveCourse().meta;
-  const { listen, stop: stopListening, listening, checking } = useListen();
-  const [result, setResult] = useState<Score | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
   const best = useRef<Record<number, number>>({});
   const names = peopleIn(story);
   const line = story.lines[i], mine = line.who === me;
-  const good = !!result && result.score >= GOOD;
+  const { record, stop: stopListening, clear, listening, checking, busy, result, good, status } = useSayLine(voice, {
+    onSaid: (s) => { best.current[i] = Math.max(best.current[i] ?? 0, s.score); onSaid(); },
+    onGood: () => go(i + 1),
+  });
 
   const go = (to: number) => {
-    setResult(null);
-    setProblem(null);
+    clear();
     if (to >= story.lines.length) {
       const own = story.lines.flatMap((l, n) => (l.who === me ? [best.current[n]] : []));
       // A skipped line counts as nothing said, but skipping them all isn't a score.
@@ -265,26 +240,12 @@ function Act({ story, me, i, voice, voiceOf, english, onEnglish, top, onSaid, on
   // The other person may speak first.
   useEffect(() => { start.current(0); }, []);
 
-  const record = async () => {
-    voice.stop();
-    setProblem(null);
-    const r = await listen();
-    if (!r.ok) { setProblem(listenMessage[r.reason]); return; }
-    const s = scoreSpeech(line.es, r.alternatives);
-    best.current[i] = Math.max(best.current[i] ?? 0, s.score);
-    setResult(s);
-    onSaid();
-    if (s.score >= GOOD) { sfx.right(); voice.soon(1300, () => go(i + 1)); } else sfx.miss();
-  };
-
-  const status = listening ? "Listening…" : checking ? "Checking…" : problem ?? (!result ? null : good ? "Great, that came through." : result.score > 0 ? "Try the underlined words once more." : "I didn’t catch that. Listen, then try again.");
-  const busy = listening || checking;
   return (
     <Frame scene={
       <Scene top={top} mine={mine} speaker={names.indexOf(line.who)} talking={voice.talking}
         people={names.map((name) => ({ name, voice: voiceOf(name), mood: name === line.who ? (mine && good ? "happy" : "talk") : "listen", plate: name === me ? <span className="rounded-full bg-[#6a3fd8] px-3.5 py-0.5 font-bold text-[#ffffff]">You are {name}</span> : undefined }))}
         bubble={<Said who={mine ? "You" : line.who}>
-          <span lang={lang}>{result && mine ? result.words.map((w, k) => <span key={k}><span className={cx(!w.heard && "underline decoration-[#ffd257] decoration-wavy decoration-2 underline-offset-4")}>{w.word}</span> </span>) : line.es}</span>
+          <span lang={lang}>{result && mine ? <Heard words={result.words} className="decoration-[#ffd257]" /> : line.es}</span>
           {english && <span className={cx("mt-1.5 block text-md sm:text-lg", mine ? "opacity-90" : "text-ink-muted")}>{line.en}</span>}
         </Said>}
         under={<p role="status" className={cx("rounded-2xl px-3.5 py-1.5 font-bold", !status ? "sr-only" : good ? "bg-success text-surface" : "bg-surface")}>{status}</p>} />
@@ -294,12 +255,7 @@ function Act({ story, me, i, voice, voiceOf, english, onEnglish, top, onSaid, on
           <Tool icon="play" label={mine ? "Hear it" : "Again"} disabled={busy} onClick={() => voice.say(voiceOf(line.who), line.es, {}, mine ? undefined : () => go(i + 1))} />
           <Tool icon="translate" label={helpName(course)} on={english} onClick={onEnglish} />
         </>}
-        mid={mine && (
-          <button type="button" autoFocus key={i} onClick={busy ? stopListening : () => void record()} disabled={checking} aria-label={listening ? "Stop listening" : "Say your line"}
-            className={cx("grid size-20 place-items-center rounded-full bg-primary text-on-primary shadow-[4px_4px_0_#4a24a6] transition-[translate,box-shadow] duration-fast active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:opacity-60 sm:size-24", busy && "animate-pulse")}>
-            <Icon name={listening ? "stop" : "mic"} size={42} />
-          </button>
-        )}
+        mid={mine && <MicButton key={i} label="Say your line" listening={listening} checking={checking} onStart={() => void record(line.es)} onStop={stopListening} />}
         right={mine && !result ? <Button variant="ghost" size="xl" disabled={busy} onClick={() => go(i + 1)} className="max-sm:px-3">Skip</Button> : <Button variant={mine ? "primary" : "secondary"} size="xl" disabled={busy} onClick={() => go(i + 1)} className="max-sm:px-4">Continue</Button>}
       />
     } />
@@ -312,7 +268,7 @@ function Act({ story, me, i, voice, voiceOf, english, onEnglish, top, onSaid, on
 const SPEEDS = [{ slow: true, faster: 1, l: "Slow" }, { slow: false, faster: 1, l: "Normal" }, { slow: false, faster: 1.2, l: "Fast" }] as const;
 
 function WholeStory({ story, onBack, voice, voiceOf, words, meaning, saved, onSave, onListen }: {
-  story: Story; onBack: () => void; voice: ReturnType<typeof useVoice>; voiceOf: (who: string) => Voice; words: (text: string) => ReactNode; meaning: ReactNode; saved: string[]; onSave: (w: string) => void; /** The story is playing: the learner is busy without touching the screen. */ onListen: () => void;
+  story: Story; onBack: () => void; voice: VoiceControl; voiceOf: (who: string) => Voice; words: (text: string) => ReactNode; meaning: ReactNode; saved: string[]; onSave: (w: string) => void; /** The story is playing: the learner is busy without touching the screen. */ onListen: () => void;
 }) {
   const { glossary, meta } = useActiveCourse();
   const [now, setNow] = useState<number | null>(null);
@@ -371,57 +327,6 @@ function WholeStory({ story, onBack, voice, voiceOf, words, meaning, saved, onSa
 }
 
 /* ---------- small parts ---------- */
-
-/** What the button for a line's meaning is called. The English course says it in simpler English. */
-const helpName = (course: string) => (course === "en" ? "Meaning" : "English");
-
-/**
- * One screen of the player: the stage, then what goes with it, then the buttons, which stay in reach. It fills the
- * window, and the people on the stage shrink to fit. `long`: what goes with the stage may need scrolling.
- */
-function Frame({ scene, children, foot, long }: { scene: ReactNode; children?: ReactNode; foot?: ReactNode; long?: boolean }) {
-  return <main className={cx("flex flex-col", long ? "min-h-dvh" : "h-dvh")}>{scene}{children && <div className={cx("shrink-0", long && "flex-1")}>{children}</div>}{foot}</main>;
-}
-
-function Top({ title, progress, onExit }: { title: string; progress?: number; onExit: () => void }) {
-  return (
-    <header className="relative z-10 shrink-0 pt-[var(--safe-top)]">
-      <div className="mx-auto flex h-16 w-full max-w-[1040px] items-center gap-4 px-4 sm:h-20 sm:gap-5 sm:px-6">
-        <button type="button" onClick={onExit} aria-label="Leave and go back to all stories" className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-accent-ink"><Icon name="close" size={22} /></button>
-        {progress !== undefined && <ProgressBar title={title} progress={progress} className="bg-[rgb(35_25_63/0.14)]" />}
-      </div>
-    </header>
-  );
-}
-
-function Foot({ left, mid, right }: { left?: ReactNode; /** One big button in the middle: the microphone. */ mid?: ReactNode; right: ReactNode }) {
-  return (
-    <footer className="sticky bottom-0 z-10 shrink-0 bg-bg pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-      {mid ? (
-        <div className="mx-auto grid min-h-28 w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6">
-          <div className="flex flex-wrap gap-2.5">{left}</div>{mid}<div className="flex justify-end">{right}</div>
-        </div>
-      ) : (
-        <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-3.5 px-4 sm:min-h-28 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-
-          <div className="flex flex-wrap gap-2 sm:gap-2.5">{left}</div>{right}
-        </div>
-      )}
-    </footer>
-  );
-}
-
-/** The one main button of a screen. */
-const Go = (props: Parameters<typeof Button>[0]) => <Button size="xl" {...props} className="w-full shrink-0 sm:w-auto sm:min-w-52" />;
-
-function Tool({ icon, label, on, bare, disabled, onClick }: { icon: Parameters<typeof Icon>[0]["name"]; label: string; /** A switch: on or off. */ on?: boolean; /** Only the picture. */ bare?: boolean; disabled?: boolean; onClick: () => void }) {
-  return <Button variant={on ? "soft" : "secondary"} size="lg" disabled={disabled} aria-pressed={on} aria-label={bare ? label : undefined} onClick={onClick} className={cx("max-sm:gap-1.5 max-sm:px-2", bare ? "max-sm:w-11" : "max-sm:flex-1")}><Icon name={icon} size={20} />{!bare && label}</Button>;
-}
-
-/** What someone says, in big letters. Their name is on the stage, so here it's only read out. */
-function Said({ who, children }: { who: string; children: ReactNode }) {
-  return <p aria-live="polite" className="text-2xl leading-snug font-bold text-balance sm:text-[2.35rem] sm:leading-[1.25]"><span className="sr-only">{who}: </span>{children}</p>;
-}
 
 function Words({ text, lang, active, onTap }: { text: string; lang: string; active: string | null; onTap: (w: string) => void }) {
   return <span lang={lang}>{text.split(" ").map((w, k) => <span key={k}><button type="button" onClick={() => onTap(bareWord(w))} className={cx("rounded-md text-left decoration-[#ffc93d] decoration-4 underline-offset-[5px] hover:underline", active === bareWord(w) && "underline")}>{w}</button> </span>)}</span>;

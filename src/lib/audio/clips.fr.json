@@ -69,6 +69,10 @@
    "85f41504a986",
    "341d3d51d928"
   ],
+  "à l'hôtel s'il vous plaît": [
+   "7d95221969a6",
+   "d47bb7cbdc67"
+  ],
   "à midi": [
    "fd10ffe99f77",
    null
@@ -3473,6 +3477,10 @@
    "6b77fb0a22e1",
    null
   ],
+  "j'habite à": [
+   "0ed3931387b5",
+   "3fbf63ed649b"
+  ],
   "j'habite à paris": [
    "d2c7fe3fb545",
    "31e925d7e470"
@@ -3608,6 +3616,10 @@
   "je les prends": [
    "ff5f9ce2cf60",
    null
+  ],
+  "je m'appelle": [
+   "582fdb9d1aa5",
+   "15bd796b1756"
   ],
   "je m'appelle ana": [
    "d8434aee0452",
@@ -4213,6 +4225,10 @@
    "52ca88be5087",
    "91afa08d7c81"
   ],
+  "je viens de": [
+   "737bce9208e9",
+   "3106e3b64ba7"
+  ],
   "je viens de londres": [
    "96b2c0df1e80",
    "4a5efa7af249"
@@ -4272,6 +4288,10 @@
   "je voudrais une chambre double": [
    "436ff982a384",
    "59f78fcae41b"
+  ],
+  "je voudrais une omelette": [
+   "66a4c55da419",
+   "f09a7ff671a6"
   ],
   "je voudrais voir un médecin": [
    "7b810276e61d",
@@ -5184,6 +5204,10 @@
   "merci": [
    "b762922d2294",
    "5ea96cd46b6f"
+  ],
+  "merci au revoir": [
+   "6a475af91173",
+   "dbcd8b9634f4"
   ],
   "merci beaucoup": [
    "1e4566d44c61",
@@ -8156,6 +8180,10 @@
   "vous avez quel âge?": [
    "55895de29501",
    "6f982c2f37da"
+  ],
+  "vous avez quelque chose contre la douleur?": [
+   "75cdf3b0d7a4",
+   "e0b23e176e59"
   ],
   "vous avez quelque chose mardi": [
    "0fd623b250d2",

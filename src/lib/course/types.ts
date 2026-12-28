@@ -194,9 +194,11 @@ export type PhraseEntry = { es: string; en: string; note?: string };
 export type Category = { id: string; title: string; phrases: PhraseEntry[] };
 
 export type Goal = { id: string; label: string };
+/** Something a learner can say in a role-play, and the goal it reaches. One that ends in "…" is for them to finish. */
+export type Starter = { es: string; en: string; goal?: string };
 /** A line of the example chat shown before free talk opens: the partner or the learner. */
 export type TasteLine = { who: "partner" | "you"; es: string; en?: string };
-export type Scenario = { id: string; title: string; blurb: string; icon: "plane" | "coffee" | "key" | "briefcase" | "chat" | "target"; tint: string; role: string; setting: string; goals: Goal[]; starters: string[] };
+export type Scenario = { id: string; title: string; blurb: string; icon: "plane" | "coffee" | "key" | "briefcase" | "chat" | "target"; tint: string; role: string; setting: string; goals: Goal[]; /** Phrases to hear before the talk, and to try when stuck. */ starters: Starter[] };
 
 /* ---------- A whole course ---------- */
 

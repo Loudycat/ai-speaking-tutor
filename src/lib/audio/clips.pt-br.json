@@ -2049,6 +2049,10 @@
    "006c20d9e8b7",
    "817b0bbca79e"
   ],
+  "e você?": [
+   "369a041d7c36",
+   "d6dab439d5cc"
+  ],
   "e-mail": [
    "47f0aaaf98c4",
    "3fa7c032e07a"
@@ -2793,6 +2797,10 @@
    "6fac1b623695",
    "48297d349f4a"
   ],
+  "eu me chamo": [
+   "5c0d7e2eb4bd",
+   "363a8a14c15b"
+  ],
   "eu me chamo ana": [
    "b2c57aadd36b",
    "b9ad087056fe"
@@ -2820,6 +2828,10 @@
   "eu morava numa cidade pequena": [
    "9538cdb13e5f",
    "453f5cc3245d"
+  ],
+  "eu moro em": [
+   "3c5834087fe6",
+   "fbd3f09cade8"
   ],
   "eu moro em são paulo": [
    "792088ab0080",
@@ -2920,6 +2932,10 @@
   "eu sou da inglaterra de londres eu moro em são paulo": [
    "b5f5026bc09f",
    "7a6bdf378b08"
+  ],
+  "eu sou de": [
+   "3493859de8bb",
+   "9ecb1ee864ee"
   ],
   "eu sou de londres": [
    "42b0fb75030b",
@@ -3993,6 +4009,10 @@
    "3724325fd290",
    "3ef91ec12473"
   ],
+  "meu nome é": [
+   "6379a235df0a",
+   "5d37621f01f7"
+  ],
   "meu nome é ana": [
    "2c5c97b43028",
    "f8d611572c60"
@@ -4955,11 +4975,15 @@
   ],
   "obrigado": [
    "0416e6f402ff",
-   null
+   "479a44928510"
   ],
   "obrigado / obrigada": [
    "ef555342aa51",
    "29063011c023"
+  ],
+  "obrigado tchau": [
+   "0373d92e921b",
+   "231fd1f9151a"
   ],
   "oi": [
    "26fdc864b8e4",
@@ -5369,6 +5393,10 @@
    "25372c9961fe",
    "411e33dac9ec"
   ],
+  "para o hotel por favor": [
+   "cdf35ea83300",
+   "bdd215b662a6"
+  ],
   "para onde você viajou?": [
    "80c94dc16c05",
    "b1f9f4cb57cd"
@@ -5576,6 +5604,10 @@
   "pode me deixar aqui por favor": [
    "b7d5705709e9",
    "ab506e520437"
+  ],
+  "pode parar aqui por favor?": [
+   "32998b2aafec",
+   "d8a9a43900e3"
   ],
   "pode repetir por favor": [
    "8b8e9a58791b",
@@ -6401,6 +6433,10 @@
    "32b06270dd0e",
    "1c8fd461740c"
   ],
+  "queria uma sopa": [
+   "d692db7d9eb5",
+   "5a773c24bc43"
+  ],
   "quero": [
    "49a7288af615",
    null
@@ -6860,6 +6896,10 @@
   "tem algo para dor de cabeça?": [
    "028f01cebe3a",
    "715e5069af4b"
+  ],
+  "tem algo para dor de garganta?": [
+   "db571b2ed264",
+   "c0578abfb6b4"
   ],
   "tem dois quartos": [
    "0ac34a7b5d96",
@@ -19196,6 +19236,7 @@
    "4e4a6d3f85a0",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "e81920b79767",
    "0b0550967b41",
@@ -19335,6 +19376,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "132d103621e7",
    "c2f620caf0ac",
@@ -19718,6 +19760,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "4f1687ad7176",
    "47f7436aab71",
@@ -20063,6 +20106,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "a0729f783939",
    "4f1687ad7176",
@@ -20458,6 +20502,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "1f58ebe99797",
    "72b5216a3490",
    "e2288a78280a",
@@ -20818,6 +20863,7 @@
    "7f01fb89afc2",
    "e5de0ec1de9f",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "76ba55a1acfa",
    "65651972c32e",
@@ -21705,6 +21751,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "305914b5b82e",
    "76ba55a1acfa",
@@ -23372,6 +23419,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "1f58ebe99797",
    "305914b5b82e",
    "76ba55a1acfa",
@@ -23774,6 +23822,7 @@
    "4e4a6d3f85a0",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "0c7b6034bbe3",
    "eeba1eed9161",
@@ -24601,6 +24650,7 @@
    "cccefc00a7ef",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "6fb075297442",
    "76ba55a1acfa",
@@ -25412,6 +25462,7 @@
    "4e4a6d3f85a0",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "1f58ebe99797",
    "a0729f783939",
@@ -25827,6 +25878,7 @@
    "4e4a6d3f85a0",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "0c7b6034bbe3",
    "7949690bacf3",
    "58e2c1a76c12",
@@ -26258,6 +26310,7 @@
    "f00b39436817",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "9fb8c8e95824",
    "e81920b79767",
    "0b0550967b41",
@@ -26677,6 +26730,7 @@
    "4e4a6d3f85a0",
    "fcfcc31de82e",
    "0416e6f402ff",
+   "479a44928510",
    "305914b5b82e",
    "7949690bacf3",
    "5d1afd57f9f2",

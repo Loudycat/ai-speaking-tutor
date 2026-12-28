@@ -777,6 +777,10 @@
    "8c799f0c94ae",
    "c36b4ca3d917"
   ],
+  "danke auf wiedersehen": [
+   "30716e2d374f",
+   "b1795eb53553"
+  ],
   "danke das mache ich": [
    null,
    "3b14c2951264"
@@ -3701,6 +3705,10 @@
    "9fa14168d4ce",
    "1fcb6dc802e3"
   ],
+  "haben sie etwas gegen halsschmerzen?": [
+   "1d845e98c4fa",
+   "28dc0f98bf28"
+  ],
   "haben sie etwas gegen husten": [
    "b40a332c736d",
    null
@@ -4706,7 +4714,7 @@
    "a46f6b725287"
   ],
   "ich heiße": [
-   null,
+   "497315c76af1",
    "30edebbd624c"
   ],
   "ich heiße anna": [
@@ -4762,7 +4770,7 @@
    "c59a20aa7727"
   ],
   "ich komme aus": [
-   null,
+   "d1791fc9ece4",
    "50d979c8c0ac"
   ],
   "ich komme aus england": [
@@ -4840,6 +4848,10 @@
   "ich möchte eine brezel": [
    "84d9e700b362",
    "c2e7cb07c48d"
+  ],
+  "ich möchte eine suppe": [
+   "f4062e2eda4b",
+   "2e91c9bf35fd"
   ],
   "ich möchte einen kaffee": [
    "44d1616fa5d6",
@@ -5032,6 +5044,10 @@
   "ich will nach japan reisen": [
    "e33b7a664c40",
    "cbb3ecd0b5a5"
+  ],
+  "ich wohne in": [
+   "e4e69e294b4d",
+   "be7667a417b9"
   ],
   "ich wohne in berlin": [
    "2ec123b933bf",
@@ -5556,6 +5572,10 @@
   "können sie das bitte wiederholen?": [
    "d82b4282485d",
    "bef5bd7e9e68"
+  ],
+  "können sie hier halten bitte?": [
+   "21f73a768c27",
+   "6ea1ce0abe41"
   ],
   "können sie ihr etwas ausrichten am montag habe ich leider keine zeit": [
    "dbdd123240c5",
@@ -7525,6 +7545,10 @@
    "60c2b4ca03b8",
    "3301e971bbd5"
   ],
+  "und sie?": [
+   "b8da30d48484",
+   "4db62bd22cb3"
+  ],
   "und wann bist du zurückgekommen?": [
    "d5633ae7db0a",
    "508b969d65f4"
@@ -8437,6 +8461,10 @@
    "b921becb0354",
    "d62e19e551af"
   ],
+  "wie viel kostet das?": [
+   "e50f4d4290c0",
+   "7f18cc845350"
+  ],
   "wie viel kostet der käse": [
    "6c24c47b23c0",
    null
@@ -9048,6 +9076,10 @@
   "zum": [
    "b419ea5287ad",
    null
+  ],
+  "zum hotel bitte": [
+   "74ade4737897",
+   "b853f66f5366"
   ],
   "zum zur": [
    "3a073133bfe1",
@@ -21853,7 +21885,9 @@
    "a4761099bfc2",
    "3d0b080f0f17",
    "689d67afd8d2",
+   "497315c76af1",
    "30edebbd624c",
+   "d1791fc9ece4",
    "50d979c8c0ac"
   ],
   "2": [

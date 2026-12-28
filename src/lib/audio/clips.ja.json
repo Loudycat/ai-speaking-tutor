@@ -589,6 +589,10 @@
    "eb40a05b24b0",
    "fc715bd21ade"
   ],
+  "biiru o kudasai": [
+   "5de9edab138f",
+   "96e006658b88"
+  ],
   "biiru o mō ippon onegaishimasu": [
    "f8cbb05085e0",
    "c1d0c4aba627"
@@ -2361,6 +2365,10 @@
    "dacff4c46397",
    "41caa833e1ae"
   ],
+  "hoteru made onegaishimasu": [
+   "1b6b5d15d9ab",
+   "1d6bb873ce0d"
+  ],
   "hoteru ni arimashita hoteru no hito wa totemo shinsetsu deshita": [
    "ddfdb63d4483",
    "5aee2fcb543d"
@@ -2460,6 +2468,10 @@
   "ie wa chiisakatta desu": [
    "761e34847470",
    "580d469e1ceb"
+  ],
+  "igirisu kara kimashita": [
+   "17301a0f0c65",
+   "bcb2235b3b61"
   ],
   "igirisujin": [
    "ff9a184c4d07",
@@ -2779,7 +2791,7 @@
   ],
   "ikura desu ka": [
    "a15d8e950177",
-   null
+   "7b1ed417c832"
   ],
   "ikura desu ka?": [
    "9331349489dc",
@@ -3809,6 +3821,10 @@
    "3bb758cc9572",
    null
   ],
+  "koko de ii desu": [
+   "537b25dbbe61",
+   "b74305319e27"
+  ],
   "koko de matte kudasai": [
    "3acf2da8bab6",
    "2067ec1154d7"
@@ -4616,6 +4632,10 @@
   "migi desu": [
    "21f581f59567",
    "f9b44ebecb4e"
+  ],
+  "migi desu ka": [
+   "ac01570dbd47",
+   "4c61dd7ac01c"
   ],
   "mijikai": [
    "816daa987294",
@@ -5751,7 +5771,7 @@
   ],
   "onamae wa nan desu ka": [
    "766ae5fc7576",
-   null
+   "0fac6eafc479"
   ],
   "onamae wa nan desu ka?": [
    "f94009050fe0",
@@ -5883,7 +5903,7 @@
   ],
   "osusume wa nan desu ka": [
    "aa37f3759c2d",
-   null
+   "60b4f43044b1"
   ],
   "osusume wa nan desu ka?": [
    "1219f8510645",
@@ -7055,7 +7075,7 @@
   ],
   "sumimasen eki wa doko desu ka": [
    "b0d58e6c4187",
-   null
+   "1c5cf528489c"
   ],
   "sumimasen eki wa doko desu ka?": [
    "ce9be6c76896",
@@ -8220,6 +8240,10 @@
   "watashi wa chigaimasu": [
    "0abeeade98fb",
    "5f4a0c31314c"
+  ],
+  "watashi wa desu": [
+   "93bef3ad8032",
+   "519527726d6d"
   ],
   "watashi wa eiga ga daisuki desu issho ni mimasen ka?": [
    "9949c681bfc7",
@@ -22016,6 +22040,7 @@
    "680eed2001b9",
    "4c7f0a3868e4",
    "766ae5fc7576",
+   "0fac6eafc479",
    "8601cd17592c",
    "c64210b7828d",
    "82baacb696db",
@@ -22387,6 +22412,7 @@
    "6d4b8a9dbda7",
    "e3acd2e6f4aa",
    "a15d8e950177",
+   "7b1ed417c832",
    "dafeb2695fc5",
    "1c4739fd5be0",
    "7c9682478175",
@@ -22696,6 +22722,7 @@
    "a6e7b051449c",
    "9764e1257292",
    "b0d58e6c4187",
+   "1c5cf528489c",
    "f8297fc6d580",
    "9303e2ffbba6",
    "0718cba85c6e",
@@ -28351,6 +28378,7 @@
    "6863bccf2250",
    "2eee89362362",
    "aa37f3759c2d",
+   "60b4f43044b1",
    "3da3134ff451",
    "d6210ba5e344",
    "62298693d0cf",

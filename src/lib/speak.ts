@@ -112,6 +112,15 @@ export function stopSpeaking() {
   end?.();
 }
 
+/** Call it from a tap when a line will follow that isn't there yet (an AI reply): an iPhone only plays it if a sound started in the tap. */
+export function readyToSpeak() {
+  stopSpeaking();
+  const a = (player ??= new Audio());
+  a.onended = a.onerror = null;
+  a.src = SILENCE;
+  a.play().catch(() => {});
+}
+
 /** Say `text` in Maya's voice. */
 export const speak = (text: string, slow = false, onEnd?: () => void) => speakAs("maya", text, slow, onEnd);
 

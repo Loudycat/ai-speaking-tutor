@@ -165,6 +165,10 @@
    "96c1635a19de",
    "24eb5333f600"
   ],
+  "abito a": [
+   "a9feb411745c",
+   "265575dde542"
+  ],
   "abito a roma": [
    "15c95a405c75",
    "5960162c2b08"
@@ -728,6 +732,10 @@
   "avete le pesche?": [
    "06274805670b",
    "0cefb7ee7813"
+  ],
+  "avete qualcosa per il mal di gola?": [
+   "48beac5eb4d4",
+   "42f2cba5c981"
   ],
   "avete un tavolo libero": [
    "15c77fbd4ab5",
@@ -3381,6 +3389,10 @@
    "32daee622749",
    "32b7bccdece8"
   ],
+  "grazie arrivederci": [
+   "345f50cec7f6",
+   "505decdac140"
+  ],
   "grazie ciao": [
    "1f0d23563362",
    "b9f196f3fddd"
@@ -4049,6 +4061,10 @@
    "2dc0a168391c",
    null
   ],
+  "in albergo per favore": [
+   "0131733aaa08",
+   "8d79bde04b75"
+  ],
   "in autunno": [
    "6c56cd13ad88",
    "c38e2fe857f0"
@@ -4704,6 +4720,10 @@
   "mi alzo alle sette": [
    "9481cc4026bf",
    "c2dbb401c673"
+  ],
+  "mi chiamo": [
+   "37321b5233bb",
+   "2bea2840bfc3"
   ],
   "mi chiamo anna sono di londra": [
    "d0081fde5372",
@@ -6757,6 +6777,10 @@
    "f69ab92d3fa6",
    "7653132f708a"
   ],
+  "si può fermare qui per favore?": [
+   "4c3a75fc4a00",
+   "b1a3d218c4b6"
+  ],
   "sì quanti anni ha?": [
    "3a29d19cc172",
    "04dd6780954a"
@@ -6932,6 +6956,10 @@
   "sono d'accordo resterò a casa": [
    "5be2793abaf4",
    "63d61dbb5a6b"
+  ],
+  "sono di": [
+   "de7691fec3c5",
+   "03aa61c41874"
   ],
   "sono di londra": [
    "cdc9c14663d8",
@@ -7932,6 +7960,10 @@
   "vorrei una pizza": [
    "dbdf0767200b",
    "dc333342339c"
+  ],
+  "vorrei una pizza margherita": [
+   "2051b10c1b3e",
+   "323ab3f6824c"
   ],
   "vuoi": [
    "e5109559b7e7",

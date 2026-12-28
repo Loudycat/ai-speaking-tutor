@@ -3089,6 +3089,10 @@
    "d81c15a8d97f",
    "235132cebadd"
   ],
+  "gracias adiós": [
+   "c9c0a58b26b5",
+   "9928dcbd5187"
+  ],
   "gracias aquí tiene": [
    null,
    "82c110a2e2ee"
@@ -4503,7 +4507,7 @@
   ],
   "me llamo": [
    "f44e9c16f099",
-   null
+   "3dafc819a535"
   ],
   "me llamo ana": [
    "31c83c870434",
@@ -5016,6 +5020,10 @@
   "necesito": [
    "77c2afcec4a3",
    null
+  ],
+  "necesito algo para el dolor": [
+   "c9fcdf77fae5",
+   "c0b99e4caf4e"
   ],
   "necesito receta": [
    "ef2971750788",
@@ -6537,6 +6545,10 @@
    "48b3ec89628d",
    "043799070f64"
   ],
+  "quiero una tortilla": [
+   "9f68c657d0dc",
+   "0078aff9da08"
+  ],
   "quiero viajar más": [
    "42a99860f7f3",
    "204230543b1b"
@@ -6980,6 +6992,10 @@
   "soy carlos": [
    "5e9a21a3cc55",
    "d901e53af8de"
+  ],
+  "soy de": [
+   "2996eebb533c",
+   "674d2e840129"
   ],
   "soy de inglaterra": [
    "ec8691a4a9f7",
@@ -8041,6 +8057,10 @@
    "6f832d08948e",
    null
   ],
+  "vivo en": [
+   "ab9a421cae55",
+   "b2d1912310e4"
+  ],
   "vivo en la calle mayor": [
    "a2a11fe00ad1",
    "80dad037a3d2"
@@ -8128,6 +8148,10 @@
   "voy al gimnasio": [
    "1a17d28e92d7",
    "17fe497f48a2"
+  ],
+  "voy al hotel por favor": [
+   "1cef0b81922e",
+   "a7825f1743ab"
   ],
   "voy al museo": [
    "eecc1c6a07f8",
@@ -19914,6 +19938,7 @@
    "3394eb5443f9",
    "0c0ef47206c9",
    "f44e9c16f099",
+   "3dafc819a535",
    "65149535296e",
    "f3c6170e11f5",
    "fab4d7822199",

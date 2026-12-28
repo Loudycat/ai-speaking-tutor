@@ -47,7 +47,7 @@ const draftUnits = [];
     draftUnits.push(JSON.parse(readFileSync(join(root, "content", "drafts", courseId, `unit-${id}.json`), "utf8")));
   }
 }
-const { meta, units, lessonContent, lessonPractice, guideFor, checkpointFor, stories, storyVoices, pictureWords, drills, phrasebook, taste } = getCourseWithDrafts(courseId, draftUnits);
+const { meta, units, lessonContent, lessonPractice, guideFor, checkpointFor, stories, storyVoices, pictureWords, drills, phrasebook, scenarios, taste } = getCourseWithDrafts(courseId, draftUnits);
 
 const MODEL = "gemini-3.8-flash-tts";
 const KBPS = 48;
@@ -147,6 +147,7 @@ const NO_UNIT = 0;
 for (const d of drills) for (const w of [...d.items.flat(), ...d.sentences]) add(w.es, BOTH, NO_UNIT); // sound clinic
 for (const c of phrasebook) for (const p of c.phrases) add(p.es, BOTH, NO_UNIT);
 for (const l of taste) if (l.who === "partner") add(l.es, BOTH, NO_UNIT); // the example chat shown before free talk
+for (const s of scenarios) for (const p of s.starters) add(p.es, BOTH, NO_UNIT); // what to say in a role-play
 if (courseId === "ja") for (const s of kanaSteps) for (const k of s.kana) add(soundOf(k), SLOW, NO_UNIT); // at a natural pace, one kana is over before you hear it
 
 const fileOf = (who, text, speed) => createHash("sha1").update(`${voiceId(who, styleOf(who, text))}|${speed}|${text}`).digest("hex").slice(0, 12);
