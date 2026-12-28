@@ -8,6 +8,19 @@ export type Tone = "idle" | "right" | "wrong";
 /** Button variant that matches the bar's colour. */
 export const toneButton = { idle: "primary", right: "success", wrong: "wrong" } as const;
 
+/** How far along you are, from 0 to 1. */
+export function ProgressBar({ title, progress, className = "bg-line" }: { title: string; progress: number; /** The colour of the part still to come. */ className?: string }) {
+  return (
+    <div role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} className={cx("h-4 min-w-0 flex-1 overflow-hidden rounded-full", className)}>
+      <div className="animate-fill relative h-full overflow-hidden rounded-full bg-primary transition-[width] duration-700 ease-[cubic-bezier(0.3,1.35,0.5,1)]" style={{ width: `${Math.max(4, progress * 100)}%` }}>
+        <span aria-hidden="true" className="absolute top-1 right-2 left-2 h-1 rounded-full bg-[rgb(255_255_255/0.3)]" />
+        {/* A glint runs along the bar each time it moves on: the key restarts it. */}
+        <span key={progress} aria-hidden="true" className="animate-glint absolute inset-y-0 left-0 w-full bg-linear-to-r from-transparent via-[rgb(255_255_255/0.65)] to-transparent" />
+      </div>
+    </div>
+  );
+}
+
 /** Top of a lesson: just a way out and how far along you are. */
 export function LessonTop({ exit, title, progress }: { exit: string; title: string; progress: number }) {
   return (
@@ -16,13 +29,7 @@ export function LessonTop({ exit, title, progress }: { exit: string; title: stri
         <Link href={exit} aria-label="Leave and go back" className="-ml-2.5 grid size-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-surface-2">
           <Icon name="close" size={26} />
         </Link>
-        <div role="progressbar" aria-label={title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} className="h-4 min-w-0 flex-1 overflow-hidden rounded-full bg-line">
-          <div className="animate-fill relative h-full overflow-hidden rounded-full bg-primary transition-[width] duration-700 ease-[cubic-bezier(0.3,1.35,0.5,1)]" style={{ width: `${Math.max(4, progress * 100)}%` }}>
-            <span aria-hidden="true" className="absolute top-1 right-2 left-2 h-1 rounded-full bg-[rgb(255_255_255/0.3)]" />
-            {/* A glint runs along the bar each time it moves on: the key restarts it. */}
-            <span key={progress} aria-hidden="true" className="animate-glint absolute inset-y-0 left-0 w-full bg-linear-to-r from-transparent via-[rgb(255_255_255/0.65)] to-transparent" />
-          </div>
-        </div>
+        <ProgressBar title={title} progress={progress} />
       </div>
     </header>
   );

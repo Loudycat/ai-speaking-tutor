@@ -160,7 +160,8 @@ export type Guide = { intro: string; notes: GuideNote[]; sounds: GuideSound[]; r
 /** The four recorded voices (one per tutor character). */
 export type Voice = "maya" | "pip" | "sunny" | "momo";
 export type StoryLine = { who: string; es: string; en: string };
-export type Question = { q: string; options: string[]; answer: number };
+/** `answer` is the right option, counted from 0. `line` is the line that settles it, counted from 1: the question comes right after it. */
+export type Question = { q: string; options: string[]; answer: number; line: number };
 export type Story = { id: string; unit: number; level: 1 | 2; minutes: number; title: string; intro: string; hero: string; lines: StoryLine[]; questions: Question[] };
 export type PictureWord = { es: string; en: string; picture: string };
 

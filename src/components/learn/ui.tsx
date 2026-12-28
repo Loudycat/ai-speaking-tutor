@@ -185,10 +185,12 @@ export const roundButton = "grid size-12 shrink-0 place-items-center rounded-ful
 export const spans = ["col-span-3", "col-span-2", "col-span-2", "col-span-3"];
 
 /** A purple box to press, in a grid of five columns. Its picture runs off the bottom right corner. */
-export function PictureButton({ span, picture, title, blurb, tag, disabled, onClick }: { /** One of `spans`, or "col-span-5". */ span: string; picture: string; title: string; blurb: string; /** A few words at the bottom left, on a wide box's free side. */ tag?: ReactNode; disabled?: boolean; onClick: () => void }) {
+export function PictureButton({ span, picture, title, blurb, tag, disabled, onClick }: { /** One of `spans`, or "col-span-5". */ span: string; /** One picture, or two people who face each other, for a box as wide as the row. */ picture: string | [string, string]; title: string; blurb: string; /** A few words at the bottom left, on a wide box's free side. */ tag?: ReactNode; disabled?: boolean; onClick: () => void }) {
   return (
     <button type="button" disabled={disabled} onClick={onClick} className={cx("relative flex min-h-44 flex-col items-start overflow-hidden rounded-[20px] bg-[#6a3fd8] p-3.5 text-left text-[#ffffff] [--ledge:#4a24a6] transition-[translate,box-shadow] duration-fast active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-x-0 disabled:active:translate-y-0 sm:p-4 lg:min-h-0", span, ledge)} style={{ backgroundImage: "radial-gradient(circle at 88% 100%, #a78bf5 0%, transparent 62%)" }}>
-      <Image src={picture} alt="" width={480} height={400} unoptimized loading="eager" draggable={false} className="pointer-events-none absolute -right-2 -bottom-4 h-[66%] w-auto max-w-none select-none" />
+      {typeof picture === "string"
+        ? <Image src={picture} alt="" width={480} height={400} unoptimized loading="eager" draggable={false} className="pointer-events-none absolute -right-2 -bottom-4 h-[66%] w-auto max-w-none select-none" />
+        : <span className="pointer-events-none absolute right-3 -bottom-3 flex h-[68%] gap-1 sm:right-8">{picture.map((src, i) => <Image key={src} src={src} alt="" width={512} height={512} unoptimized loading="eager" draggable={false} className={cx("h-full w-auto select-none", i === 1 && "-scale-x-100")} />)}</span>}
       <span className="relative block font-display text-lg leading-tight sm:text-xl">{title}</span>
       {/* A narrow box in a narrow window has no room for this above the picture. */}
       <span className={cx("relative mt-0.5 block text-[15px] leading-snug", span === "col-span-2" && "max-sm:sr-only lg:max-xl:sr-only max-w-full short:truncate")}>{blurb}</span>

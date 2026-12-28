@@ -60,7 +60,7 @@ function unitsFrom(spec: string | undefined): number[] {
 /* ---------- The shape of a draft ---------- */
 
 const Line = z.object({ who: z.string(), es: z.string(), en: z.string() });
-const Question = z.object({ q: z.string(), options: z.array(z.string()), answer: z.number().describe("Index of the right option, from 0") });
+const Question = z.object({ q: z.string(), options: z.array(z.string()), answer: z.number().describe("Index of the right option, from 0"), line: z.number().describe("The line that settles the answer, counted from 1") });
 const StoryDraft = z.object({
   title: z.string().describe("English title"),
   intro: z.string().describe("One English sentence setting the scene"),
@@ -142,6 +142,7 @@ function check(d: Draft, unit: number): Findings {
       const where = `${at}, question ${k + 1}`;
       if (q.options.length !== 3) problems.push(`${where}: 3 options needed.`);
       if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) problems.push(`${where}: the answer points at a missing option.`);
+      if (!Number.isInteger(q.line) || q.line < 1 || q.line > s.lines.length) problems.push(`${where}: “line” must be the number of a line, from 1 to ${s.lines.length}.`);
       if (new Set(q.options.map((o) => norm(o))).size !== q.options.length) problems.push(`${where}: two options are the same.`);
     });
     if (new Set(s.questions.map((q) => q.answer)).size < 2) warnings.push(`${at}: every right answer is in the same position.`);
@@ -179,7 +180,7 @@ ${profile.extra}
 English:
 - American English (apartment, elevator, vacation, movies, soccer). Translate the meaning naturally; keep what is said, not a word-for-word gloss.
 
-Questions: 4 per story, each answerable from the story alone, with 3 options and exactly one right. Wrong options must be clearly wrong given the story (not nearly right). Spread the right answers over positions 0, 1 and 2. Ask about what happened and what was said, in simple English.
+Questions: 4 per story, each answerable from the story alone, with 3 options and exactly one right. Wrong options must be clearly wrong given the story (not nearly right). Spread the right answers over positions 0, 1 and 2. Ask about what happened and what was said, in simple English. Each question is shown right after one line: give that line's number, counted from 1. It is the first line after which the answer is certain; when a plan is agreed over several lines, the line that agrees to it. Ask at most two questions after the same line.
 
 Glossary: for every word in your lines that is not in the existing glossary, give the key (lower case, without ¿ ? ¡ ! , .; keep apostrophes and hyphens: ${courseId === "fr" ? "j'ai, d'accord, est-ce" : "no changes"}) and a short English meaning for how it is used here. A person's name: "Name (a name)". If the word is a verb form, say so: "I have (from avoir)" style, briefly.`;
 
@@ -228,7 +229,7 @@ async function review(d: Draft, unit: number) {
   const system = `You are a native ${profile.language} teacher (${profile.variety}) reviewing graded-reader stories for an app that teaches spoken ${profile.language} to English speakers at A1 to A2. Check, in this order:
 1. ${profile.language}: grammar, agreement, word order, naturalness and register in ${profile.variety}; words of the wrong region.
 2. English translations: accurate to the ${profile.language}, natural, American English.
-3. Questions: answerable from the story's lines alone; exactly one option right; wrong options clearly wrong; the marked answer index really is the right one. Check each answer index against the text.
+3. Questions: answerable from the story's lines alone; exactly one option right; wrong options clearly wrong; the marked answer index really is the right one; “line” is the number (from 1) of the line that settles the answer. Check each answer index and each line number against the text.
 4. Glossary: a meaning that is wrong for how the word is used in the story, or that misses an important sense.
 5. Level: a line too hard for A1 to A2, or a word the learner has probably not met (the taught phrases are listed).
 6. Story: a clear small point and a natural ending; story 2 genuinely longer and richer than story 1; two different situations; nobody addresses "the learner"; lines that assume the hero is a man or a woman when they should not.
@@ -307,7 +308,7 @@ function storyLiteral(unit: number, s: z.infer<typeof StoryDraft>): string {
 ${s.lines.map((l) => `      { who: ${str(l.who)}, es: ${str(l.es)}, en: ${str(l.en)} },`).join("\n")}
     ],
     questions: [
-${s.questions.map((q) => `      { q: ${str(q.q)}, options: [${q.options.map(str).join(", ")}], answer: ${q.answer} },`).join("\n")}
+${s.questions.map((q) => `      { q: ${str(q.q)}, options: [${q.options.map(str).join(", ")}], answer: ${q.answer}, line: ${q.line} },`).join("\n")}
     ],
   },`;
 }

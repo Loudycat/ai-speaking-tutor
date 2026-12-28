@@ -84,7 +84,7 @@ Add one **Practice** tab to the phone's bottom menu, holding Stories, Free talk 
 
 | Order | Step | Why here | What it needs |
 |---|---|---|---|
-| 1 | Stories | The biggest change, and every picture and voice already exists | Each of the 1,691 questions needs the number of the line it is about. AI can add them, followed by a check |
+| 1 | Stories (built 28 December 2026) | The biggest change, and every picture and voice already exists | Each of the 1,691 questions now has the number of the line it is about |
 | 2 | Free talk | Uses the same frame and today's pictures | A "get ready" and a "do it again" screen, and a new talk screen |
 | 3 | Sound clinic | Uses the same frame and today's words | One guided run in place of five tabs, and two kinds of opening. Hearing the words in all four voices needs 684 more short clips, well under $1 to record |
 | 4 | Phone menu | One Practice tab only makes sense when all three are good | A small change to the menu |
