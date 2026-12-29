@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
 import { COURSES, comingSoon, type Unit } from "@/lib/course";
 import { FlagTile } from "@/components/learn/FlagTile";
-import { setCourse, useActiveCourse } from "@/lib/courseStore";
+import { setCourse, useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { GUEST_LESSON_LIMIT, useCourse } from "@/lib/progressStore";
 import { useAccount } from "@/lib/account";
 import { readToday, useStories } from "@/lib/storyStore";
@@ -134,6 +134,7 @@ function Course() {
 function Today({ u }: { u: Unit }) {
   const { today, onboarded, guestLessons, lessonsFinished } = useCourse();
   const { signedIn, pending } = useAccount();
+  const course = useCourseId();
   const welcomeHidden = useSyncExternalStore(subscribeWelcome, welcomeDismissed, () => true);
   const storyDone = readToday(useStories());
   const due = today.reviewed ? 0 : today.dueReview;
@@ -144,6 +145,7 @@ function Today({ u }: { u: Unit }) {
   const also = [
     ...(due > 0 && lead !== "review" ? [{ href: "/review", t: `Review ${phrases}` }] : []),
     ...(!storyDone && lead !== "story" ? [{ href: "/story", t: "Read a story" }] : []),
+    ...(course === "ja" ? [{ href: "/kana", t: "Learn kana" }] : []),
   ];
   const setUp = !onboarded && !welcomeHidden && u.status !== "done";
   return (

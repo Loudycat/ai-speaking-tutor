@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { TabBar, pageClass, type NavKey } from "@/components/layout/AppNav";
 import type { BuddyKind } from "@/components/buddy/Buddy";
 import { Cast, castRoles, type CastMood } from "@/components/buddy/Cast";
+import { useCourseId } from "@/lib/courseStore";
 import { useCourse } from "@/lib/progressStore";
 import { ClayIcon } from "@/components/ui/ClayIcon";
 import { Icon } from "@/components/ui/Icon";
@@ -55,6 +56,7 @@ function MoreMenu({ current }: { current: NavKey }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { signedIn } = useAccount();
+  const course = useCourseId();
   const router = useRouter();
   useEffect(() => {
     if (!open) return;
@@ -73,6 +75,7 @@ function MoreMenu({ current }: { current: NavKey }) {
       {open && (
         <div role="menu" className="absolute bottom-full left-0 z-30 mb-2 w-max min-w-full whitespace-nowrap rounded-md border border-line bg-surface p-2 shadow-float">
           <Link role="menuitem" href="/friends" className={row}><ClayIcon name="profile" size={32} tone={tones.profile} /> Friends</Link>
+          {course === "ja" && <Link role="menuitem" href="/kana" className={row}><ClayIcon name="book" size={32} tone={tones.book} /> Kana</Link>}
           <Link role="menuitem" href="/settings" className={row}><ClayIcon name="settings" size={32} tone={tones.settings} /> Settings</Link>
           <Link role="menuitem" href="/install" className={row}><ClayIcon name="install" size={32} tone={tones.install} /> Install the app</Link>
           {signedIn ? (
@@ -89,7 +92,7 @@ function MoreMenu({ current }: { current: NavKey }) {
 /** Desktop left sidebar: wordmark, the main places, Profile and More, and a small invitation to talk. */
 function Sidebar({ current }: { current: NavKey }) {
   return (
-    <aside aria-label="Main" className="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line px-4 py-6 lg:flex short:py-4" style={{ width: 240 }}>
+    <aside aria-label="Main" className="sticky top-0 z-10 hidden h-dvh shrink-0 flex-col border-r border-line px-4 py-6 lg:flex short:py-4" style={{ width: 240 }}>
       <Link href="/course" className="mb-6 flex items-center whitespace-nowrap px-2 short:mb-3">
         <span className="font-display text-2xl text-accent-ink">Loudycat</span>
       </Link>
