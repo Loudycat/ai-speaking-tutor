@@ -24,10 +24,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Dewa, mata.", en: "See you later." },
     ],
     questions: [
-      { q: "What time of day is it?", options: ["Morning", "Evening", "Night"], answer: 0 },
-      { q: "Who is Yui looking for?", options: ["Mr. Kimura", "Mr. Tanaka", "Her teacher"], answer: 1 },
-      { q: "What nationality is Yui?", options: ["American", "Japanese", "British"], answer: 2 },
-      { q: "Where is Yui from?", options: ["London", "Tokyo", "New York"], answer: 0 },
+      { q: "What time of day is it?", options: ["Morning", "Evening", "Night"], answer: 0, line: 3 },
+      { q: "Who is Yui looking for?", options: ["Mr. Kimura", "Mr. Tanaka", "Her teacher"], answer: 1, line: 2 },
+      { q: "What nationality is Yui?", options: ["American", "Japanese", "British"], answer: 2, line: 7 },
+      { q: "Where is Yui from?", options: ["London", "Tokyo", "New York"], answer: 0, line: 9 },
     ],
   },
   {
@@ -52,10 +52,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Oyasumi nasai, Tanaka-san.", en: "Good night, Mr. Tanaka." },
     ],
     questions: [
-      { q: "How is Mr. Tanaka feeling?", options: ["Very well", "So-so", "Sick"], answer: 1 },
-      { q: "What does the woman first ask Yui?", options: ["If she is American", "Her name", "If she is Mr. Tanaka"], answer: 0 },
-      { q: "What surprises Yui?", options: ["The woman is American", "The woman knows Mr. Tanaka", "The woman is also from London"], answer: 2 },
-      { q: "What is the woman's name?", options: ["Tanaka", "Yui", "Kimura"], answer: 2 },
+      { q: "How is Mr. Tanaka feeling?", options: ["Very well", "So-so", "Sick"], answer: 1, line: 4 },
+      { q: "What does the woman first ask Yui?", options: ["If she is American", "Her name", "If she is Mr. Tanaka"], answer: 0, line: 5 },
+      { q: "What surprises Yui?", options: ["The woman is American", "The woman knows Mr. Tanaka", "The woman is also from London"], answer: 2, line: 9 },
+      { q: "What is the woman's name?", options: ["Tanaka", "Yui", "Kimura"], answer: 2, line: 11 },
     ],
   },
   {
@@ -76,10 +76,10 @@ export const stories: Story[] = [
       { who: "Waiter", es: "Arigatō gozaimashita.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "What does Yui order first?", options: ["Coffee", "Tea", "Water"], answer: 0 },
-      { q: "What does Yui ask about with \"kore wa nan desu ka\"?", options: ["A sandwich", "A cake", "A card"], answer: 1 },
-      { q: "How much is it all together?", options: ["150 yen", "100 yen", "300 yen"], answer: 2 },
-      { q: "How does Yui pay?", options: ["By card", "In cash", "She doesn't pay"], answer: 0 },
+      { q: "What does Yui order first?", options: ["Coffee", "Tea", "Water"], answer: 0, line: 2 },
+      { q: "What does Yui ask about with \"kore wa nan desu ka\"?", options: ["A sandwich", "A cake", "A card"], answer: 1, line: 5 },
+      { q: "How much is it all together?", options: ["150 yen", "100 yen", "300 yen"], answer: 2, line: 7 },
+      { q: "How does Yui pay?", options: ["By card", "In cash", "She doesn't pay"], answer: 0, line: 9 },
     ],
   },
   {
@@ -104,10 +104,10 @@ export const stories: Story[] = [
       { who: "Waitress", es: "Arigatō gozaimashita.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "How is Tanaka feeling?", options: ["Very tired", "So-so", "Sick"], answer: 1 },
-      { q: "What does Tanaka order to drink?", options: ["Coffee", "Water", "Tea"], answer: 2 },
-      { q: "What is the thing over there?", options: ["A sandwich", "A cake", "A coffee"], answer: 0 },
-      { q: "Why does Tanaka pay in cash?", options: ["Yui has no money", "The café doesn't take cards", "Cash is cheaper"], answer: 1 },
+      { q: "How is Tanaka feeling?", options: ["Very tired", "So-so", "Sick"], answer: 1, line: 3 },
+      { q: "What does Tanaka order to drink?", options: ["Coffee", "Water", "Tea"], answer: 2, line: 6 },
+      { q: "What is the thing over there?", options: ["A sandwich", "A cake", "A coffee"], answer: 0, line: 8 },
+      { q: "Why does Tanaka pay in cash?", options: ["Yui has no money", "The café doesn't take cards", "Cash is cheaper"], answer: 1, line: 13 },
     ],
   },
   {
@@ -127,10 +127,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Hai, sō desu. Sayōnara.", en: "Yes, that's right. Goodbye." },
     ],
     questions: [
-      { q: "What is Yui looking for?", options: ["The bank", "The station", "A hotel"], answer: 1 },
-      { q: "Where is the station?", options: ["Next to the bank", "Next to the convenience store", "Next to the hotel"], answer: 0 },
-      { q: "Where is the bank?", options: ["On the right", "Behind Yui", "Over there on the left"], answer: 2 },
-      { q: "What does Tanaka say at the end?", options: ["Good night", "Goodbye", "Good morning"], answer: 1 },
+      { q: "What is Yui looking for?", options: ["The bank", "The station", "A hotel"], answer: 1, line: 3 },
+      { q: "Where is the station?", options: ["Next to the bank", "Next to the convenience store", "Next to the hotel"], answer: 0, line: 6 },
+      { q: "Where is the bank?", options: ["On the right", "Behind Yui", "Over there on the left"], answer: 2, line: 8 },
+      { q: "What does Tanaka say at the end?", options: ["Good night", "Goodbye", "Good morning"], answer: 1, line: 10 },
     ],
   },
   {
@@ -154,10 +154,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Arigatō gozaimashita.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "Does the bus go to Shibuya?", options: ["Yes, it does", "No, it doesn't", "Mika doesn't know"], answer: 1 },
-      { q: "Where is the station?", options: ["Next to the convenience store", "Next to the hotel", "Next to the bank"], answer: 0 },
-      { q: "How much is the water?", options: ["300 yen", "500 yen", "150 yen"], answer: 2 },
-      { q: "How does Yui pay?", options: ["In cash", "By card", "She doesn't pay"], answer: 1 },
+      { q: "Does the bus go to Shibuya?", options: ["Yes, it does", "No, it doesn't", "Mika doesn't know"], answer: 1, line: 2 },
+      { q: "Where is the station?", options: ["Next to the convenience store", "Next to the hotel", "Next to the bank"], answer: 0, line: 6 },
+      { q: "How much is the water?", options: ["300 yen", "500 yen", "150 yen"], answer: 2, line: 9 },
+      { q: "How does Yui pay?", options: ["In cash", "By card", "She doesn't pay"], answer: 1, line: 12 },
     ],
   },
   {
@@ -178,10 +178,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Arigatō gozaimashita.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "What does Yui ask for first?", options: ["Mandarins", "Bananas", "Tomatoes"], answer: 0 },
-      { q: "How much are the strawberries?", options: ["Three thousand yen", "One hundred yen", "Five hundred yen"], answer: 2 },
-      { q: "What size bag does Yui take?", options: ["A big bag", "A small bag", "No bag"], answer: 1 },
-      { q: "How does Yui pay?", options: ["In cash", "By card", "She doesn't pay"], answer: 0 },
+      { q: "What does Yui ask for first?", options: ["Mandarins", "Bananas", "Tomatoes"], answer: 0, line: 2 },
+      { q: "How much are the strawberries?", options: ["Three thousand yen", "One hundred yen", "Five hundred yen"], answer: 2, line: 7 },
+      { q: "What size bag does Yui take?", options: ["A big bag", "A small bag", "No bag"], answer: 1, line: 10 },
+      { q: "How does Yui pay?", options: ["In cash", "By card", "She doesn't pay"], answer: 0, line: 10 },
     ],
   },
   {
@@ -206,10 +206,10 @@ export const stories: Story[] = [
       { who: "Mori", es: "Hai, dōzo. Arigatō gozaimashita.", en: "Here you go. Thank you very much." },
     ],
     questions: [
-      { q: "What does Haru ask about?", options: ["The bags", "The strawberries", "The bananas"], answer: 1 },
-      { q: "Why don't they buy the strawberries?", options: ["The stall has none", "Haru doesn't like them", "They cost three thousand yen"], answer: 2 },
-      { q: "How much do they pay in total?", options: ["Two thousand yen", "Five hundred yen", "Three hundred yen"], answer: 0 },
-      { q: "What does Yui ask for at the end?", options: ["A small bag", "A big bag", "Some water"], answer: 1 },
+      { q: "What does Haru ask about?", options: ["The bags", "The strawberries", "The bananas"], answer: 1, line: 5 },
+      { q: "Why don't they buy the strawberries?", options: ["The stall has none", "Haru doesn't like them", "They cost three thousand yen"], answer: 2, line: 8 },
+      { q: "How much do they pay in total?", options: ["Two thousand yen", "Five hundred yen", "Three hundred yen"], answer: 0, line: 11 },
+      { q: "What does Yui ask for at the end?", options: ["A small bag", "A big bag", "Some water"], answer: 1, line: 14 },
     ],
   },
   {
@@ -230,10 +230,10 @@ export const stories: Story[] = [
       { who: "Haru", es: "Hai! Keeki o mittsu kudasai.", en: "Yes! Three pieces of cake, please." },
     ],
     questions: [
-      { q: "How many people come into the café?", options: ["Two", "Four", "One"], answer: 0 },
-      { q: "What does Haru ask about?", options: ["A coffee", "Something over there, which is cake", "A bus"], answer: 1 },
-      { q: "What does Yui order to drink?", options: ["Beer", "Tea", "Coffee and water"], answer: 2 },
-      { q: "How many pieces of cake does Haru order in the end?", options: ["One", "Three", "Two"], answer: 1 },
+      { q: "How many people come into the café?", options: ["Two", "Four", "One"], answer: 0, line: 2 },
+      { q: "What does Haru ask about?", options: ["A coffee", "Something over there, which is cake", "A bus"], answer: 1, line: 5 },
+      { q: "What does Yui order to drink?", options: ["Beer", "Tea", "Coffee and water"], answer: 2, line: 7 },
+      { q: "How many pieces of cake does Haru order in the end?", options: ["One", "Three", "Two"], answer: 1, line: 11 },
     ],
   },
   {
@@ -258,10 +258,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Dōmo arigatō gozaimasu.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "Where does the bus go?", options: ["To the bank", "To Shibuya", "To the hotel"], answer: 1 },
-      { q: "Why does Yui change her order to three tickets?", options: ["Tanaka is coming too", "The tickets are cheap", "The clerk asks her to"], answer: 0 },
-      { q: "How do they pay?", options: ["By card", "They don't pay", "In cash"], answer: 2 },
-      { q: "Who pays the three thousand yen?", options: ["Haru", "Tanaka", "The clerk"], answer: 0 },
+      { q: "Where does the bus go?", options: ["To the bank", "To Shibuya", "To the hotel"], answer: 1, line: 3 },
+      { q: "Why does Yui change her order to three tickets?", options: ["Tanaka is coming too", "The tickets are cheap", "The clerk asks her to"], answer: 0, line: 6 },
+      { q: "How do they pay?", options: ["By card", "They don't pay", "In cash"], answer: 2, line: 12 },
+      { q: "Who pays the three thousand yen?", options: ["Haru", "Tanaka", "The clerk"], answer: 0, line: 12 },
     ],
   },
   {
@@ -282,10 +282,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Ii desu ne. Jaa, mata.", en: "Great. See you then." },
     ],
     questions: [
-      { q: "Is Yui free tomorrow?", options: ["No, she is busy.", "Yes, she is free all day.", "She doesn't know."], answer: 0 },
-      { q: "Which day are they going out?", options: ["Saturday", "Sunday", "Friday"], answer: 1 },
-      { q: "What time will they meet?", options: ["9 a.m.", "6:30", "3 p.m."], answer: 2 },
-      { q: "Where will they meet?", options: ["At the bank", "At the station", "At the hotel"], answer: 1 },
+      { q: "Is Yui free tomorrow?", options: ["No, she is busy.", "Yes, she is free all day.", "She doesn't know."], answer: 0, line: 4 },
+      { q: "Which day are they going out?", options: ["Saturday", "Sunday", "Friday"], answer: 1, line: 6 },
+      { q: "What time will they meet?", options: ["9 a.m.", "6:30", "3 p.m."], answer: 2, line: 10 },
+      { q: "Where will they meet?", options: ["At the bank", "At the station", "At the hotel"], answer: 1, line: 11 },
     ],
   },
   {
@@ -310,10 +310,10 @@ export const stories: Story[] = [
       { who: "Emi", es: "Jaa, mata ashita.", en: "OK, see you tomorrow." },
     ],
     questions: [
-      { q: "What day is it today?", options: ["Monday", "Friday", "Sunday"], answer: 1 },
-      { q: "Why can't Yui go at 9 a.m.?", options: ["She has no money.", "She doesn't like Shibuya.", "She is busy in the morning."], answer: 2 },
-      { q: "Where will they meet?", options: ["At the bus stop", "At the convenience store", "At the station"], answer: 0 },
-      { q: "How will they go to Shibuya?", options: ["By taxi", "By bus", "By train"], answer: 1 },
+      { q: "What day is it today?", options: ["Monday", "Friday", "Sunday"], answer: 1, line: 3 },
+      { q: "Why can't Yui go at 9 a.m.?", options: ["She has no money.", "She doesn't like Shibuya.", "She is busy in the morning."], answer: 2, line: 8 },
+      { q: "Where will they meet?", options: ["At the bus stop", "At the convenience store", "At the station"], answer: 0, line: 12 },
+      { q: "How will they go to Shibuya?", options: ["By taxi", "By bus", "By train"], answer: 1, line: 12 },
     ],
   },
   {
@@ -334,10 +334,10 @@ export const stories: Story[] = [
       { who: "Receptionist", es: "Erebeetaa wa asoko desu.", en: "The elevator is over there." },
     ],
     questions: [
-      { q: "What does Yui want to do?", options: ["Check in", "Buy a train ticket", "Order coffee"], answer: 0 },
-      { q: "What does the receptionist ask to see?", options: ["Her ticket", "Her passport", "Her credit card"], answer: 1 },
-      { q: "What is the wifi password?", options: ["Three, two, one", "Nine, nine", "One, two, three"], answer: 2 },
-      { q: "Where is the elevator?", options: ["Over there", "Next to the bank", "There is no elevator"], answer: 0 },
+      { q: "What does Yui want to do?", options: ["Check in", "Buy a train ticket", "Order coffee"], answer: 0, line: 2 },
+      { q: "What does the receptionist ask to see?", options: ["Her ticket", "Her passport", "Her credit card"], answer: 1, line: 5 },
+      { q: "What is the wifi password?", options: ["Three, two, one", "Nine, nine", "One, two, three"], answer: 2, line: 9 },
+      { q: "Where is the elevator?", options: ["Over there", "Next to the bank", "There is no elevator"], answer: 0, line: 11 },
     ],
   },
   {
@@ -360,10 +360,10 @@ export const stories: Story[] = [
       { who: "Clerk", es: "Sumimasen. Ima ikimasu.", en: "I'm sorry. I'll come right now." },
     ],
     questions: [
-      { q: "What kind of room does the hotel have?", options: ["A single room", "A double room", "No rooms at all"], answer: 1 },
-      { q: "How much is the room per night?", options: ["Three thousand yen", "Five hundred yen", "Two thousand yen"], answer: 0 },
-      { q: "How many nights does Haru stay?", options: ["One night", "Three nights", "Two nights"], answer: 2 },
-      { q: "What is wrong in the room?", options: ["The TV is broken", "The air conditioner is broken", "There is no key"], answer: 1 },
+      { q: "What kind of room does the hotel have?", options: ["A single room", "A double room", "No rooms at all"], answer: 1, line: 3 },
+      { q: "How much is the room per night?", options: ["Three thousand yen", "Five hundred yen", "Two thousand yen"], answer: 0, line: 5 },
+      { q: "How many nights does Haru stay?", options: ["One night", "Three nights", "Two nights"], answer: 2, line: 8 },
+      { q: "What is wrong in the room?", options: ["The TV is broken", "The air conditioner is broken", "There is no key"], answer: 1, line: 12 },
     ],
   },
   {
@@ -384,10 +384,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Watashi wa hitorikko desu.", en: "I'm an only child." },
     ],
     questions: [
-      { q: "What is Yui showing Takeshi?", options: ["A photo of her family", "A train ticket", "A hotel key"], answer: 0 },
-      { q: "How many people are in Yui's family?", options: ["Two", "Four", "Six"], answer: 1 },
-      { q: "How old is Yui's younger brother?", options: ["Twenty-five", "Sixty", "Twelve"], answer: 2 },
-      { q: "What does Takeshi say about his own family?", options: ["He is an only child", "He has two older brothers", "He has two children"], answer: 0 },
+      { q: "What is Yui showing Takeshi?", options: ["A photo of her family", "A train ticket", "A hotel key"], answer: 0, line: 2 },
+      { q: "How many people are in Yui's family?", options: ["Two", "Four", "Six"], answer: 1, line: 4 },
+      { q: "How old is Yui's younger brother?", options: ["Twenty-five", "Sixty", "Twelve"], answer: 2, line: 6 },
+      { q: "What does Takeshi say about his own family?", options: ["He is an only child", "He has two older brothers", "He has two children"], answer: 0, line: 11 },
     ],
   },
   {
@@ -412,10 +412,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Hai, tomodachi desu. Nakayoku shite imasu.", en: "Yes, we're friends. We get along well." },
     ],
     questions: [
-      { q: "Who is Takeshi to Yui?", options: ["Her husband", "A friend from college", "Her younger brother"], answer: 1 },
-      { q: "What is the name of Tanaka-san's husband?", options: ["Tarō", "Takeshi", "Smith"], answer: 0 },
-      { q: "How old are Tanaka-san's children?", options: ["Sixty and twenty-five", "Twenty-five and twelve", "Both twelve"], answer: 1 },
-      { q: "What does Takeshi say when Tanaka-san asks if he is married?", options: ["He is married with children", "He is married with no children", "He is single"], answer: 2 },
+      { q: "Who is Takeshi to Yui?", options: ["Her husband", "A friend from college", "Her younger brother"], answer: 1, line: 2 },
+      { q: "What is the name of Tanaka-san's husband?", options: ["Tarō", "Takeshi", "Smith"], answer: 0, line: 6 },
+      { q: "How old are Tanaka-san's children?", options: ["Sixty and twenty-five", "Twenty-five and twelve", "Both twelve"], answer: 1, line: 10 },
+      { q: "What does Takeshi say when Tanaka-san asks if he is married?", options: ["He is married with children", "He is married with no children", "He is single"], answer: 2, line: 12 },
     ],
   },
   {
@@ -436,10 +436,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Dōmo arigatō gozaimasu.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "What does Yui do?", options: ["She is a student of Japanese", "She works at a bank", "She is a doctor"], answer: 0 },
-      { q: "Where does Takeshi work?", options: ["At a hotel", "At a bank", "At a convenience store"], answer: 1 },
-      { q: "What are Takeshi's work hours?", options: ["From ten to three", "From noon to six", "From nine to five"], answer: 2 },
-      { q: "What does Takeshi give Yui?", options: ["His business card", "A train ticket", "A coffee"], answer: 0 },
+      { q: "What does Yui do?", options: ["She is a student of Japanese", "She works at a bank", "She is a doctor"], answer: 0, line: 4 },
+      { q: "Where does Takeshi work?", options: ["At a hotel", "At a bank", "At a convenience store"], answer: 1, line: 6 },
+      { q: "What are Takeshi's work hours?", options: ["From ten to three", "From noon to six", "From nine to five"], answer: 2, line: 8 },
+      { q: "What does Takeshi give Yui?", options: ["His business card", "A train ticket", "A coffee"], answer: 0, line: 10 },
     ],
   },
   {
@@ -464,10 +464,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Ii desu ne. Dewa, mata Doyōbi.", en: "Sounds good. See you on Saturday, then." },
     ],
     questions: [
-      { q: "What is Mika's job?", options: ["She is a student", "She is a Japanese teacher", "She is a doctor"], answer: 1 },
-      { q: "Why does Mika say 'mō ichido onegaishimasu'?", options: ["She wants another coffee", "She wants Yui to come with her", "She wants to hear the email address again"], answer: 2 },
-      { q: "When will they meet?", options: ["Saturday at 3 p.m.", "Friday at 9 a.m.", "Sunday at noon"], answer: 0 },
-      { q: "Where will they meet?", options: ["At a hotel", "At the station", "At a bank"], answer: 1 },
+      { q: "What is Mika's job?", options: ["She is a student", "She is a Japanese teacher", "She is a doctor"], answer: 1, line: 4 },
+      { q: "Why does Mika say 'mō ichido onegaishimasu'?", options: ["She wants another coffee", "She wants Yui to come with her", "She wants to hear the email address again"], answer: 2, line: 8 },
+      { q: "When will they meet?", options: ["Saturday at 3 p.m.", "Friday at 9 a.m.", "Sunday at noon"], answer: 0, line: 15 },
+      { q: "Where will they meet?", options: ["At a hotel", "At the station", "At a bank"], answer: 1, line: 15 },
     ],
   },
   {
@@ -488,10 +488,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Ii kazoku desu ne.", en: "What a nice family." },
     ],
     questions: [
-      { q: "What does Yui show Takeshi?", options: ["A hotel key", "A photo of her family", "A train ticket"], answer: 1 },
-      { q: "What is Yui's older sister like?", options: ["Cheerful and very kind", "Quiet and tired", "Sad and lonely"], answer: 0 },
-      { q: "How old is Yui's younger brother?", options: ["Twelve", "Sixty", "Twenty-five"], answer: 2 },
-      { q: "What does Yui's brother wear?", options: ["A hat", "Glasses", "Nothing special"], answer: 1 },
+      { q: "What does Yui show Takeshi?", options: ["A hotel key", "A photo of her family", "A train ticket"], answer: 1, line: 1 },
+      { q: "What is Yui's older sister like?", options: ["Cheerful and very kind", "Quiet and tired", "Sad and lonely"], answer: 0, line: 6 },
+      { q: "How old is Yui's younger brother?", options: ["Twelve", "Sixty", "Twenty-five"], answer: 2, line: 10 },
+      { q: "What does Yui's brother wear?", options: ["A hat", "Glasses", "Nothing special"], answer: 1, line: 8 },
     ],
   },
   {
@@ -516,10 +516,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Jaa, issho ni konbini e ikimashō.", en: "Then let's go to the convenience store together." },
     ],
     questions: [
-      { q: "Who is Tanaka-san to Takeshi?", options: ["A friend from college", "His older sister", "His teacher"], answer: 0 },
-      { q: "How does Takeshi describe Tanaka-san?", options: ["Short with long hair", "Tall with short hair and glasses", "Quiet and sad"], answer: 1 },
-      { q: "Why is the first woman Yui sees not Tanaka-san?", options: ["She is too old", "She is a man", "She has long hair"], answer: 2 },
-      { q: "Where do they decide to go?", options: ["To the convenience store", "To the bank", "To a hotel"], answer: 0 },
+      { q: "Who is Tanaka-san to Takeshi?", options: ["A friend from college", "His older sister", "His teacher"], answer: 0, line: 1 },
+      { q: "How does Takeshi describe Tanaka-san?", options: ["Short with long hair", "Tall with short hair and glasses", "Quiet and sad"], answer: 1, line: 5 },
+      { q: "Why is the first woman Yui sees not Tanaka-san?", options: ["She is too old", "She is a man", "She has long hair"], answer: 2, line: 7 },
+      { q: "Where do they decide to go?", options: ["To the convenience store", "To the bank", "To a hotel"], answer: 0, line: 15 },
     ],
   },
   {
@@ -540,10 +540,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Ii desu ne. Keeki o kudasai.", en: "Sounds good. Some cake, please." },
     ],
     questions: [
-      { q: "What does Takeshi say about the room?", options: ["It's bright.", "It's dark.", "It's very big."], answer: 0 },
-      { q: "Where was the bag?", options: ["On the chair", "Under the bed", "In the kitchen"], answer: 1 },
-      { q: "How does Yui describe her room?", options: ["Big and new", "Old and dirty", "Small but clean"], answer: 2 },
-      { q: "What is in the kitchen?", options: ["Sandwiches", "Cake", "Bananas"], answer: 1 },
+      { q: "What does Takeshi say about the room?", options: ["It's bright.", "It's dark.", "It's very big."], answer: 0, line: 3 },
+      { q: "Where was the bag?", options: ["On the chair", "Under the bed", "In the kitchen"], answer: 1, line: 9 },
+      { q: "How does Yui describe her room?", options: ["Big and new", "Old and dirty", "Small but clean"], answer: 2, line: 4 },
+      { q: "What is in the kitchen?", options: ["Sandwiches", "Cake", "Bananas"], answer: 1, line: 10 },
     ],
   },
   {
@@ -568,10 +568,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Ii desu ne. Kono heya o onegaishimasu.", en: "Nice. I'll take this apartment, please." },
     ],
     questions: [
-      { q: "How many rooms does the apartment have?", options: ["One", "Two", "Three"], answer: 2 },
-      { q: "How much is the rent?", options: ["15,000 yen", "5,000 yen", "3,000 yen"], answer: 0 },
-      { q: "Is the apartment far from the station?", options: ["Yes, very far.", "No, it's next to the station.", "It's next to the bank."], answer: 1 },
-      { q: "What does Yui decide at the end?", options: ["She takes the apartment.", "She wants a new apartment.", "She goes to the station."], answer: 0 },
+      { q: "How many rooms does the apartment have?", options: ["One", "Two", "Three"], answer: 2, line: 4 },
+      { q: "How much is the rent?", options: ["15,000 yen", "5,000 yen", "3,000 yen"], answer: 0, line: 8 },
+      { q: "Is the apartment far from the station?", options: ["Yes, very far.", "No, it's next to the station.", "It's next to the bank."], answer: 1, line: 10 },
+      { q: "What does Yui decide at the end?", options: ["She takes the apartment.", "She wants a new apartment.", "She goes to the station."], answer: 0, line: 15 },
     ],
   },
   {
@@ -592,10 +592,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Sumaho wa tsukue no ue ni arimasu.", en: "My smartphone is on the desk." },
     ],
     questions: [
-      { q: "What is Yui looking for?", options: ["Her wallet", "An umbrella", "A train ticket"], answer: 0 },
-      { q: "Where is the second bag?", options: ["On the desk", "Under the bed", "Next to the door"], answer: 1 },
-      { q: "Where does Yui find her wallet?", options: ["In the kitchen", "Under a chair", "Inside the bag under the bed"], answer: 2 },
-      { q: "Where is Yui's smartphone?", options: ["On the desk", "In the kitchen", "Next to the window"], answer: 0 },
+      { q: "What is Yui looking for?", options: ["Her wallet", "An umbrella", "A train ticket"], answer: 0, line: 1 },
+      { q: "Where is the second bag?", options: ["On the desk", "Under the bed", "Next to the door"], answer: 1, line: 7 },
+      { q: "Where does Yui find her wallet?", options: ["In the kitchen", "Under a chair", "Inside the bag under the bed"], answer: 2, line: 9 },
+      { q: "Where is Yui's smartphone?", options: ["On the desk", "In the kitchen", "Next to the window"], answer: 0, line: 11 },
     ],
   },
   {
@@ -619,10 +619,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Ii desu ne. Kono heya o onegaishimasu.", en: "That's nice. I'll take this apartment, please." },
     ],
     questions: [
-      { q: "What does Yui say about the living room?", options: ["It's small and dark", "It's spacious and bright", "It's old"], answer: 1 },
-      { q: "Where is the bed?", options: ["Next to the window", "In the kitchen", "Behind the door"], answer: 0 },
-      { q: "How much is the rent?", options: ["3,000 yen", "1,500 yen", "15,000 yen"], answer: 2 },
-      { q: "Is the apartment far from the station?", options: ["Yes, very far", "No, it's close", "There is no station"], answer: 1 },
+      { q: "What does Yui say about the living room?", options: ["It's small and dark", "It's spacious and bright", "It's old"], answer: 1, line: 2 },
+      { q: "Where is the bed?", options: ["Next to the window", "In the kitchen", "Behind the door"], answer: 0, line: 5 },
+      { q: "How much is the rent?", options: ["3,000 yen", "1,500 yen", "15,000 yen"], answer: 2, line: 11 },
+      { q: "Is the apartment far from the station?", options: ["Yes, very far", "No, it's close", "There is no station"], answer: 1, line: 13 },
     ],
   },
   {
@@ -643,10 +643,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Ii desu ne. Kyō wa hayaku nemasu.", en: "That's nice. Today I'll go to bed early." },
     ],
     questions: [
-      { q: "How does Takeshi feel?", options: ["Tired", "Hungry", "Very happy"], answer: 0 },
-      { q: "What time does Takeshi get up?", options: ["At nine", "At six", "At ten"], answer: 1 },
-      { q: "What does Takeshi do at night?", options: ["He cooks dinner", "He takes a shower", "He watches TV"], answer: 2 },
-      { q: "What will Takeshi do today?", options: ["Watch TV", "Go to bed early", "Meet a friend"], answer: 1 },
+      { q: "How does Takeshi feel?", options: ["Tired", "Hungry", "Very happy"], answer: 0, line: 3 },
+      { q: "What time does Takeshi get up?", options: ["At nine", "At six", "At ten"], answer: 1, line: 5 },
+      { q: "What does Takeshi do at night?", options: ["He cooks dinner", "He takes a shower", "He watches TV"], answer: 2, line: 7 },
+      { q: "What will Takeshi do today?", options: ["Watch TV", "Go to bed early", "Meet a friend"], answer: 1, line: 11 },
     ],
   },
   {
@@ -671,10 +671,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Hai. Dewa, mata.", en: "Okay. See you then." },
     ],
     questions: [
-      { q: "What does Yui do first on Saturday?", options: ["She meets Tanaka-san", "She drinks coffee", "She goes to work"], answer: 1 },
-      { q: "How often does Yui make dinner?", options: ["Never", "Every day", "Sometimes"], answer: 0 },
-      { q: "What does Tanaka-san suggest?", options: ["Watching TV", "Going to the bank", "Making dinner together"], answer: 2 },
-      { q: "Where will they meet?", options: ["At the hotel", "At the station", "At the convenience store"], answer: 1 },
+      { q: "What does Yui do first on Saturday?", options: ["She meets Tanaka-san", "She drinks coffee", "She goes to work"], answer: 1, line: 4 },
+      { q: "How often does Yui make dinner?", options: ["Never", "Every day", "Sometimes"], answer: 0, line: 8 },
+      { q: "What does Tanaka-san suggest?", options: ["Watching TV", "Going to the bank", "Making dinner together"], answer: 2, line: 11 },
+      { q: "Where will they meet?", options: ["At the hotel", "At the station", "At the convenience store"], answer: 1, line: 15 },
     ],
   },
   {
@@ -695,10 +695,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Gogo sanji ni aimashō. Eki de aimashō.", en: "Let's meet at 3 PM. Let's meet at the station." },
     ],
     questions: [
-      { q: "What does Yui like?", options: ["Music", "Sushi", "Tennis"], answer: 0 },
-      { q: "What is Takeshi's hobby?", options: ["Cooking", "Watching movies", "Sports"], answer: 1 },
-      { q: "When are they going to meet?", options: ["Sunday at 9 AM", "Friday at 6 PM", "Saturday at 3 PM"], answer: 2 },
-      { q: "Where will they meet?", options: ["At the hotel", "At the station", "At the bank"], answer: 1 },
+      { q: "What does Yui like?", options: ["Music", "Sushi", "Tennis"], answer: 0, line: 2 },
+      { q: "What is Takeshi's hobby?", options: ["Cooking", "Watching movies", "Sports"], answer: 1, line: 5 },
+      { q: "When are they going to meet?", options: ["Sunday at 9 AM", "Friday at 6 PM", "Saturday at 3 PM"], answer: 2, line: 11 },
+      { q: "Where will they meet?", options: ["At the hotel", "At the station", "At the bank"], answer: 1, line: 11 },
     ],
   },
   {
@@ -722,10 +722,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Eki de aimashō.", en: "Let's meet at the station." },
     ],
     questions: [
-      { q: "What does Takeshi sometimes play?", options: ["Soccer", "Tennis", "Music"], answer: 1 },
-      { q: "What is Tanaka-san's hobby?", options: ["Cooking", "Tennis", "Movies"], answer: 0 },
-      { q: "Why can't Tanaka-san go on Saturday?", options: ["She doesn't like sports", "She is tired", "She is busy"], answer: 2 },
-      { q: "When and where will they meet?", options: ["Saturday at 3 PM at the hotel", "Sunday at 9 AM at the station", "Sunday at 9 PM at the bank"], answer: 1 },
+      { q: "What does Takeshi sometimes play?", options: ["Soccer", "Tennis", "Music"], answer: 1, line: 2 },
+      { q: "What is Tanaka-san's hobby?", options: ["Cooking", "Tennis", "Movies"], answer: 0, line: 4 },
+      { q: "Why can't Tanaka-san go on Saturday?", options: ["She doesn't like sports", "She is tired", "She is busy"], answer: 2, line: 8 },
+      { q: "When and where will they meet?", options: ["Saturday at 3 PM at the hotel", "Sunday at 9 AM at the station", "Sunday at 9 PM at the bank"], answer: 1, line: 14 },
     ],
   },
   {
@@ -745,10 +745,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Arigatō gozaimasu. Ashita, kasa o motte ikimasu.", en: "Thank you. I'll take the umbrella with me tomorrow." },
     ],
     questions: [
-      { q: "What was the weather like yesterday?", options: ["It snowed", "It was hot", "It was sunny"], answer: 0 },
-      { q: "What is the weather like today?", options: ["Rainy", "Sunny", "Snowy"], answer: 1 },
-      { q: "What will the weather probably be tomorrow?", options: ["Snow", "Sunny", "Rain"], answer: 2 },
-      { q: "What does Takeshi give Yui?", options: ["His umbrella", "A coffee", "A bag"], answer: 0 },
+      { q: "What was the weather like yesterday?", options: ["It snowed", "It was hot", "It was sunny"], answer: 0, line: 3 },
+      { q: "What is the weather like today?", options: ["Rainy", "Sunny", "Snowy"], answer: 1, line: 4 },
+      { q: "What will the weather probably be tomorrow?", options: ["Snow", "Sunny", "Rain"], answer: 2, line: 5 },
+      { q: "What does Takeshi give Yui?", options: ["His umbrella", "A coffee", "A bag"], answer: 0, line: 10 },
     ],
   },
   {
@@ -772,10 +772,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Jaa, mata ashita.", en: "Well then, see you tomorrow." },
     ],
     questions: [
-      { q: "When is Yui's birthday?", options: ["May second", "May third", "August tenth"], answer: 1 },
-      { q: "What is the date today?", options: ["May second", "January first", "December third"], answer: 0 },
-      { q: "What does Takeshi suggest?", options: ["Playing tennis", "Cooking dinner", "Watching a movie together"], answer: 2 },
-      { q: "Where and when will they meet?", options: ["At the hotel at 9 a.m.", "At the station at 3 p.m.", "At the bank at noon"], answer: 1 },
+      { q: "When is Yui's birthday?", options: ["May second", "May third", "August tenth"], answer: 1, line: 2 },
+      { q: "What is the date today?", options: ["May second", "January first", "December third"], answer: 0, line: 4 },
+      { q: "What does Takeshi suggest?", options: ["Playing tennis", "Cooking dinner", "Watching a movie together"], answer: 2, line: 8 },
+      { q: "Where and when will they meet?", options: ["At the hotel at 9 a.m.", "At the station at 3 p.m.", "At the bank at noon"], answer: 1, line: 13 },
     ],
   },
   {
@@ -794,10 +794,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Arimashita! Dōmo arigatō gozaimasu.", en: "There it is! Thank you very much." },
     ],
     questions: [
-      { q: "What is Yui doing at the start?", options: ["Watching TV", "Studying Japanese", "Eating lunch"], answer: 1 },
-      { q: "What is Takeshi looking for?", options: ["His wallet", "His key", "His umbrella"], answer: 0 },
-      { q: "Where is it in the end?", options: ["Under the bed", "On the desk", "In the bag"], answer: 2 },
-      { q: "Who finds it?", options: ["Yui", "Takeshi", "Nobody"], answer: 0 },
+      { q: "What is Yui doing at the start?", options: ["Watching TV", "Studying Japanese", "Eating lunch"], answer: 1, line: 2 },
+      { q: "What is Takeshi looking for?", options: ["His wallet", "His key", "His umbrella"], answer: 0, line: 5 },
+      { q: "Where is it in the end?", options: ["Under the bed", "On the desk", "In the bag"], answer: 2, line: 9 },
+      { q: "Who finds it?", options: ["Yui", "Takeshi", "Nobody"], answer: 0, line: 9 },
     ],
   },
   {
@@ -822,10 +822,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Ii desu yo. Sayōnara.", en: "No problem. Goodbye." },
     ],
     questions: [
-      { q: "What does Yui first ask the woman to do?", options: ["Sell her a ticket", "Take a photo", "Call a taxi"], answer: 1 },
-      { q: "How many people are in the photo?", options: ["Two", "Three", "Four"], answer: 0 },
-      { q: "Where do Yui and Takeshi want to go?", options: ["To the bank", "To a hotel", "To the station"], answer: 2 },
-      { q: "Why does Takeshi say yukkuri hanashite kudasai?", options: ["He wants another photo", "He wants her to speak slowly", "He wants to go by bus"], answer: 1 },
+      { q: "What does Yui first ask the woman to do?", options: ["Sell her a ticket", "Take a photo", "Call a taxi"], answer: 1, line: 3 },
+      { q: "How many people are in the photo?", options: ["Two", "Three", "Four"], answer: 0, line: 5 },
+      { q: "Where do Yui and Takeshi want to go?", options: ["To the bank", "To a hotel", "To the station"], answer: 2, line: 8 },
+      { q: "Why does Takeshi say yukkuri hanashite kudasai?", options: ["He wants another photo", "He wants her to speak slowly", "He wants to go by bus"], answer: 1, line: 10 },
     ],
   },
   {
@@ -846,10 +846,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Kaado de onegaishimasu.", en: "By card, please." },
     ],
     questions: [
-      { q: "What color jacket does Yui ask for?", options: ["Red", "Black", "White"], answer: 1 },
-      { q: "What size is Yui?", options: ["Medium", "Small", "Large"], answer: 0 },
-      { q: "How much is the jacket?", options: ["Five thousand yen", "Three hundred yen", "Three thousand yen"], answer: 2 },
-      { q: "How does Yui pay?", options: ["By card", "In cash", "She doesn't buy it"], answer: 0 },
+      { q: "What color jacket does Yui ask for?", options: ["Red", "Black", "White"], answer: 1, line: 1 },
+      { q: "What size is Yui?", options: ["Medium", "Small", "Large"], answer: 0, line: 3 },
+      { q: "How much is the jacket?", options: ["Five thousand yen", "Three hundred yen", "Three thousand yen"], answer: 2, line: 8 },
+      { q: "How does Yui pay?", options: ["By card", "In cash", "She doesn't buy it"], answer: 0, line: 11 },
     ],
   },
   {
@@ -874,10 +874,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Chōdo ii desu! Kore ni shimasu.", en: "It fits just right! I'll take this one." },
     ],
     questions: [
-      { q: "What are Yui and Takeshi looking at?", options: ["Shoes", "Shirts", "Jackets"], answer: 1 },
-      { q: "Which color does Takeshi like better?", options: ["Black", "Red", "Blue"], answer: 0 },
-      { q: "What is the problem with the red shirt?", options: ["It's too big", "It's too expensive", "It's a little small"], answer: 2 },
-      { q: "What does Yui choose in the end?", options: ["The red shirt in a bigger size", "The black shirt", "Nothing"], answer: 1 },
+      { q: "What are Yui and Takeshi looking at?", options: ["Shoes", "Shirts", "Jackets"], answer: 1, line: 2 },
+      { q: "Which color does Takeshi like better?", options: ["Black", "Red", "Blue"], answer: 0, line: 4 },
+      { q: "What is the problem with the red shirt?", options: ["It's too big", "It's too expensive", "It's a little small"], answer: 2, line: 10 },
+      { q: "What does Yui choose in the end?", options: ["The red shirt in a bigger size", "The black shirt", "Nothing"], answer: 1, line: 15 },
     ],
   },
   {
@@ -898,10 +898,10 @@ export const stories: Story[] = [
       { who: "Staff", es: "Arigatō gozaimasu. Dewa, mata konban.", en: "Thank you. See you tonight, then." },
     ],
     questions: [
-      { q: "How many people is the reservation for?", options: ["Two", "Four", "Seven"], answer: 0 },
-      { q: "What time does Yui want the table?", options: ["At nine", "At seven", "At three"], answer: 1 },
-      { q: "Can Yui get a window seat?", options: ["Yes, there is one", "She doesn't ask", "No, there isn't one"], answer: 2 },
-      { q: "What kind of seat does Yui book in the end?", options: ["A window seat", "A non-smoking seat", "A seat at the bar"], answer: 1 },
+      { q: "How many people is the reservation for?", options: ["Two", "Four", "Seven"], answer: 0, line: 4 },
+      { q: "What time does Yui want the table?", options: ["At nine", "At seven", "At three"], answer: 1, line: 4 },
+      { q: "Can Yui get a window seat?", options: ["Yes, there is one", "She doesn't ask", "No, there isn't one"], answer: 2, line: 7 },
+      { q: "What kind of seat does Yui book in the end?", options: ["A window seat", "A non-smoking seat", "A seat at the bar"], answer: 1, line: 10 },
     ],
   },
   {
@@ -926,10 +926,10 @@ export const stories: Story[] = [
       { who: "Waitress", es: "Hai, chotto matte kudasai.", en: "Yes, just a moment, please." },
     ],
     questions: [
-      { q: "Does the restaurant have an English menu?", options: ["No, it doesn't", "Yes, it does", "Only for drinks"], answer: 0 },
-      { q: "What does the waitress recommend?", options: ["Ramen", "Sushi", "The tempura set meal"], answer: 2 },
-      { q: "What does Haru order to drink?", options: ["Water", "Beer", "Tea"], answer: 1 },
-      { q: "Why doesn't Yui order the ramen?", options: ["It is too expensive", "There is no ramen today", "It has meat in it"], answer: 2 },
+      { q: "Does the restaurant have an English menu?", options: ["No, it doesn't", "Yes, it does", "Only for drinks"], answer: 0, line: 7 },
+      { q: "What does the waitress recommend?", options: ["Ramen", "Sushi", "The tempura set meal"], answer: 2, line: 9 },
+      { q: "What does Haru order to drink?", options: ["Water", "Beer", "Tea"], answer: 1, line: 10 },
+      { q: "Why doesn't Yui order the ramen?", options: ["It is too expensive", "There is no ramen today", "It has meat in it"], answer: 2, line: 13 },
     ],
   },
   {
@@ -950,10 +950,10 @@ export const stories: Story[] = [
       { who: "Pharmacist", es: "Hai, sō desu. Odaiji ni.", en: "Yes, that's right. Take care of yourself." },
     ],
     questions: [
-      { q: "What is wrong with Yui?", options: ["She has a cold and a sore throat.", "Her leg hurts.", "She is hungry."], answer: 0 },
-      { q: "Since when has she been sick?", options: ["Since this morning.", "Since yesterday.", "Since last Saturday."], answer: 1 },
-      { q: "How much is the medicine?", options: ["150 yen.", "3,000 yen.", "2,000 yen."], answer: 2 },
-      { q: "When should Yui take the medicine?", options: ["Three times a day, after meals.", "Once a day, at night.", "Only before breakfast."], answer: 0 },
+      { q: "What is wrong with Yui?", options: ["She has a cold and a sore throat.", "Her leg hurts.", "She is hungry."], answer: 0, line: 2 },
+      { q: "Since when has she been sick?", options: ["Since this morning.", "Since yesterday.", "Since last Saturday."], answer: 1, line: 4 },
+      { q: "How much is the medicine?", options: ["150 yen.", "3,000 yen.", "2,000 yen."], answer: 2, line: 9 },
+      { q: "When should Yui take the medicine?", options: ["Three times a day, after meals.", "Once a day, at night.", "Only before breakfast."], answer: 0, line: 11 },
     ],
   },
   {
@@ -978,10 +978,10 @@ export const stories: Story[] = [
       { who: "Haru", es: "Hai, arigatō gozaimasu.", en: "Okay, thank you very much." },
     ],
     questions: [
-      { q: "How does Haru feel at the start?", options: ["He feels sick and has a headache.", "He feels very happy.", "He is only tired."], answer: 0 },
-      { q: "Where is the hospital?", options: ["Next to the bank.", "Next to the station.", "Next to the hotel."], answer: 1 },
-      { q: "How do they go to the hospital?", options: ["By bus.", "By train.", "By taxi."], answer: 2 },
-      { q: "What does the doctor say?", options: ["Haru has an allergy.", "It's a cold and Haru should rest.", "Haru should go to work."], answer: 1 },
+      { q: "How does Haru feel at the start?", options: ["He feels sick and has a headache.", "He feels very happy.", "He is only tired."], answer: 0, line: 2 },
+      { q: "Where is the hospital?", options: ["Next to the bank.", "Next to the station.", "Next to the hotel."], answer: 1, line: 7 },
+      { q: "How do they go to the hospital?", options: ["By bus.", "By train.", "By taxi."], answer: 2, line: 7 },
+      { q: "What does the doctor say?", options: ["Haru has an allergy.", "It's a cold and Haru should rest.", "Haru should go to work."], answer: 1, line: 14 },
     ],
   },
   {
@@ -1001,10 +1001,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Hai. Arigatō gozaimasu.", en: "Okay. Thank you very much." },
     ],
     questions: [
-      { q: "Can Yui take pictures inside?", options: ["Yes, any time", "No, photography is not allowed", "Yes, but only of the guard"], answer: 1 },
-      { q: "Why does Yui want to sit down?", options: ["Her feet hurt", "She wants to eat", "She is waiting for a friend"], answer: 0 },
-      { q: "Can Yui eat there?", options: ["Yes, anything", "Only cake", "No, food and drink are not allowed"], answer: 2 },
-      { q: "What does the guard ask at the end?", options: ["To show her passport", "To keep quiet", "To come back tomorrow"], answer: 1 },
+      { q: "Can Yui take pictures inside?", options: ["Yes, any time", "No, photography is not allowed", "Yes, but only of the guard"], answer: 1, line: 4 },
+      { q: "Why does Yui want to sit down?", options: ["Her feet hurt", "She wants to eat", "She is waiting for a friend"], answer: 0, line: 7 },
+      { q: "Can Yui eat there?", options: ["Yes, anything", "Only cake", "No, food and drink are not allowed"], answer: 2, line: 6 },
+      { q: "What does the guard ask at the end?", options: ["To show her passport", "To keep quiet", "To come back tomorrow"], answer: 1, line: 9 },
     ],
   },
   {
@@ -1029,10 +1029,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Itadakimasu. Oishii desu.", en: "Thank you for the tea. It's delicious." },
     ],
     questions: [
-      { q: "What does Takeshi offer Yui to drink?", options: ["Coffee", "Tea", "Beer"], answer: 1 },
-      { q: "Which room has the keep-out sign?", options: ["The bedroom", "The kitchen", "The bathroom"], answer: 0 },
-      { q: "Where is the cat?", options: ["On the desk", "By the door", "Under the bed"], answer: 2 },
-      { q: "What does Takeshi show Yui?", options: ["A map", "A picture of the cat", "His business card"], answer: 1 },
+      { q: "What does Takeshi offer Yui to drink?", options: ["Coffee", "Tea", "Beer"], answer: 1, line: 4 },
+      { q: "Which room has the keep-out sign?", options: ["The bedroom", "The kitchen", "The bathroom"], answer: 0, line: 6 },
+      { q: "Where is the cat?", options: ["On the desk", "By the door", "Under the bed"], answer: 2, line: 8 },
+      { q: "What does Takeshi show Yui?", options: ["A map", "A picture of the cat", "His business card"], answer: 1, line: 12 },
     ],
   },
   {
@@ -1052,10 +1052,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Kaimono o shimashita. Tsukarete imasu.", en: "I went shopping. I'm tired." },
     ],
     questions: [
-      { q: "How is Takeshi?", options: ["So-so and hungry", "Very happy", "Sick with a cold"], answer: 0 },
-      { q: "Has Yui had lunch?", options: ["Yes, she has", "No, not yet", "She doesn't eat lunch"], answer: 1 },
-      { q: "What does Yui want to eat?", options: ["Sushi", "Cake", "Ramen"], answer: 2 },
-      { q: "What did Takeshi do today?", options: ["He watched a movie", "He went shopping", "He played tennis"], answer: 1 },
+      { q: "How is Takeshi?", options: ["So-so and hungry", "Very happy", "Sick with a cold"], answer: 0, line: 3 },
+      { q: "Has Yui had lunch?", options: ["Yes, she has", "No, not yet", "She doesn't eat lunch"], answer: 1, line: 5 },
+      { q: "What does Yui want to eat?", options: ["Sushi", "Cake", "Ramen"], answer: 2, line: 7 },
+      { q: "What did Takeshi do today?", options: ["He watched a movie", "He went shopping", "He played tennis"], answer: 1, line: 10 },
     ],
   },
   {
@@ -1080,10 +1080,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Ii desu ne. Dewa, mata.", en: "Sounds good. See you then." },
     ],
     questions: [
-      { q: "What is Yui's news?", options: ["She found a new job", "She got married", "She bought a new apartment"], answer: 0 },
-      { q: "Where is the new job?", options: ["At a bank in London", "At a hotel in Tokyo", "At a convenience store"], answer: 1 },
-      { q: "Has Yui been to Tokyo?", options: ["Yes, many times", "Yes, once", "No, she hasn't"], answer: 2 },
-      { q: "When and where will they meet?", options: ["Sunday morning at a hotel", "Saturday at 3 p.m. at the station", "Friday at 9 a.m. at the bank"], answer: 1 },
+      { q: "What is Yui's news?", options: ["She found a new job", "She got married", "She bought a new apartment"], answer: 0, line: 3 },
+      { q: "Where is the new job?", options: ["At a bank in London", "At a hotel in Tokyo", "At a convenience store"], answer: 1, line: 6 },
+      { q: "Has Yui been to Tokyo?", options: ["Yes, many times", "Yes, once", "No, she hasn't"], answer: 2, line: 8 },
+      { q: "When and where will they meet?", options: ["Sunday morning at a hotel", "Saturday at 3 p.m. at the station", "Friday at 9 a.m. at the bank"], answer: 1, line: 15 },
     ],
   },
   {
@@ -1104,10 +1104,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Jaa, mata ashita.", en: "Okay, see you tomorrow." },
     ],
     questions: [
-      { q: "What is Yui planning to do tomorrow?", options: ["Go shopping", "Work at a bank", "Go to Kyoto"], answer: 0 },
-      { q: "What does Takeshi invite Yui to do?", options: ["Play tennis", "See a movie", "Eat sushi"], answer: 1 },
-      { q: "What time will they meet?", options: ["9 a.m.", "6:30", "3 p.m."], answer: 2 },
-      { q: "Where will they meet?", options: ["At the station", "At a hotel", "At the bank"], answer: 0 },
+      { q: "What is Yui planning to do tomorrow?", options: ["Go shopping", "Work at a bank", "Go to Kyoto"], answer: 0, line: 4 },
+      { q: "What does Takeshi invite Yui to do?", options: ["Play tennis", "See a movie", "Eat sushi"], answer: 1, line: 7 },
+      { q: "What time will they meet?", options: ["9 a.m.", "6:30", "3 p.m."], answer: 2, line: 10 },
+      { q: "Where will they meet?", options: ["At the station", "At a hotel", "At the bank"], answer: 0, line: 11 },
     ],
   },
   {
@@ -1131,10 +1131,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Watashi mo tanoshimi desu.", en: "I'm looking forward to it too." },
     ],
     questions: [
-      { q: "Where is Tanaka going next week?", options: ["Tokyo", "Kyoto", "London"], answer: 1 },
-      { q: "How is Tanaka going to travel?", options: ["By bus", "By taxi", "By shinkansen"], answer: 2 },
-      { q: "What does Tanaka want to do there?", options: ["Go into a hot spring", "Climb Mount Fuji", "Buy a jacket"], answer: 0 },
-      { q: "What happens at the end?", options: ["Yui says she is busy", "Yui decides to go too", "Tanaka cancels the trip"], answer: 1 },
+      { q: "Where is Tanaka going next week?", options: ["Tokyo", "Kyoto", "London"], answer: 1, line: 3 },
+      { q: "How is Tanaka going to travel?", options: ["By bus", "By taxi", "By shinkansen"], answer: 2, line: 5 },
+      { q: "What does Tanaka want to do there?", options: ["Go into a hot spring", "Climb Mount Fuji", "Buy a jacket"], answer: 0, line: 7 },
+      { q: "What happens at the end?", options: ["Yui says she is busy", "Yui decides to go too", "Tanaka cancels the trip"], answer: 1, line: 12 },
     ],
   },
   {
@@ -1154,10 +1154,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Sō. Jaa, mata ashita.", en: "I see. Well, see you tomorrow." },
     ],
     questions: [
-      { q: "What does Takeshi ask Yui first?", options: ["If she is free tomorrow", "If she likes movies", "Where the station is"], answer: 0 },
-      { q: "What will they eat?", options: ["Ramen", "Sushi", "Cake"], answer: 1 },
-      { q: "Where will they meet?", options: ["At a hotel", "At a convenience store", "At the station"], answer: 2 },
-      { q: "Why isn't Tanaka-san coming?", options: ["She is sick", "She is busy", "She doesn't like sushi"], answer: 1 },
+      { q: "What does Takeshi ask Yui first?", options: ["If she is free tomorrow", "If she likes movies", "Where the station is"], answer: 0, line: 1 },
+      { q: "What will they eat?", options: ["Ramen", "Sushi", "Cake"], answer: 1, line: 4 },
+      { q: "Where will they meet?", options: ["At a hotel", "At a convenience store", "At the station"], answer: 2, line: 8 },
+      { q: "Why isn't Tanaka-san coming?", options: ["She is sick", "She is busy", "She doesn't like sushi"], answer: 1, line: 9 },
     ],
   },
   {
@@ -1182,10 +1182,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Un, iku!", en: "Yeah, let's go!" },
     ],
     questions: [
-      { q: "What does Yui want for lunch?", options: ["A sandwich", "Sushi", "Ramen"], answer: 2 },
-      { q: "What does Takeshi tell Yui?", options: ["She can talk casually with him", "She must always be polite", "He is too busy for lunch"], answer: 0 },
-      { q: "What will Takeshi eat?", options: ["Ramen", "A sandwich", "Cake"], answer: 1 },
-      { q: "How does Yui talk to the teacher?", options: ["Casually, like a friend", "She doesn't talk to her", "Politely, with desu and masu"], answer: 2 },
+      { q: "What does Yui want for lunch?", options: ["A sandwich", "Sushi", "Ramen"], answer: 2, line: 2 },
+      { q: "What does Takeshi tell Yui?", options: ["She can talk casually with him", "She must always be polite", "He is too busy for lunch"], answer: 0, line: 3 },
+      { q: "What will Takeshi eat?", options: ["Ramen", "A sandwich", "Cake"], answer: 1, line: 7 },
+      { q: "How does Yui talk to the teacher?", options: ["Casually, like a friend", "She doesn't talk to her", "Politely, with desu and masu"], answer: 2, line: 13 },
     ],
   },
   {
@@ -1206,10 +1206,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Ii ne.", en: "Sounds nice." },
     ],
     questions: [
-      { q: "What did Takeshi do on Saturday?", options: ["He saw a movie with a friend.", "He went to the park.", "He went to bed early."], answer: 0 },
-      { q: "What did Takeshi think of the movie?", options: ["It was great.", "It was boring.", "It was tiring."], answer: 1 },
-      { q: "Who did Yui go to the park with?", options: ["With Takeshi.", "With a friend.", "Nobody, she went alone."], answer: 2 },
-      { q: "What did Yui do after the park?", options: ["She went to bed early.", "She saw a movie.", "She ate sushi."], answer: 0 },
+      { q: "What did Takeshi do on Saturday?", options: ["He saw a movie with a friend.", "He went to the park.", "He went to bed early."], answer: 0, line: 3 },
+      { q: "What did Takeshi think of the movie?", options: ["It was great.", "It was boring.", "It was tiring."], answer: 1, line: 5 },
+      { q: "Who did Yui go to the park with?", options: ["With Takeshi.", "With a friend.", "Nobody, she went alone."], answer: 2, line: 8 },
+      { q: "What did Yui do after the park?", options: ["She went to bed early.", "She saw a movie.", "She ate sushi."], answer: 0, line: 10 },
     ],
   },
   {
@@ -1234,10 +1234,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Un, ii yo.", en: "Yeah, sure." },
     ],
     questions: [
-      { q: "Where did Yui go on Sunday?", options: ["To the park.", "To Shibuya.", "To Haru's home."], answer: 1 },
-      { q: "Who did Yui go with?", options: ["A friend from college.", "Haru.", "Nobody, she went alone."], answer: 0 },
-      { q: "What did Yui do first?", options: ["She ate sushi.", "She saw a movie.", "She went shopping."], answer: 2 },
-      { q: "What does Haru suggest at the end?", options: ["Eating sushi tonight.", "Going to Shibuya together next week.", "Seeing a movie on Saturday."], answer: 1 },
+      { q: "Where did Yui go on Sunday?", options: ["To the park.", "To Shibuya.", "To Haru's home."], answer: 1, line: 4 },
+      { q: "Who did Yui go with?", options: ["A friend from college.", "Haru.", "Nobody, she went alone."], answer: 0, line: 6 },
+      { q: "What did Yui do first?", options: ["She ate sushi.", "She saw a movie.", "She went shopping."], answer: 2, line: 8 },
+      { q: "What does Haru suggest at the end?", options: ["Eating sushi tonight.", "Going to Shibuya together next week.", "Seeing a movie on Saturday."], answer: 1, line: 14 },
     ],
   },
   {
@@ -1258,10 +1258,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Yokatta desu ne.", en: "That's good." },
     ],
     questions: [
-      { q: "Where did Yui go?", options: ["Okinawa", "Kyoto", "London"], answer: 0 },
-      { q: "Who did Yui go with?", options: ["Takeshi", "Her family", "Alone"], answer: 1 },
-      { q: "How did Yui travel?", options: ["By train", "By bus", "By plane"], answer: 2 },
-      { q: "What was the weather like?", options: ["It snowed", "It rained", "It was very cold"], answer: 1 },
+      { q: "Where did Yui go?", options: ["Okinawa", "Kyoto", "London"], answer: 0, line: 4 },
+      { q: "Who did Yui go with?", options: ["Takeshi", "Her family", "Alone"], answer: 1, line: 6 },
+      { q: "How did Yui travel?", options: ["By train", "By bus", "By plane"], answer: 2, line: 4 },
+      { q: "What was the weather like?", options: ["It snowed", "It rained", "It was very cold"], answer: 1, line: 10 },
     ],
   },
   {
@@ -1285,10 +1285,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Hai, daijōbu deshita. Mata ikitai desu.", en: "Yes, it was OK. I want to go again." },
     ],
     questions: [
-      { q: "What went wrong first?", options: ["Yui missed the train", "Yui lost her wallet", "It rained"], answer: 0 },
-      { q: "Where was Yui's phone?", options: ["At the station", "On the train", "In her bag"], answer: 2 },
-      { q: "Where was the wallet?", options: ["In her bag", "At the hotel", "At the bank"], answer: 1 },
-      { q: "What does Yui say at the end?", options: ["She never wants to travel again", "She wants to go again", "She wants to buy a new phone"], answer: 1 },
+      { q: "What went wrong first?", options: ["Yui missed the train", "Yui lost her wallet", "It rained"], answer: 0, line: 4 },
+      { q: "Where was Yui's phone?", options: ["At the station", "On the train", "In her bag"], answer: 2, line: 8 },
+      { q: "Where was the wallet?", options: ["In her bag", "At the hotel", "At the bank"], answer: 1, line: 12 },
+      { q: "What does Yui say at the end?", options: ["She never wants to travel again", "She wants to go again", "She wants to buy a new phone"], answer: 1, line: 14 },
     ],
   },
   {
@@ -1309,10 +1309,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Watashi mo desu.", en: "Me too." },
     ],
     questions: [
-      { q: "Where did Yui live as a child?", options: ["In London", "In Osaka", "In Tokyo"], answer: 0 },
-      { q: "What was Takeshi's town like?", options: ["Quiet and small", "Lively", "Cold and empty"], answer: 1 },
-      { q: "Where did Takeshi often play?", options: ["At school", "At the ocean", "In the park"], answer: 2 },
-      { q: "What are Yui and Takeshi like now?", options: ["Busy", "Bored", "Sick"], answer: 0 },
+      { q: "Where did Yui live as a child?", options: ["In London", "In Osaka", "In Tokyo"], answer: 0, line: 2 },
+      { q: "What was Takeshi's town like?", options: ["Quiet and small", "Lively", "Cold and empty"], answer: 1, line: 5 },
+      { q: "Where did Takeshi often play?", options: ["At school", "At the ocean", "In the park"], answer: 2, line: 7 },
+      { q: "What are Yui and Takeshi like now?", options: ["Busy", "Bored", "Sick"], answer: 0, line: 11 },
     ],
   },
   {
@@ -1337,10 +1337,10 @@ export const stories: Story[] = [
       { who: "Haru", es: "Hontō desu! Natsukashii desu ne.", en: "Really! This brings back memories." },
     ],
     questions: [
-      { q: "Who is the boy in the photo?", options: ["Haru's brother", "Haru", "Yui's friend"], answer: 1 },
-      { q: "What was the grandmother's house like?", options: ["Big", "New", "Small"], answer: 2 },
-      { q: "What did Haru do a lot in summer vacation?", options: ["Swim", "Read books", "Watch TV"], answer: 0 },
-      { q: "What is Haru's job now?", options: ["Doctor", "Teacher", "Bank worker"], answer: 1 },
+      { q: "Who is the boy in the photo?", options: ["Haru's brother", "Haru", "Yui's friend"], answer: 1, line: 3 },
+      { q: "What was the grandmother's house like?", options: ["Big", "New", "Small"], answer: 2, line: 7 },
+      { q: "What did Haru do a lot in summer vacation?", options: ["Swim", "Read books", "Watch TV"], answer: 0, line: 9 },
+      { q: "What is Haru's job now?", options: ["Doctor", "Teacher", "Bank worker"], answer: 1, line: 13 },
     ],
   },
   {
@@ -1361,10 +1361,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Hai, sō desu. Arigatō gozaimasu. Shitsurei shimasu.", en: "Yes, that's right. Thank you. Goodbye." },
     ],
     questions: [
-      { q: "Who did Yui want to talk to?", options: ["Mr. Tanaka", "Mr. Suzuki", "Her mother"], answer: 1 },
-      { q: "What did Mr. Tanaka say about Mr. Suzuki?", options: ["He is out right now", "He is sick", "He is busy on Friday"], answer: 0 },
-      { q: "What did Yui ask for?", options: ["A hotel room", "A call back", "A taxi"], answer: 1 },
-      { q: "What did Mr. Tanaka ask Yui for?", options: ["Her email address", "Her passport", "Her phone number"], answer: 2 },
+      { q: "Who did Yui want to talk to?", options: ["Mr. Tanaka", "Mr. Suzuki", "Her mother"], answer: 1, line: 2 },
+      { q: "What did Mr. Tanaka say about Mr. Suzuki?", options: ["He is out right now", "He is sick", "He is busy on Friday"], answer: 0, line: 4 },
+      { q: "What did Yui ask for?", options: ["A hotel room", "A call back", "A taxi"], answer: 1, line: 7 },
+      { q: "What did Mr. Tanaka ask Yui for?", options: ["Her email address", "Her passport", "Her phone number"], answer: 2, line: 8 },
     ],
   },
   {
@@ -1388,10 +1388,10 @@ export const stories: Story[] = [
       { who: "Clerk", es: "Arigatō gozaimashita.", en: "Thank you very much." },
     ],
     questions: [
-      { q: "Where is Yui sending the package?", options: ["To Kyoto", "To London", "To Osaka"], answer: 1 },
-      { q: "Why is Yui sending the package?", options: ["Her mother's birthday is next week", "Her brother is getting married", "She is moving to a new apartment"], answer: 0 },
-      { q: "How much is airmail?", options: ["300 yen", "2,000 yen", "3,000 yen"], answer: 2 },
-      { q: "How does Yui pay?", options: ["By card", "In cash", "She doesn't pay"], answer: 1 },
+      { q: "Where is Yui sending the package?", options: ["To Kyoto", "To London", "To Osaka"], answer: 1, line: 4 },
+      { q: "Why is Yui sending the package?", options: ["Her mother's birthday is next week", "Her brother is getting married", "She is moving to a new apartment"], answer: 0, line: 4 },
+      { q: "How much is airmail?", options: ["300 yen", "2,000 yen", "3,000 yen"], answer: 2, line: 7 },
+      { q: "How does Yui pay?", options: ["By card", "In cash", "She doesn't pay"], answer: 1, line: 13 },
     ],
   },
   {
@@ -1412,10 +1412,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Hai. Dōmo arigatō gozaimasu.", en: "Yes. Thank you very much." },
     ],
     questions: [
-      { q: "What does Yui give Takeshi?", options: ["A watch", "A cookbook", "A sweater"], answer: 1 },
-      { q: "What is Takeshi's hobby?", options: ["Cooking", "Reading", "Music"], answer: 0 },
-      { q: "Who gave Takeshi a watch?", options: ["Yui", "His older brother", "His mother"], answer: 2 },
-      { q: "What did Takeshi's older brother give him?", options: ["A sweater", "A book", "Flowers"], answer: 0 },
+      { q: "What does Yui give Takeshi?", options: ["A watch", "A cookbook", "A sweater"], answer: 1, line: 5 },
+      { q: "What is Takeshi's hobby?", options: ["Cooking", "Reading", "Music"], answer: 0, line: 6 },
+      { q: "Who gave Takeshi a watch?", options: ["Yui", "His older brother", "His mother"], answer: 2, line: 8 },
+      { q: "What did Takeshi's older brother give him?", options: ["A sweater", "A book", "Flowers"], answer: 0, line: 9 },
     ],
   },
   {
@@ -1440,10 +1440,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Watashi mo ikitai desu.", en: "I want to go too." },
     ],
     questions: [
-      { q: "What is Yui's good news?", options: ["She found a new job", "She got a new apartment", "She is going to Kyoto"], answer: 0 },
-      { q: "What does Yui give her teacher?", options: ["A dictionary", "A watch", "Flowers"], answer: 2 },
-      { q: "What does Takeshi give Yui?", options: ["A sweater", "A dictionary", "A cake"], answer: 1 },
-      { q: "When will they go to eat sushi?", options: ["On Sunday", "Tomorrow", "On Saturday"], answer: 2 },
+      { q: "What is Yui's good news?", options: ["She found a new job", "She got a new apartment", "She is going to Kyoto"], answer: 0, line: 3 },
+      { q: "What does Yui give her teacher?", options: ["A dictionary", "A watch", "Flowers"], answer: 2, line: 7 },
+      { q: "What does Takeshi give Yui?", options: ["A sweater", "A dictionary", "A cake"], answer: 1, line: 11 },
+      { q: "When will they go to eat sushi?", options: ["On Sunday", "Tomorrow", "On Saturday"], answer: 2, line: 14 },
     ],
   },
   {
@@ -1464,10 +1464,10 @@ export const stories: Story[] = [
       { who: "Tanaka", es: "Sugu ni wakarimasu yo. Ki o tsukete kudasai.", en: "You'll find it right away. Take care." },
     ],
     questions: [
-      { q: "Where does Yui want to go?", options: ["To the station", "To the bank", "To a hotel"], answer: 0 },
-      { q: "What should Yui do first?", options: ["Turn left", "Go straight", "Take a bus"], answer: 1 },
-      { q: "What does Yui ask the man to do?", options: ["Write it down", "Come with her", "Speak slowly"], answer: 2 },
-      { q: "How far is the station?", options: ["A five-minute walk", "A long way by train", "Thirty minutes by bus"], answer: 0 },
+      { q: "Where does Yui want to go?", options: ["To the station", "To the bank", "To a hotel"], answer: 0, line: 1 },
+      { q: "What should Yui do first?", options: ["Turn left", "Go straight", "Take a bus"], answer: 1, line: 2 },
+      { q: "What does Yui ask the man to do?", options: ["Write it down", "Come with her", "Speak slowly"], answer: 2, line: 5 },
+      { q: "How far is the station?", options: ["A five-minute walk", "A long way by train", "Thirty minutes by bus"], answer: 0, line: 9 },
     ],
   },
   {
@@ -1492,10 +1492,10 @@ export const stories: Story[] = [
       { who: "Haru", es: "Arigatō gozaimasu. Shumi wa ryōri desu.", en: "Thank you. Cooking is my hobby." },
     ],
     questions: [
-      { q: "What does Haru ask Yui to take off?", options: ["Her jacket", "Her shoes", "Her bag"], answer: 1 },
-      { q: "What do they cut first?", options: ["Eggs", "Bread", "Vegetables"], answer: 2 },
-      { q: "What does Yui add a little of?", options: ["Salt", "Water", "Sugar"], answer: 0 },
-      { q: "What is Haru's hobby?", options: ["Tennis", "Movies", "Cooking"], answer: 2 },
+      { q: "What does Haru ask Yui to take off?", options: ["Her jacket", "Her shoes", "Her bag"], answer: 1, line: 2 },
+      { q: "What do they cut first?", options: ["Eggs", "Bread", "Vegetables"], answer: 2, line: 6 },
+      { q: "What does Yui add a little of?", options: ["Salt", "Water", "Sugar"], answer: 0, line: 10 },
+      { q: "What is Haru's hobby?", options: ["Tennis", "Movies", "Cooking"], answer: 2, line: 15 },
     ],
   },
   {
@@ -1515,10 +1515,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Arigatō gozaimasu. Jaa, densha de ikimasu.", en: "Thank you. Then I'll go by train." },
     ],
     questions: [
-      { q: "Where is Yui going?", options: ["To Shibuya", "To Kyoto", "To the bank"], answer: 0 },
-      { q: "What does Takeshi say about a taxi?", options: ["It is cheap", "It is a bit expensive", "It is slow"], answer: 1 },
-      { q: "What is the problem with the bus?", options: ["It is too expensive", "It is broken", "There aren't many buses"], answer: 2 },
-      { q: "How will Yui go?", options: ["By bus", "By train", "By taxi"], answer: 1 },
+      { q: "Where is Yui going?", options: ["To Shibuya", "To Kyoto", "To the bank"], answer: 0, line: 2 },
+      { q: "What does Takeshi say about a taxi?", options: ["It is cheap", "It is a bit expensive", "It is slow"], answer: 1, line: 5 },
+      { q: "What is the problem with the bus?", options: ["It is too expensive", "It is broken", "There aren't many buses"], answer: 2, line: 7 },
+      { q: "How will Yui go?", options: ["By bus", "By train", "By taxi"], answer: 1, line: 10 },
     ],
   },
   {
@@ -1543,10 +1543,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Kore ni shimasu. Kaado de onegaishimasu.", en: "I'll take this one. By card, please." },
     ],
     questions: [
-      { q: "What does Yui want to buy?", options: ["A jacket", "Shoes", "A shirt"], answer: 0 },
-      { q: "Which color does Haru like better at first?", options: ["Red", "Black", "Both the same"], answer: 1 },
-      { q: "How much is the red jacket?", options: ["2,000 yen", "300 yen", "3,000 yen"], answer: 2 },
-      { q: "How does Yui pay?", options: ["In cash", "By card", "She doesn't buy it"], answer: 1 },
+      { q: "What does Yui want to buy?", options: ["A jacket", "Shoes", "A shirt"], answer: 0, line: 2 },
+      { q: "Which color does Haru like better at first?", options: ["Red", "Black", "Both the same"], answer: 1, line: 5 },
+      { q: "How much is the red jacket?", options: ["2,000 yen", "300 yen", "3,000 yen"], answer: 2, line: 9 },
+      { q: "How does Yui pay?", options: ["In cash", "By card", "She doesn't buy it"], answer: 1, line: 15 },
     ],
   },
   {
@@ -1567,10 +1567,10 @@ export const stories: Story[] = [
       { who: "Takeshi", es: "Ii desu ne. Eki de aimashō.", en: "Great. Let's meet at the station." },
     ],
     questions: [
-      { q: "What does Takeshi invite Yui to do?", options: ["See a movie", "Play tennis", "Eat sushi"], answer: 0 },
-      { q: "Why can't Yui go on Friday?", options: ["She is sick", "She is busy with work", "She has no money"], answer: 1 },
-      { q: "What time will they meet?", options: ["9 a.m.", "6:30 p.m.", "3 p.m."], answer: 2 },
-      { q: "Where will they meet?", options: ["At the station", "At the bank", "At the hotel"], answer: 0 },
+      { q: "What does Takeshi invite Yui to do?", options: ["See a movie", "Play tennis", "Eat sushi"], answer: 0, line: 1 },
+      { q: "Why can't Yui go on Friday?", options: ["She is sick", "She is busy with work", "She has no money"], answer: 1, line: 6 },
+      { q: "What time will they meet?", options: ["9 a.m.", "6:30 p.m.", "3 p.m."], answer: 2, line: 11 },
+      { q: "Where will they meet?", options: ["At the station", "At the bank", "At the hotel"], answer: 0, line: 11 },
     ],
   },
   {
@@ -1594,10 +1594,10 @@ export const stories: Story[] = [
       { who: "Waiter", es: "Hai. Shōshō omachi kudasai.", en: "Certainly. One moment, please." },
     ],
     questions: [
-      { q: "Does the restaurant have an English menu?", options: ["Yes", "No", "Only for drinks"], answer: 1 },
-      { q: "Can Yui read kanji?", options: ["No", "Yes, very well", "Yes, a little"], answer: 0 },
-      { q: "What does the waiter recommend?", options: ["The tempura set meal", "Ramen", "The natto set meal"], answer: 2 },
-      { q: "What do they order?", options: ["Two tempura set meals", "One natto and one tempura set meal", "Two ramen"], answer: 0 },
+      { q: "Does the restaurant have an English menu?", options: ["Yes", "No", "Only for drinks"], answer: 1, line: 3 },
+      { q: "Can Yui read kanji?", options: ["No", "Yes, very well", "Yes, a little"], answer: 0, line: 5 },
+      { q: "What does the waiter recommend?", options: ["The tempura set meal", "Ramen", "The natto set meal"], answer: 2, line: 8 },
+      { q: "What do they order?", options: ["Two tempura set meals", "One natto and one tempura set meal", "Two ramen"], answer: 0, line: 13 },
     ],
   },
   {
@@ -1618,10 +1618,10 @@ export const stories: Story[] = [
       { who: "Yui", es: "Jaa, kore o kudasai.", en: "Then I'll take this one, please." },
     ],
     questions: [
-      { q: "What can't Yui remember?", options: ["The name of a food", "The word for umbrella", "The price"], answer: 1 },
-      { q: "What is the weather like today?", options: ["Rainy", "Sunny", "Snowy"], answer: 0 },
-      { q: "How much is the umbrella?", options: ["150 yen", "3,000 yen", "500 yen"], answer: 2 },
-      { q: "How does Yui describe the thing she wants?", options: ["It is red", "You use it on rainy days", "It is a food"], answer: 1 },
+      { q: "What can't Yui remember?", options: ["The name of a food", "The word for umbrella", "The price"], answer: 1, line: 9 },
+      { q: "What is the weather like today?", options: ["Rainy", "Sunny", "Snowy"], answer: 0, line: 6 },
+      { q: "How much is the umbrella?", options: ["150 yen", "3,000 yen", "500 yen"], answer: 2, line: 10 },
+      { q: "How does Yui describe the thing she wants?", options: ["It is red", "You use it on rainy days", "It is a food"], answer: 1, line: 7 },
     ],
   },
   {
@@ -1646,10 +1646,10 @@ export const stories: Story[] = [
       { who: "Kenji", es: "Ii desu ne! Zehi ikitai desu.", en: "Great! I'd really like to go." },
     ],
     questions: [
-      { q: "What does Yui ask Kenji at first?", options: ["To say it again slowly", "To help her carry something", "To take a photo"], answer: 0 },
-      { q: "Where did Yui go on Saturday?", options: ["Okinawa", "Kyoto", "Shibuya"], answer: 1 },
-      { q: "What did Yui eat?", options: ["Ramen", "Sushi", "Strawberry cake"], answer: 2 },
-      { q: "What do they plan at the end?", options: ["To watch a movie on Sunday", "To go to Kyoto together next week", "To eat at home"], answer: 1 },
+      { q: "What does Yui ask Kenji at first?", options: ["To say it again slowly", "To help her carry something", "To take a photo"], answer: 0, line: 2 },
+      { q: "Where did Yui go on Saturday?", options: ["Okinawa", "Kyoto", "Shibuya"], answer: 1, line: 4 },
+      { q: "What did Yui eat?", options: ["Ramen", "Sushi", "Strawberry cake"], answer: 2, line: 12 },
+      { q: "What do they plan at the end?", options: ["To watch a movie on Sunday", "To go to Kyoto together next week", "To eat at home"], answer: 1, line: 15 },
     ],
   },
 ];

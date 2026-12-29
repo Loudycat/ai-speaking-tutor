@@ -26,7 +26,7 @@ function YourData({ email }: { email: string }) {
     const res = await fetch("/api/account", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: typed }) }).catch(() => null);
     if (!res?.ok) {
       const b = (await res?.json().catch(() => ({}))) as { error?: string } | undefined;
-      setProblem(b?.error ?? "Couldn’t reach Voquilo. Check your connection and try again.");
+      setProblem(b?.error ?? "Couldn’t reach Loudycat. Check your connection and try again.");
       setBusy(false);
       return;
     }
@@ -38,7 +38,7 @@ function YourData({ email }: { email: string }) {
 
   return (
     <>
-      <Row label="Download my data" hint="Everything Voquilo stores about you, as a file you can keep">
+      <Row label="Download my data" hint="Everything Loudycat stores about you, as a file you can keep">
         <a href="/api/account" download className={buttonClasses("secondary", "lg")}>Download</a>
       </Row>
       <Row label="Delete my account" hint="Removes your account, progress, friends and Premium for good. This can’t be undone." stack={open}>

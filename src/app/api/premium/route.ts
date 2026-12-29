@@ -10,6 +10,6 @@ export async function GET() {
     const { rows } = await pool.query('select "plan" from "entitlement" where "userId" = $1 and ("until" is null or "until" > now())', [session.user.id]);
     return Response.json({ premium: rows.length > 0, plan: rows[0]?.plan ?? null });
   } catch {
-    return Response.json({ premium: false });
+    return Response.json({ error: "unavailable" }, { status: 503 }); // not "free": a paying learner keeps the app's last answer
   }
 }

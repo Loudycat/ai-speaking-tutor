@@ -5,15 +5,20 @@ import { InlineScript } from "@/components/layout/InlineScript";
 import { COURSE_STORAGE_KEY, COURSES, DEFAULT_COURSE } from "@/lib/course";
 import { STORAGE_KEYS } from "@/lib/htmlAttributeStore";
 import { locales } from "@/lib/i18n";
-import { display } from "@/styles/fonts";
+import { moveOldStorage } from "@/lib/oldName";
+import { APP_NAME, SITE_URL } from "@/lib/site";
+import { display, longVowels } from "@/styles/fonts";
 import { pwaColors } from "@/styles/pwaColors";
 import "./globals.css";
 
-
+/** Every page starts from this. "./" is the page's own address, so each one names itself as the page to list and share. */
 export const metadata: Metadata = {
-  title: { default: "Voquilo", template: "%s · Voquilo" },
-  description: "Practice speaking a new language out loud with an AI tutor.",
-  appleWebApp: { capable: true, title: "Voquilo", statusBarStyle: "default" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
+  description: "Speak Spanish, French, Italian, German, Portuguese, English or Japanese out loud with a friendly AI tutor. Short lessons, role-plays and clear corrections. Start free.",
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: APP_NAME, url: "./" }, // the title, description and picture come from each page
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -33,6 +38,7 @@ export const viewport: Viewport = {
  * these attributes (see src/lib/htmlAttributeStore.ts). `?theme=dark` and
  * `?lang=vi` in the URL override them for that visit without saving, so a
  * link can open a page in a given theme or language (handy on a phone).
+ * A minimized sidebar gets data-sidebar="mini" (see src/hooks/useSidebar.ts).
  * A learner of a course other than the default gets data-course, which keeps
  * the page hidden until it is drawn in their course (see courseStore.ts),
  * for 3 seconds at most.
@@ -51,15 +57,16 @@ d.setAttribute("data-theme","light");
 var l=localStorage.getItem(${JSON.stringify(STORAGE_KEYS.locale)});
 if(q.get("lang")){l=q.get("lang");}
 if(${JSON.stringify(locales)}.indexOf(l)>-1){d.setAttribute("lang",l);}
+if(localStorage.getItem(${JSON.stringify(STORAGE_KEYS.sidebar)})==="mini"){d.setAttribute("data-sidebar","mini");}
 var c=localStorage.getItem(${JSON.stringify(COURSE_STORAGE_KEY)});
 if(${JSON.stringify(otherCourses)}.indexOf(c)>-1){d.setAttribute("data-course",c);setTimeout(function(){d.setAttribute("data-course-ready","");},3000);}
 }catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" className={display.variable} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${display.variable} ${longVowels.variable}`} suppressHydrationWarning>
       <head>
-        <InlineScript html={preHydrationScript} />
+        <InlineScript html={moveOldStorage + preHydrationScript} />
       </head>
       <body>
         {children}

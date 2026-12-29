@@ -1,5 +1,15 @@
 import type { NextConfig } from "next";
 
+/**
+ * The app's own screens: a learner's course, practice, account and settings. Search engines may open them but are
+ * told not to list them. Pages meant to be found are in src/lib/site.ts; tests/site.test.ts checks every page is in one of the two.
+ */
+const appScreens = [
+  "achievements", "admin", "api", "checkpoint", "conversation", "course", "free-talk", "friends", "gallery", "guide", "home", "install",
+  "kana", "lesson", "level-test", "onboarding", "open-in-browser", "paywall", "practice", "profile", "progress", "report", "review", "settings",
+  "sign-in", "forgot-password", "reset-password", "sign-up", "sound-clinic", "story", "translate", "welcome",
+];
+
 const nextConfig: NextConfig = {
   // Let phones on the same Wi-Fi open the dev server via its LAN IP
   // (e.g. http://192.168.1.20:3000). Next 16 blocks dev assets for any
@@ -26,7 +36,12 @@ const nextConfig: NextConfig = {
         source: "/audio/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      { source: `/:screen(${appScreens.join("|")})/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
+  },
+  async redirects() {
+    // Spanish used to have two addresses; one page is easier to find than two copies of it.
+    return [{ source: "/spanish", destination: "/languages/es", permanent: true }];
   },
   turbopack: {
     rules: {

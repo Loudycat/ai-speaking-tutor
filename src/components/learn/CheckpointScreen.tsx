@@ -12,16 +12,16 @@ import type { CheckpointDef } from "@/lib/course";
 import { activeCourseId, useActiveCourse } from "@/lib/courseStore";
 import { addFacts, getFacts } from "@/lib/memory";
 import { attemptsFor, saveAttempt, scoreOf, useAttempts, type Attempt } from "@/lib/checkpointStore";
-import { GUEST_LESSON_LIMIT, addToReview, passCheckpoint, useCourse } from "@/lib/progressStore";
-import { useAccount } from "@/lib/account";
+import { addToReview, passCheckpoint, useCourse } from "@/lib/progressStore";
+import { usePlan } from "@/lib/premium";
 import { heardAny, listenMessage, useCanListen, useListen } from "@/lib/listen";
 import { usePracticeClock } from "@/lib/practiceClock";
 import { useOnline } from "@/lib/online";
 import { useSpeakingPause } from "@/lib/speakingPause";
 import { sfx } from "@/lib/sfx";
 import { Confetti } from "@/components/ui/Confetti";
-import { speak, speakAs } from "@/lib/speak";
-import { SignUpWall } from "./gates";
+import { speak, speakAs, stopSpeaking } from "@/lib/speak";
+import { PremiumWall } from "./gates";
 import { CantSpeakButton, Chip, FlowBar, SpeakingPaused, panel } from "./ui";
 
 type Msg = { who: "waiter" | "you"; es: string; en?: string; note?: string };
@@ -43,9 +43,9 @@ type Phase = "setup" | "play" | "result";
 
 /** The unit checkpoint: a short role-play, answered out loud. A challenge to win, not an exam to fail. */
 export function CheckpointScreen() {
-  const { current, guestLessons } = useCourse();
+  const { current } = useCourse();
   const course = useActiveCourse();
-  const { signedIn, pending } = useAccount();
+  const { premium, ready: planKnown } = usePlan();
   const [lockedId, setLockedId] = useState<number | null>(null);
   const uid = lockedId ?? current?.id ?? 1;
   const checkpoint = course.checkpointFor(uid);
@@ -139,14 +139,14 @@ export function CheckpointScreen() {
   useLayoutEffect(() => () => { setPhase("setup"); setTurn(0); setMsgs([]); setDone([]); setHintShown(false); setBusy(false); setLockedId(null); setAi(false); setAiHint(""); setAiError(null); setFinished(false); setEvidence({}); setCorrections([]); setHintsUsed(0); setSkips(0); setStuck(0); }, []);
 
   const progress = phase === "setup" ? 0 : phase === "result" ? 1 : ai ? Math.min(0.95, 0.1 + done.length / checkpoint.tasks.length * 0.85) : (turn + 0.5) / t.length;
-  const gated = !pending && !signedIn && guestLessons >= GUEST_LESSON_LIMIT && phase === "setup";
+  const gated = !premium && phase === "setup";
   const ready = !current || (current.lessonsDone >= current.lessons.length) || lockedId !== null;
   return (
     <div className="flex min-h-dvh flex-col">
       <FlowBar exit="/course" title={`Checkpoint · ${checkpoint.title}`} progress={progress} />
       <div className={cx(pageClass, "flex-1 py-6 sm:py-10")}>
         <div className="mx-auto max-w-[760px]">
-          {gated ? <SignUpWall next="/checkpoint" /> : (
+          {gated ? (planKnown ? <PremiumWall title="Checkpoints are part of Premium" next="/checkpoint" /> : <p className="text-center text-ink-muted" aria-live="polite">Loading your checkpoint…</p>) : (
             <>
               {phase === "setup" && <Setup cp={checkpoint} uid={uid} mode={mode} onMode={setMode} ready={ready} starting={starting} onStart={() => { void start(); }} />}
               {phase === "play" && (
@@ -263,7 +263,8 @@ function Play(p: {
   };
   const talk = async () => {
     setProblem(null);
-    const r = await listen();
+    stopSpeaking(); // or the microphone hears the partner too
+    const r = await listen({ untilStopped: true });
     if (!r.ok) { setProblem(listenMessage[r.reason]); return; }
     check(r.alternatives);
   };
@@ -315,10 +316,10 @@ function Play(p: {
               {problem && <p role="status" className="w-full rounded-2xl bg-warning-soft px-4 py-2.5 text-center text-ink">{problem}</p>}
               {!typing ? (
                 <>
-                  <button type="button" onClick={() => { if (listening) stop(); else void talk(); }} disabled={p.busy || checking} aria-label={listening ? "Stop listening" : "Tap to speak"} className={cx("grid size-24 place-items-center rounded-full bg-primary text-on-primary shadow-[0_6px_0_#4a24a6] transition-[translate,box-shadow] enabled:hover:translate-y-[3px] enabled:hover:shadow-[0_3px_0_#4a24a6] enabled:active:translate-y-1.5 enabled:active:shadow-none disabled:opacity-60", (listening || checking) && "animate-pulse")}>
+                  <button type="button" onClick={() => { if (listening) stop(); else void talk(); }} disabled={p.busy || checking} aria-label={listening ? "Stop and send" : "Tap to speak"} className={cx("grid size-24 place-items-center rounded-full bg-primary text-on-primary shadow-[0_6px_0_#4a24a6] transition-[translate,box-shadow] enabled:hover:translate-y-[3px] enabled:hover:shadow-[0_3px_0_#4a24a6] enabled:active:translate-y-1.5 enabled:active:shadow-none disabled:opacity-60", (listening || checking) && "animate-pulse")}>
                     <Icon name={listening ? "stop" : "mic"} size={40} />
                   </button>
-                  <p className="text-ink-muted">{listening ? "Listening… answer now" : checking ? "Checking what you said…" : p.busy ? "…" : "Tap the mic and answer out loud"}</p>
+                  <p className="text-ink-muted">{listening ? "Listening… tap again when you’re done" : checking ? "Checking what you said…" : p.busy ? "…" : "Tap the mic and answer out loud"}</p>
                 </>
               ) : (
                 <>

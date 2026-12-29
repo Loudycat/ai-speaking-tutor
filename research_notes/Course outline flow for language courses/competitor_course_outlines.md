@@ -130,10 +130,10 @@ The table below summarizes the 2026 section sizes; the first source for each cou
 - The App Store listing advertises "200+ lessons organized into practical topics – from family, weather, travel, to sports" (search excerpt) — [App Store](https://apps.apple.com/us/app/mondly-learn-42-languages/id987873536)
 
 ### Inferences
-- **Unit counts can't be compared across apps; lessons and phrases can.** Duolingo's A1–A2 span is about 130 units: Intro 10, A1 about 60 and A2 60. That is about five times Talkly's 25. But Duolingo's beginner units are much larger than its B1 mini-units, and the courses average about 8.5 lessons per unit.
-- **By that measure, Talkly's plan is lean but plausible.** Talkly has 25 units of 4–5 lessons with 6 phrases each, about 600–750 phrases across A1–A2. Babbel estimates its A1 at about 500–600 words. Pimsleur's three levels (90 lessons) are about 45 hours of audio.
-- **Rosetta Stone's unit is closest to Talkly's.** Its unit is 4 core lessons plus an end-of-unit "Milestone" conversation, much like Talkly's 4–5 lessons plus a role-play checkpoint. Its entire 5-level course is only 20 units.
-- **Talkly's A1/A2 split is the reverse of Duolingo's.** Talkly has 13 A1 units and 12 A2 units. Duolingo puts as many units or more into A1 as into A2:
+- **Unit counts can't be compared across apps; lessons and phrases can.** Duolingo's A1–A2 span is about 130 units: Intro 10, A1 about 60 and A2 60. That is about five times Loudycat's 25. But Duolingo's beginner units are much larger than its B1 mini-units, and the courses average about 8.5 lessons per unit.
+- **By that measure, Loudycat's plan is lean but plausible.** Loudycat has 25 units of 4–5 lessons with 6 phrases each, about 600–750 phrases across A1–A2. Babbel estimates its A1 at about 500–600 words. Pimsleur's three levels (90 lessons) are about 45 hours of audio.
+- **Rosetta Stone's unit is closest to Loudycat's.** Its unit is 4 core lessons plus an end-of-unit "Milestone" conversation, much like Loudycat's 4–5 lessons plus a role-play checkpoint. Its entire 5-level course is only 20 units.
+- **Loudycat's A1/A2 split is the reverse of Duolingo's.** Loudycat has 13 A1 units and 12 A2 units. Duolingo puts as many units or more into A1 as into A2:
   - 2025: about 62 A1 units against 52 A2.
   - 2026: about 70 A1 units (Intro included) against 60 A2.
 
@@ -203,8 +203,8 @@ Duolingo also attaches a Guidebook to each unit. Babbel and Busuu put grammar in
 - Source: [Praktika Help Center](https://intercom.help/praktika-ai/en/articles/10707916-learning-process)
 
 ### Inferences
-- **No surveyed app combines all three of Talkly's unit parts.** Talkly has a grammar guide per unit, a closing review lesson and a spoken role-play checkpoint. Those correspond to Duolingo's Guidebook, Babbel and Busuu's review items, and the spoken end tasks of Rosetta Stone and Speak.
-- **Duolingo's 2026 change supports Talkly's design.** It moved intermediate units to small "eight-node" mini-units whose words are reused at once in speaking and listening. This supports small units with quick spoken use, as Talkly does.
+- **No surveyed app combines all three of Loudycat's unit parts.** Loudycat has a grammar guide per unit, a closing review lesson and a spoken role-play checkpoint. Those correspond to Duolingo's Guidebook, Babbel and Busuu's review items, and the spoken end tasks of Rosetta Stone and Speak.
+- **Duolingo's 2026 change supports Loudycat's design.** It moved intermediate units to small "eight-node" mini-units whose words are reused at once in speaking and listening. This supports small units with quick spoken use, as Loudycat does.
 
 ### Gaps
 - No official 2026 Duolingo Help Center page describing unit contents was found. Whether Legendary and the Guidebook survived the mid-2026 upgrade is unconfirmed.
@@ -518,7 +518,7 @@ The same order appears in English from Portuguese — [duolingodata](https://duo
 - **Pimsleur English for Spanish speakers.** "Level 2 begins using the past tense in the first 10 lessons," which is about lessons 31–40 of 90 (search excerpt) — [Pimsleur](https://pimsleur.com/learn-english-for-spanish-speakers/all-products)
 
 ### Inferences
-- **Duolingo's common beginner topic order.** A Talkly A1 outline can be checked against this sequence:
+- **Duolingo's common beginner topic order.** A Loudycat A1 outline can be checked against this sequence:
   1. Café or ordering
   2. Greetings
   3. Where you're from
@@ -528,7 +528,7 @@ The same order appears in English from Portuguese — [duolingodata](https://duo
   7. City, weather, market
   8. Home, hobbies, sports, class, food, directions, clothes, work, chores
   9. Party introductions, weekend plans, formal introductions
-- **Mapping Duolingo's grammar timing onto Talkly** (an extrapolation, not a cited norm). Duolingo places formal "you" at about units 23–30, reflexives at about 35–37, and the first past tense at about 45–64, with the imperfect in A2. Scaled to Talkly's 13 A1 units, that suggests:
+- **Mapping Duolingo's grammar timing onto Loudycat** (an extrapolation, not a cited norm). Duolingo places formal "you" at about units 23–30, reflexives at about 35–37, and the first past tense at about 45–64, with the imperfect in A2. Scaled to Loudycat's 13 A1 units, that suggests:
   - Formal "you" around units 4–6.
   - Reflexive verbs around units 6–8.
   - First past tense at the end of A1 or the start of A2, around units 12–15.
@@ -650,9 +650,9 @@ For English, Duolingo keeps a separate course for each base language, but the co
 - **Memrise** says its content is "tailored to the learner's native language" — [Memrise llms.txt](https://www.memrise.com/llms.txt)
 
 ### Inferences
-- **Duolingo now competes directly in Talkly's markets.** Since 2025, learners in Brazil, Mexico, Indonesia and Vietnam can take Duolingo's Spanish, French, German, Italian or Japanese courses through their own language. Talkly teaches these courses through English, which is a gap worth weighing.
-- **Duolingo's English model fits Talkly's planned English course.** Duolingo uses one English outline, translated into each base language, with unit titles that name grammar points. That matches Talkly's plan for "English taught in the learner's own language." Pimsleur's separate course per native language is the costlier alternative.
-- **Native review is the safeguard Duolingo's critics found missing.** The 2025 backlash was about trust and AI quality, not documented errors. If Talkly translates a base course into each learner's language, native speakers should review those explanations.
+- **Duolingo now competes directly in Loudycat's markets.** Since 2025, learners in Brazil, Mexico, Indonesia and Vietnam can take Duolingo's Spanish, French, German, Italian or Japanese courses through their own language. Loudycat teaches these courses through English, which is a gap worth weighing.
+- **Duolingo's English model fits Loudycat's planned English course.** Duolingo uses one English outline, translated into each base language, with unit titles that name grammar points. That matches Loudycat's plan for "English taught in the learner's own language." Pimsleur's separate course per native language is the costlier alternative.
+- **Native review is the safeguard Duolingo's critics found missing.** The 2025 backlash was about trust and AI quality, not documented errors. If Loudycat translates a base course into each learner's language, native speakers should review those explanations.
 
 ### Gaps
 - No public audit or documented list of errors was found for specific new course pairs, such as Japanese from Spanish.
@@ -698,7 +698,7 @@ Paid and premium apps usually sell separate Spain and Latin American Spanish cou
 - A Quebec resource guide mentions a "Pimsleur Canadian French" course (search excerpt; unverified) — [italki](https://www.italki.com/en/blog/best-resources-to-learn-canadian-french)
 
 ### Inferences
-- **Two Portuguese courses is the premium norm.** Talkly's plan for separate Brazilian and European courses matches Pimsleur, Memrise and Praktika; Duolingo offers only one.
+- **Two Portuguese courses is the premium norm.** Loudycat's plan for separate Brazilian and European courses matches Pimsleur, Memrise and Praktika; Duolingo offers only one.
 - **No app explains how its variant courses differ, but Pimsleur hints at it.** Its European Portuguese course has 2 levels against Brazilian's 5, which suggests a smaller build. A shared outline with swapped words, names and accents is plausible, but no app confirms it.
 - **For French, France-standard with Canadian notes would be normal.** Major apps do not offer Canadian French as its own course.
 
@@ -735,8 +735,8 @@ The praise goes to speaking-first design (Pimsleur, and Praktika's conversations
 - **Memrise.** One review is titled "Great for vocab, not for grammar" — [Actual Fluency](https://actualfluency.com/memrise-review)
 
 ### Inferences
-- **Talkly's structure answers the most common complaints.** It has short units, a grammar guide in each unit and a spoken end task. A stable unit order would also avoid Duolingo-style reshuffles.
-- **Talkly's A2 units should keep the same lesson mix as A1.** Speak's thinner upper levels show the risk of letting later units slip into drills.
+- **Loudycat's structure answers the most common complaints.** It has short units, a grammar guide in each unit and a spoken end task. A stable unit order would also avoid Duolingo-style reshuffles.
+- **Loudycat's A2 units should keep the same lesson mix as A1.** Speak's thinner upper levels show the risk of letting later units slip into drills.
 
 ### Gaps
 - No detailed critique of Busuu's or Mondly's outlines could be traced to a specific source. Claims that Mondly's content is the same across levels and languages appeared only in search summaries that did not name a source.

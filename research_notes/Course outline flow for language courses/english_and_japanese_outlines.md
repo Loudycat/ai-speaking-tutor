@@ -1,6 +1,6 @@
 # Speaking-first A1–A2 outlines for English (taught in the learner's own language) and Japanese (for English speakers)
 
-*Researched 2026-12-21. Scope: English for adult speakers of Portuguese, Spanish, Indonesian and Vietnamese, and Japanese for English speakers. Out of scope: French, Italian, German and Portuguese courses, and general CEFR and licensing material. Links to local files point to the Talkly repo. "Search snippet" means the claim came from a search result and was not confirmed by fetching the page.*
+*Researched 2026-12-21. Scope: English for adult speakers of Portuguese, Spanish, Indonesian and Vietnamese, and Japanese for English speakers. Out of scope: French, Italian, German and Portuguese courses, and general CEFR and licensing material. Links to local files point to the Loudycat repo. "Search snippet" means the claim came from a search result and was not confirmed by fetching the page.*
 
 ## 1. English: do apps use one outline for every base language or one per first language, and what do they localize?
 
@@ -18,16 +18,16 @@ No source shows any app writing a different topic sequence for each first langua
 - Praktika says its AI tutors explain in the learner's native language: they start in the learner's language and move to English gradually, so complete beginners can follow from the first lesson. — [Praktika blog](https://praktika.ai/blog/best-apps-to-learn-english) (vendor claim)
 - Speak has localized sites for Korea, Japan and Brazil (speak.com/ko, /jp, /pt-br). Its App Store listing shows support for 16 languages, including Indonesian, Portuguese, Spanish and Vietnamese. No source confirmed explanations in the learner's own language inside lessons. — [Speak](https://www.speak.com/); [App Store](https://apps.apple.com/us/app/speak-language-learning/id1286609883) (search snippets)
 - Marugoto is published in localized editions. Starter (A1) e-books exist in English, Traditional Chinese, French, Nepali, Brazilian Portuguese and German, and local publishers print overseas editions in Korea, China, Indonesia, Thailand, the Philippines, Vietnam, Malaysia, India, Peru and Egypt. — [Marugoto series page](https://marugoto.jpf.go.jp/en/about/series/). The Starter can-do checklist is published in several languages, including Indonesian. — [Marugoto Can-do Check (ID)](https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesCan-doCheck_ID.pdf)
-- Talkly already shares a topic spine across courses. The French draft's Unit 1 is "the same situation as the Spanish course's Unit 1, made natural for the French of France". — [content/drafts/fr/unit-1.json](C:/Users/fitsu/Desktop/ai-speaking-tutor/content/drafts/fr/unit-1.json)
-- Talkly's interface is already translated into en, pt, es, id and vi, which matches the four expected base languages plus English. — [src/lib/i18n/index.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/i18n/index.ts)
+- Loudycat already shares a topic spine across courses. The French draft's Unit 1 is "the same situation as the Spanish course's Unit 1, made natural for the French of France". — [content/drafts/fr/unit-1.json](C:/Users/fitsu/Desktop/ai-speaking-tutor/content/drafts/fr/unit-1.json)
+- Loudycat's interface is already translated into en, pt, es, id and vi, which matches the four expected base languages plus English. — [src/lib/i18n/index.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/i18n/index.ts)
 - Spanish drafts wait for review by a Spanish speaker before they are applied. — [content/syllabus.md](C:/Users/fitsu/Desktop/ai-speaking-tutor/content/syllabus.md)
 
 ### Inferences
 - The best-supported design is one English outline (topics, grammar order, checkpoints) shared by all four base languages, plus a layer for each base language: glosses, hints, translations of the tutor's replies, guide text, and a small set of guide notes and feedback rules specific to one first language. This matches what Duolingo does now (shared base, localized hints) and what the Japan Foundation does with Marugoto (one syllabus, localized editions).
 - Duolingo's 2019 wording suggests English courses for Spanish and Portuguese speakers used to be built separately. By 2024–2025 the evidence points to one common core with localized hints and translations. The industry moved from separate courses per base language to a shared base plus localization.
-- At A1, learners need explanations in their own language (ELSA's and Praktika's beginner modes do this). Duolingo drops translations at B1–B2. For Talkly: write the A1 guide fully in the learner's language. At A2, keep the guide in their language with English examples. Keep Maya's role-play speech in English throughout, since the course is speaking-first.
+- At A1, learners need explanations in their own language (ELSA's and Praktika's beginner modes do this). Duolingo drops translations at B1–B2. For Loudycat: write the A1 guide fully in the learner's language. At A2, keep the guide in their language with English examples. Keep Maya's role-play speech in English throughout, since the course is speaking-first.
 - The English audio is the same for every base language, so English TTS clips can be recorded once and shared. Each new base language adds text only (glosses, guide, tips, checkpoint scene and task labels, reply translations), and each needs a reviewer fluent in that language, just as the Spanish drafts need one.
-- The glosses should match the learner's variety of their own language: Latin American (Mexican) Spanish for Mexico and Brazilian Portuguese for Brazil. Talkly's Spanish course teaches Spain Spanish, so its wording must not leak into the Spanish glosses (for example "móvil" or "vosotros"). Check which variety src/lib/i18n/es.ts and pt.ts use.
+- The glosses should match the learner's variety of their own language: Latin American (Mexican) Spanish for Mexico and Brazilian Portuguese for Brazil. Loudycat's Spanish course teaches Spain Spanish, so its wording must not leak into the Spanish glosses (for example "móvil" or "vosotros"). Check which variety src/lib/i18n/es.ts and pt.ts use.
 
 ### Gaps
 - Busuu and Cambly: I found no source on whether their English content differs by base language.
@@ -66,7 +66,7 @@ Learner-corpus evidence shows that the first language changes how accurately lea
 ## 3. English: American or British English?
 
 ### Takeaway
-Both varieties are legitimate at A1–A2. Cambridge's A2 Key word list and the English Vocabulary Profile cover both and label the differences. Learners are in Brazil and Mexico (plus Indonesia and Vietnam), and Talkly's app text already uses American spelling. The consistent choice is to teach American English, accept British variants as correct, and explain the differences in the guide, the way the Spanish course treats Latin American Spanish.
+Both varieties are legitimate at A1–A2. Cambridge's A2 Key word list and the English Vocabulary Profile cover both and label the differences. Learners are in Brazil and Mexico (plus Indonesia and Vietnam), and Loudycat's app text already uses American spelling. The consistent choice is to teach American English, accept British variants as correct, and explain the differences in the guide, the way the Spanish course treats Latin American Spanish.
 
 ### Cited Findings
 - The English Vocabulary Profile "shows the most common words and phrases that learners of English need to know in British or American English", with each meaning given a level from A1 to B2 in the word lists. — [A2 Key Vocabulary List, August 2025](https://www.cambridgeenglish.org/images/506886-a2-key-2020-vocabulary-list.pdf)
@@ -74,7 +74,7 @@ Both varieties are legitimate at A1–A2. Cambridge's A2 Key word list and the E
 - Cambridge English has a page for parents on choosing American or British English. — [Cambridge English](https://www.cambridgeenglish.org/learning-english/parents-and-children/information-for-parents/tips-and-advice/should-my-child-learn-american-or-british-english/index.aspx) (not fetched; content not checked)
 - The British Council's LearnEnglish site uses British spelling ("organised", "practise", "favourite"). — [British Council A2 page](https://learnenglish.britishcouncil.org/level/understand-your-level/a2-pre-intermediate)
 - I found no official Duolingo statement on which variety its English course teaches. — (search only)
-- Talkly's app text uses American spelling, per the user's standing instruction. — [MEMORY.md](C:/Users/fitsu/.claude/projects/c--Users-fitsu-Desktop-ai-speaking-tutor/memory/MEMORY.md). The Spanish course teaches one variety and shows the other in guide notes, using `GuideRegional = { en, spain, latam, note? }`. — [src/lib/course/types.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/course/types.ts)
+- Loudycat's app text uses American spelling, per the user's standing instruction. — [MEMORY.md](C:/Users/fitsu/.claude/projects/c--Users-fitsu-Desktop-ai-speaking-tutor/memory/MEMORY.md). The Spanish course teaches one variety and shows the other in guide notes, using `GuideRegional = { en, spain, latam, note? }`. — [src/lib/course/types.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/course/types.ts)
 
 ### Inferences
 - Teach American English, with en-US for speech recognition and voices. List British forms as also correct (flat, mobile, "have got", "at the weekend"). Reuse the `regional` guide field for US/UK pairs.
@@ -86,7 +86,7 @@ Both varieties are legitimate at A1–A2. Cambridge's A2 Key word list and the E
 ## 4. English: which A1–A2 inventories set the order?
 
 ### Takeaway
-The Core Inventory for General English (British Council and EAQUALS) gives the most usable A1 and A2 grammar lists, vocabulary areas and speaking can-dos for ordering units. The A2 Key word list gives 25 topic areas, and the A2 Key speaking test gives the model for the final checkpoint: a personal interview plus a discussion of likes and dislikes with reasons. The English Vocabulary Profile, built from the Cambridge Learner Corpus, levels individual words and meanings. Talkly's 25-unit Spanish spine maps onto these with few changes.
+The Core Inventory for General English (British Council and EAQUALS) gives the most usable A1 and A2 grammar lists, vocabulary areas and speaking can-dos for ordering units. The A2 Key word list gives 25 topic areas, and the A2 Key speaking test gives the model for the final checkpoint: a personal interview plus a discussion of likes and dislikes with reasons. The English Vocabulary Profile, built from the Cambridge Learner Corpus, levels individual words and meanings. Loudycat's 25-unit Spanish spine maps onto these with few changes.
 
 ### Cited Findings
 - **Core Inventory, A1 grammar (2018 posters):** common and demonstrative adjectives; adverbs of frequency; comparatives and superlatives; going to; how much/how many and very common uncountable nouns; I'd like; imperatives (positive and negative); very basic intensifiers; can/can't/could/couldn't; past simple of "to be"; past simple; possessive adjectives; possessive 's; common prepositions; prepositions of place; prepositions of time, including in/on/at; present continuous; present simple; simple personal pronouns; questions; there is/are; "to be", including questions and negatives.
@@ -118,12 +118,12 @@ The Core Inventory for General English (British Council and EAQUALS) gives the m
   - The other papers are Reading and Writing (1 hour, 50% of marks) and Listening (30 minutes, 25%).
   - Source: [Cambridge A2 Key format](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/)
 - The English Profile research program analyzes learner language to show what learners can and can't do at each CEFR level, in grammar, functions and vocabulary. — [English Profile Programme: the first three years](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B38E07193AFBADA096CA556CE35503D5/S2041536210000061a.pdf/english_profile_programme_the_first_three_years.pdf) (search snippet)
-- Talkly's Spanish outline has 25 units aimed at DELE A2, whose speaking part is a short talk, a photo description and a role-play. — [content/syllabus.md](C:/Users/fitsu/Desktop/ai-speaking-tutor/content/syllabus.md)
+- Loudycat's Spanish outline has 25 units aimed at DELE A2, whose speaking part is a short talk, a photo description and a role-play. — [content/syllabus.md](C:/Users/fitsu/Desktop/ai-speaking-tutor/content/syllabus.md)
 
 ### Inferences
 Proposed English spine, a draft built from the findings above. The level in brackets is the Core Inventory level; notes for one first language go in the guide and feedback only.
 
-| # | Talkly topic | English focus | Notes for one first language |
+| # | Loudycat topic | English focus | Notes for one first language |
 |---|---|---|---|
 | 1 | Hello and introductions | I'm…, What's your name?, I'm from… (to be, pronouns, questions) [A1] | es/pt: always say the subject |
 | 2 | At the café | I'd like…, a/an, Can I have…?, How much is it? [A1] | vi/id: plural -s with numbers |
@@ -190,11 +190,11 @@ The leading courses agree on the broad pattern. Speech comes first. Romaji is ei
 - GENKI keeps "Dialogue and Grammar" and "Reading and Writing" as separate sections. — [GENKI site](https://genki.japantimes.co.jp/site/whatis03.en.html)
 
 ### Inferences
-- **Proposal for Talkly Japanese:**
+- **Proposal for Loudycat Japanese:**
   - Show each phrase in three layers, chosen by the learner: romaji (probably the default for Units 1–3), kana, and kanji with furigana.
   - Add a kana track that runs alongside the units without blocking speaking, like Duolingo's Characters tab and Marugoto's Topics 1–2.
   - Keep kanji for recognition only at A1–A2, as Marugoto does.
-  - Teach kana by recognition and tapping, since the Talkly plan excludes typing exercises.
+  - Teach kana by recognition and tapping, since the Loudycat plan excludes typing exercises.
 - **Romaji risks:** learners read romaji with English sounds, and Hepburn spelling can hide long vowels (ō). Keep the audio first, and spell long vowels consistently (ō, or ou/oo) so learners notice them.
 
 ### Gaps
@@ -292,7 +292,7 @@ Marugoto is organized by topic, not by building grammar, at A1 and A2, with "I c
 ### Inferences
 Proposed Japanese spine, a draft. GENKI lesson numbers are approximate anchors. "Chunk" means a phrase taught whole before its grammar.
 
-| # | Talkly topic | Japanese focus | GENKI |
+| # | Loudycat topic | Japanese focus | GENKI |
 |---|---|---|---|
 | – | Kana track (runs alongside) | hiragana → katakana; script display setting | – |
 | 1 | Hello and introductions | はじめまして、~です、~から来ました、よろしくお願いします; XはYです, の, か | 1 |
@@ -337,7 +337,7 @@ Proposed Japanese spine, a draft. GENKI lesson numbers are approximate anchors. 
 ## 8. Speaking-first constraints for Japanese: what speech recognition returns, how to check spoken answers, and pitch accent
 
 ### Takeaway
-Japanese speech recognition returns normal written Japanese: a mix of kanji and kana, often with numerals. The same word can be written several valid ways, so spoken answers must be compared by their readings (kana) after normalizing, not by the written text. Talkly's current answer matcher can't check Japanese at all: it deletes every non-Latin character and matches words separated by spaces. Pitch accent can't be scored from a text transcript. At A1–A2, teach it through model audio and tips, and give priority to the special syllable beats Japanese counts separately: long vowels, っ and ん.
+Japanese speech recognition returns normal written Japanese: a mix of kanji and kana, often with numerals. The same word can be written several valid ways, so spoken answers must be compared by their readings (kana) after normalizing, not by the written text. Loudycat's current answer matcher can't check Japanese at all: it deletes every non-Latin character and matches words separated by spaces. Pitch accent can't be scored from a text transcript. At A1–A2, teach it through model audio and tips, and give priority to the special syllable beats Japanese counts separately: long vowels, っ and ん.
 
 ### Cited Findings
 - Karita, Sproat and Ishikawa (Google; ACL CAWL workshop, 2023) write: "Japanese is notorious for 'lacking orthography': most words can be spelled in multiple ways."
@@ -352,7 +352,7 @@ Japanese speech recognition returns normal written Japanese: a mix of kanji and 
   - Accept each word in kanji or in its kana reading, convert romaji to kana, unify full-width and half-width characters, and allow no typos. — [Manabi PR #164](https://github.com/JHStoops/Manabi/pull/164)
   - Use kuromoji's per-token readings (katakana) and convert them to Hepburn romaji; names are the weak spot. — [BiangBiang Kana blog](https://blog.veeso.dev/blog/en/biangbiang-kana-an-ios-and-android-app-to-scan-romanize-and-translate-japanese/)
   - Combine kuroshiro and kuromoji with edit-distance scoring on kana. — [Nihongo Quest hackathon entry](https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/entries/ht_kU353MdUnPY)
-- In Talkly's code:
+- In Loudycat's code:
   - `norm()` lowercases, strips accents, then runs `.replace(/[^a-z0-9 ]/g, "")`, and is described as working "for every course's language". — [src/lib/textNorm.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/textNorm.ts)
   - `speechMatch` splits the transcript on spaces, matches keys as whole space-separated words, and uses `[a-z0-9]+` as its wildcard. — [src/lib/speechMatch.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/speechMatch.ts)
   - The grader's `loose()` also strips `[^a-z0-9 ]`. — [src/lib/engine/grade.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/engine/grade.ts)
@@ -387,7 +387,7 @@ Japanese speech recognition returns normal written Japanese: a mix of kanji and 
 Several parts can stay shared: the topic spine, the characters (Maya, Pip, Sunny, Momo) and their props, the unit shape, and the checkpoint task model. The unit shape is 4–5 lessons of six phrases, a phrase to say out loud, a question from the tutor, a spoken role-play checkpoint, a review lesson and a guide. English needs a layer in the learner's own language: glosses, guides and notes in pt/es/id/vi, plus notes for one first language. Japanese needs a script layer (reading, romaji, furigana), a Japanese-aware text normalizer, and new grammar assignments per unit.
 
 ### Cited Findings
-- **Talkly's course model** ([src/lib/course/types.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/course/types.ts)):
+- **Loudycat's course model** ([src/lib/course/types.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/course/types.ts)):
   - `Phrase = { es: string; en: string }`: `es` means "the phrase in the course's language" and `en` is the English gloss.
   - `CourseId = "es" | "fr"`.
   - `CourseMeta` has `forSpeakers: string` ("English"), `level: "A1"`, `locale` ("es-ES", for speech and voices) and `variety`.
@@ -404,7 +404,7 @@ Several parts can stay shared: the topic spine, the characters (Maya, Pip, Sunny
 - The unit format is 4–5 lessons of six phrases (the last reviews the unit), a phrase to say and a question from Maya in each lesson, a spoken checkpoint role-play, and a guide. — [content/syllabus.md](C:/Users/fitsu/Desktop/ai-speaking-tutor/content/syllabus.md)
 - The interface locales are en, pt, es, id and vi. — [src/lib/i18n/index.ts](C:/Users/fitsu/Desktop/ai-speaking-tutor/src/lib/i18n/index.ts)
 - Duolingo builds a base course and customizes it for each base language. — [TechCrunch](https://techcrunch.com/2025/04/30/duolingo-launches-148-courses-created-with-ai-after-sharing-plans-to-replace-contractors-with-ai). Marugoto publishes one syllabus in localized editions. — [Marugoto series](https://marugoto.jpf.go.jp/en/about/series/)
-- Talkly records one voice per character. — [MEMORY.md](C:/Users/fitsu/.claude/projects/c--Users-fitsu-Desktop-ai-speaking-tutor/memory/MEMORY.md)
+- Loudycat records one voice per character. — [MEMORY.md](C:/Users/fitsu/.claude/projects/c--Users-fitsu-Desktop-ai-speaking-tutor/memory/MEMORY.md)
 
 ### Inferences
 - **English course data model:**
@@ -434,4 +434,4 @@ Several parts can stay shared: the topic spine, the characters (Maya, Pip, Sunny
 
 ### Gaps
 - I found no evidence on how much translating the guide text, as opposed to only the glosses, improves results for adult A1 learners.
-- I did not check Talkly's AI prompts or the `level: "A1"` type for further Spanish- or Latin-script-specific assumptions beyond the files read.
+- I did not check Loudycat's AI prompts or the `level: "A1"` type for further Spanish- or Latin-script-specific assumptions beyond the files read.

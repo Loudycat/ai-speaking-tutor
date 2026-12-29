@@ -45,7 +45,8 @@ function build(m: CourseMeta) {
 
   const TalkTurn = z.object({
     es: z.string().describe(`your reply in ${L}, one or two short sentences`),
-    en: z.string().describe("English translation of es"),
+    en: z.string().describe(m.id === "en" ? "what es means, said another way in the simplest English" : "English translation of es"),
+    hint: z.object({ es: z.string().describe(`${L} only`), en: z.string().describe("what it means, in simple English") }).describe("one short, correct phrase (6 words at most) the learner could say next to answer es"),
     correction,
     facts,
     goalsMet: z.array(z.string()).describe("ids of role-play goals the learner has now reached in total; empty if there is no role-play"),

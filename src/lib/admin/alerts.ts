@@ -1,5 +1,5 @@
 import { pool } from "@/lib/db";
-import { LIMITS } from "@/lib/usage";
+import { dailyLimit } from "@/lib/usage";
 import { loadSettings, settings } from "@/lib/settings";
 import { adminEmails } from "./access";
 import { DEFAULT_THRESHOLDS, evaluateAlerts, type Firing, type Metrics, type Thresholds } from "./alertRules";
@@ -19,18 +19,13 @@ export const thresholds = (): Thresholds => ({ ...DEFAULT_THRESHOLDS, dailyBudge
 const OFFLINE = `'content_draft'`;
 
 async function metrics(): Promise<Metrics> {
-  const L = LIMITS();
   const [spend, hour, prov, lim] = await Promise.all([
     pool.query<{ v: number }>(`select coalesce(sum("costUsd"), 0)::float v from "aiCall" where "at" >= current_date`),
     pool.query<{ calls: number; failed: number; p90: number | null }>(`select count(*)::int calls, (count(*) filter (where not "ok"))::int failed,
-        (percentile_cont(0.9) within group (order by "ms") filter (where "ok" and "feature" not in (${OFFLINE})))::float p90 from "aiCall"
-        where "at" > now() - interval '1 hour' and "provider" <> 'speech'`), // our own speech server has its own alert, from the next query
+        (percentile_cont(0.9) within group (order by "ms") filter (where "ok" and "feature" not in (${OFFLINE})))::float p90 from "aiCall" where "at" > now() - interval '1 hour'`),
     pool.query<{ provider: string; calls: number; failed: number; last_error: string | null }>(`select "provider", count(*)::int calls, (count(*) filter (where not "ok"))::int failed,
         (array_agg("error" order by "at" desc) filter (where not "ok"))[1] last_error from "aiCall" where "at" > now() - interval '30 minutes' group by 1`),
-    pool.query<{ n: number }>(`select count(*)::int n from "aiUsage" a where a."day" = current_date and a."subject" not like '%|speech' and a."calls" >= case
-        when a."subject" like 'g:%' then $1::int
-        when exists (select 1 from "entitlement" e where 'u:' || e."userId" = a."subject" and (e."until" is null or e."until" > now())) then $3::int
-        else $2::int end`, [L.guest, L.free, L.premium]),
+    pool.query<{ n: number }>(`select count(*)::int n from "aiUsage" a where a."day" = current_date and a."subject" not like '%|%' and a."calls" >= $1::int`, [dailyLimit()]),
   ]);
   return {
     spendToday: spend.rows[0].v,
@@ -56,9 +51,9 @@ async function notify(alerts: Firing[]) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.ALERT_FROM || "Voquilo alerts <onboarding@resend.dev>",
+      from: process.env.ALERT_FROM || "Loudycat alerts <onboarding@resend.dev>",
       to,
-      subject: `${worst} Voquilo: ${alerts.length === 1 ? alerts[0].title : `${alerts.length} new alerts`}`,
+      subject: `${worst} Loudycat: ${alerts.length === 1 ? alerts[0].title : `${alerts.length} new alerts`}`,
       text: [...alerts.map((a) => `${a.level.toUpperCase()}: ${a.title}\n${a.detail}`), base ? `Open the console: ${base}/admin/alerts` : ""].filter(Boolean).join("\n\n"),
     }),
   }).catch(() => null);

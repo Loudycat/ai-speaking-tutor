@@ -1,7 +1,11 @@
+import { useSyncExternalStore } from "react";
 import type { BuddyKind } from "@/components/buddy/Buddy";
-import { clipKey } from "@/lib/audioKey";
+import { findClip } from "@/lib/audioKey";
 import { getCourse, type CourseId } from "@/lib/course";
 import { activeCourseId, onCourseChange } from "@/lib/courseStore";
+import { openLivePlayer, type LivePlayer } from "@/lib/livePlayer";
+import { wavOf } from "@/lib/pcm";
+import { isPremium } from "@/lib/plan";
 import { spokenText } from "@/lib/textNorm";
 
 /*
@@ -9,8 +13,9 @@ import { spokenText } from "@/lib/textNorm";
  * Gemini, one voice per character (scripts/make-audio.mjs), so they sound the
  * same on every device and work offline. A line a character has no recording
  * of plays in Maya's voice. Anything not recorded at all (AI replies,
- * translator results, the learner's own name) is spoken by our speech server
- * (/api/speak) or, without one or when it can't, by the browser's own voice.
+ * translator results, the learner's own name) is spoken live by
+ * Gemini in the same voices (/api/speak) for Premium learners. For everyone
+ * else, or when Gemini can't, the browser's own voice says it, which is free.
  *
  * Each course has its own recordings (clips.json for Spanish, clips.<id>.json
  * for the others, in public/audio/<id>/), and speaks in its own language.
@@ -51,11 +56,8 @@ const audioDir = (c: CourseId) => `/audio/${c}/`;
 const PITCH: Record<BuddyKind, number> = { maya: 1, pip: 0.7, sunny: 1.4, momo: 1.15 };
 
 function clipFor(text: string, slow: boolean, who: BuddyKind): { file: string; rate: number } | null {
-  const k = clipKey(text);
-  // Match cards and tapped words drop the question marks: fall back to the question's recording.
-  const find = (lines?: Lines) => lines?.[k] ?? lines?.[k.endsWith("?") ? k.slice(0, -1) : `${k}?`];
   const manifest = manifestOf(activeCourseId());
-  const entry = find(manifest.cast?.[who]) ?? find(manifest.clips);
+  const entry = findClip(manifest.cast?.[who], text) ?? findClip(manifest.clips, text);
   if (!entry) return null;
   const [normal, slowed] = entry;
   // A missing speed borrows the other recording; a normal one is slowed down by the player.
@@ -69,26 +71,54 @@ export async function unitAudio(unitId: number): Promise<string[]> {
   return ((await loadManifest(c)).units[String(unitId)] ?? []).map((f) => `${audioDir(c)}${f}.mp3`);
 }
 
+/* Who can be heard right now, so the character on screen moves their mouth with the sound. */
+let talker: BuddyKind | null = null;
+let turn = 0; // the newest line: an older one ending late mustn't change who is talking
+const talkerListeners = new Set<() => void>();
+function setTalker(who: BuddyKind | null) {
+  if (who === talker) return;
+  talker = who;
+  for (const f of talkerListeners) f();
+}
+const onTalker = (f: () => void) => { talkerListeners.add(f); return () => { talkerListeners.delete(f); }; };
+/** Whether this character's voice is sounding now: not while a line is still on its way. */
+export const useIsTalking = (who: BuddyKind) => useSyncExternalStore(onTalker, () => talker === who, () => false);
+
 let player: HTMLAudioElement | null = null;
 let pending: (() => void) | null = null; // the onEnd of the line playing (or on its way) now
 
-let serverSpeaks = true; // until it says we have no speech server
-let asking: AbortController | null = null; // the line we're waiting for
-/** The last lines the server spoke, newest last, so hearing one again is instant. */
+/** When Gemini can't speak (today's allowance is used, or it's down), the browser's voice takes over until this time. */
+let restUntil = 0;
+const REST_MS = 5 * 60_000;
+let asking: AbortController | null = null; // the line on its way
+let live: LivePlayer | null = null; // the line playing while it arrives
+/** The last lines Gemini spoke, newest last, so hearing one again is instant. */
 const spoken = new Map<string, string>();
 const KEEP = 20;
 /** A hundredth of a second of silence. */
 const SILENCE = "data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
 
-/** Have our speech server say a line. Resolves to a playable address, or null if it can't. */
-async function askServer(line: string): Promise<string | null> {
+/**
+ * Have Gemini say a line, through our server. `now` plays it while it arrives.
+ * Resolves to the whole line's playable address, or null if it can't.
+ */
+async function askServer(line: string, now: LivePlayer | null): Promise<string | null> {
   const mine = (asking = new AbortController());
-  const giveUp = setTimeout(() => mine.abort(), 6_000);
+  const giveUp = setTimeout(() => { restUntil = Date.now() + REST_MS; mine.abort(); }, 10_000); // no sound yet
   try {
     const res = await fetch("/api/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: line, signal: mine.signal });
-    if (res.status === 204) serverSpeaks = false;
-    if (res.status !== 200) return null;
-    const src = URL.createObjectURL(await res.blob());
+    clearTimeout(giveUp);
+    if (res.status === 429 || res.status >= 500) restUntil = Date.now() + REST_MS;
+    if (!res.ok || !res.body) return null;
+    const pieces: Uint8Array[] = [];
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      pieces.push(value);
+      now?.add(value);
+    }
+    const src = URL.createObjectURL(new Blob([wavOf(pieces)], { type: "audio/wav" }));
     spoken.set(line, src);
     for (const [old, oldSrc] of spoken) {
       if (spoken.size <= KEEP) break;
@@ -97,17 +127,22 @@ async function askServer(line: string): Promise<string | null> {
     }
     return src;
   } catch {
-    return null; // offline, too slow, or another line took over
+    return null; // offline, too slow, cut off, or another line took over
   } finally {
     clearTimeout(giveUp);
+    now?.end();
   }
 }
 
 /** Stop the tutor mid-sentence. As with the browser voice, the interrupted line still reports its end. */
 export function stopSpeaking() {
   if (typeof window === "undefined") return;
+  turn++;
+  setTalker(null);
   asking?.abort();
   asking = null;
+  live?.stop();
+  live = null;
   player?.pause();
   const end = pending;
   pending = null;
@@ -115,18 +150,23 @@ export function stopSpeaking() {
   end?.();
 }
 
+/** Call it from a tap when a line will follow that isn't there yet (an AI reply): an iPhone only plays it if a sound started in the tap. */
+export function readyToSpeak() {
+  stopSpeaking();
+  const a = (player ??= new Audio());
+  a.onended = a.onerror = a.onplaying = a.onpause = null;
+  a.src = SILENCE;
+  a.play().catch(() => {});
+}
+
 /** Say `text` in Maya's voice. */
 export const speak = (text: string, slow = false, onEnd?: () => void) => speakAs("maya", text, slow, onEnd);
 
-/** Say `text` in another language than the course's (the translator), with the browser's own voice. */
+/** Say `text` in another language than the course's (the translator), in Maya's voice. */
 export function speakIn(locale: string, text: string, slow = false) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  if (typeof window === "undefined") return;
   stopSpeaking();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = locale;
-  u.rate = slow ? 0.55 : 0.9;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(u);
+  say({ who: "maya", text, slow, locale, clip: null, askGemini: true });
 }
 
 /**
@@ -137,13 +177,24 @@ export function speakIn(locale: string, text: string, slow = false) {
 export function speakAs(who: BuddyKind, text: string, slow = false, onEnd?: () => void, faster = 1) {
   if (typeof window === "undefined") { onEnd?.(); return; }
   stopSpeaking();
+  const c = activeCourseId();
+  // Until the course's list of recordings is here we can't tell what is recorded, so don't pay Gemini to say it again.
+  say({ who, text, slow, locale: getCourse(c).meta.locale, clip: clipFor(text, slow, who), askGemini: !!manifests[c], onEnd, faster });
+}
 
+type Line = { who: BuddyKind; text: string; slow: boolean; locale: string; clip: { file: string; rate: number } | null; /** Gemini may say it if there's no recording. */ askGemini: boolean; onEnd?: () => void; faster?: number };
+
+/** Play a line's recording, or have Gemini say it, or else the browser. */
+function say({ who, text, slow, locale, clip, askGemini, onEnd, faster = 1 }: Line) {
   // One shared element: once a tap has started it, iPhones let it play again without a tap.
   const a = (player ??= new Audio());
+  const mine = ++turn;
+  const heard = (on: boolean) => { if (mine === turn) setTalker(on ? who : null); };
   let over = false;
   const finish = () => {
     if (over) return;
     over = true;
+    heard(false);
     if (pending === finish) pending = null;
     onEnd?.();
   };
@@ -151,38 +202,42 @@ export function speakAs(who: BuddyKind, text: string, slow = false, onEnd?: () =
     if (over || pending !== finish) return; // a newer line took over
     over = true;
     pending = null;
-    browserVoice(who, text, slow, onEnd, faster);
+    heard(false);
+    browserVoice(who, text, slow, locale, heard, onEnd, faster);
   };
   const play = (src: string, rate = 1) => {
     a.onended = finish;
     a.onerror = fallBack;
+    a.onplaying = () => { if (!over) heard(true); };
+    a.onpause = () => heard(false);
     a.src = src;
     a.playbackRate = rate * faster;
     a.play().catch(fallBack);
   };
   pending = finish;
 
-  const clip = clipFor(text, slow, who);
   if (clip) { play(`${audioDir(activeCourseId())}${clip.file}.mp3`, clip.rate); return; }
-  if (!serverSpeaks) { fallBack(); return; }
-  const line = JSON.stringify({ text, lang: getCourse(activeCourseId()).meta.locale, who, slow });
+  const line = JSON.stringify({ text, lang: locale, who, slow });
   const again = spoken.get(line);
   if (again) { play(again); return; }
+  if (!askGemini || !isPremium() || !navigator.onLine || Date.now() < restUntil) { fallBack(); return; }
   // The answer takes a moment. Play silence meanwhile, inside the tap, or an iPhone won't let the line play when it comes.
-  a.onended = a.onerror = null;
+  a.onended = a.onerror = a.onplaying = a.onpause = null;
   a.src = SILENCE;
   a.play().catch(() => {});
-  void askServer(line).then((src) => { if (over) return; if (src) play(src); else fallBack(); });
+  // Speeding it up needs the finished line: only the shared element can do that without raising the pitch.
+  const now = (live = faster === 1 ? openLivePlayer(finish, () => heard(true)) : null);
+  void askServer(line, now).then((src) => { if (over || now?.started()) return; if (src) play(src); else fallBack(); });
 }
 
-function browserVoice(who: BuddyKind, text: string, slow: boolean, onEnd?: () => void, faster = 1) {
+function browserVoice(who: BuddyKind, text: string, slow: boolean, locale: string, heard: (on: boolean) => void, onEnd?: () => void, faster = 1) {
   if (!("speechSynthesis" in window)) { onEnd?.(); return; }
-  const locale = getCourse(activeCourseId()).meta.locale;
   const u = new SpeechSynthesisUtterance(spokenText(text, locale)); // Japanese is written in romaji: the voice reads kana
   u.lang = locale;
   u.rate = (slow ? 0.55 : 0.9) * faster;
   u.pitch = PITCH[who];
-  if (onEnd) { u.onend = () => onEnd(); u.onerror = () => onEnd(); }
+  u.onstart = () => heard(true);
+  u.onend = u.onerror = () => { heard(false); onEnd?.(); };
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
 }

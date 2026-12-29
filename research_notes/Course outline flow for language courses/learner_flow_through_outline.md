@@ -62,9 +62,9 @@ No app publishes accuracy figures or retention effects for its placement. None o
 ### Inferences
 - The common 2026 pattern has three parts: a two-option start ("new to X" or "I know some"), an optional short test, and a test-out jump available at later units at any time, not only at onboarding. Duolingo, Busuu and Babbel all let learners retake their tests.
 - None of the major apps appears to place learners by speaking. A speaking-first app could reuse each unit's existing spoken role-play checkpoint as its "jump here" test. That would be cheap because it needs no new item bank or calibration, and it would be a real point of difference. No source speaks to the accuracy of this approach.
-- Talkly's prototype always answers "B1," so it gives a confident level with no basis. A fixed answer is worse than no placement. Babbel and Busuu frame results as a *suggested* level and let learners retake the test or override it.
-- Self-ratings are only moderately accurate (r ≈ .47–.63; ~.55 for speaking). If Talkly offers "I know some Spanish," the learner should then pass a checkpoint before earlier units count as done. The cost of a wrong placement stays low as long as earlier units remain open (see Busuu: placement doesn't mark lessons complete).
-- Talkly's onboarding already has six steps (welcome, language, goal, mic check, daily habit, install). A mandatory test would add friction, so placement is best kept optional, behind "I know some." The product also needs to decide whether a test-out uses up one of the 2 free guest lessons.
+- Loudycat's prototype always answers "B1," so it gives a confident level with no basis. A fixed answer is worse than no placement. Babbel and Busuu frame results as a *suggested* level and let learners retake the test or override it.
+- Self-ratings are only moderately accurate (r ≈ .47–.63; ~.55 for speaking). If Loudycat offers "I know some Spanish," the learner should then pass a checkpoint before earlier units count as done. The cost of a wrong placement stays low as long as earlier units remain open (see Busuu: placement doesn't mark lessons complete).
+- Loudycat's onboarding already has six steps (welcome, language, goal, mic check, daily habit, install). A mandatory test would add friction, so placement is best kept optional, behind "I know some." The product also needs to decide whether a test-out uses up one of the 2 free guest lessons.
 
 ### Gaps
 - No accuracy data was found for any consumer app's placement test, whether Duolingo, Busuu, Babbel, Memrise or Mondly. Duolingo's only published check, from 2018, used simulations.
@@ -124,15 +124,15 @@ Duolingo replaced its skill tree with a single guided path in 2022 for three sta
 - [Official/Research, 2016] Duolingo's half-life regression model for spaced repetition (Settles & Meeder, ACL 2016) was A/B tested. Duolingo's blog reports daily retention gains of about 9.5% for practice sessions and about 1.7% for lessons. A post quoting the paper says daily engagement rose 12%; the two figures may measure different things. — [Duolingo blog: How we learn how you learn](https://blog.duolingo.com/how-we-learn-how-you-learn); [ACL paper P16-1174](https://preview.aclanthology.org/landing_page/P16-1174); [mailing-list quote](https://www.mail-archive.com/mnemosyne-proj-users@googlegroups.com/msg09645.html)
 
 ### Inferences
-- Talkly's strictly ordered units match what both the industry and the research support as a default. A guided sequence is not a weakness, because giving learners more control does not raise achievement on average.
+- Loudycat's strictly ordered units match what both the industry and the research support as a default. A guided sequence is not a weakness, because giving learners more control does not raise achievement on average.
 - The common pattern pairs one linear path with three ways out:
   - revisit any completed unit
   - test out to jump ahead
   - a daily choice between new material and review
 
-  Talkly's daily plan (due reviews first, then the next lesson or checkpoint, then the weakest skill) already covers the third. The two missing pieces are revisiting completed units and test-out jumps.
+  Loudycat's daily plan (due reviews first, then the next lesson or checkpoint, then the weakest skill) already covers the third. The two missing pieces are revisiting completed units and test-out jumps.
 - For cross-unit (spiral) review: introduce new words in blocks within a lesson, since blocking beat interleaving for word material. Mix earlier units into reviews and role-plays, and deliberately mix grammar contrasts that are easy to confuse. The research supports interleaving most for confusable categories.
-- Duolingo's practical reason for the path also applies to Talkly: a fixed sequence makes checkpoint results comparable across learners, so a small team can see which units teach well.
+- Duolingo's practical reason for the path also applies to Loudycat: a fixed sequence makes checkpoint results comparable across learners, so a small team can see which units teach well.
 
 ### Gaps
 - Duolingo has published no figures from its path A/B tests, such as retention, lessons per user or learning gains. The only public claim is "encouraging results" (May 2022).
@@ -159,7 +159,7 @@ No app publishes drop-off at gates. Learning-platform research shows that quitti
 - [Research, 2024; ASSISTments K-12 math] Students are "most likely to quit on the first problem" of mastery-based assignments. Earlier work by Botelho et al., described in this paper, called this "refusal": many students quit right after being told their first answer was wrong, and refusal was more strongly linked to low self-efficacy than to other suspected causes. Mastery there means 3 correct answers in a row. "Wheel-spinning" means reaching the 10th problem without mastering the skill. — [NSF PAR paper on stopout in mastery assignments](https://par.nsf.gov/servlets/purl/10531982); related: [Starters and Finishers (NSF PAR)](https://par.nsf.gov/biblio/10095367-starters-finishers-predicting-next-assignment-completion-from-student-behavior-during-math-problem-solving)
 
 ### Inferences
-- Talkly's unit-end spoken role-play is a harder gate than anything the major apps use, because the next unit opens only when the learner *passes* it. Speech recognition errors add the risk that a learner fails through no fault of their own. A cheap way to soften it without dropping the gate:
+- Loudycat's unit-end spoken role-play is a harder gate than anything the major apps use, because the next unit opens only when the learner *passes* it. Speech recognition errors add the risk that a learner fails through no fault of their own. A cheap way to soften it without dropping the gate:
   - unlimited retries
   - after a failure, show which role-play goals were missed and offer a one-tap targeted practice
   - score by goals met (partial credit), as Duolingo did for placement, rather than all-or-nothing per utterance
@@ -167,7 +167,7 @@ No app publishes drop-off at gates. Learning-platform research shows that quitti
 
   The exact number is a design choice; no source supports a specific value.
 - The research on quitting at the first item suggests the first moments of a checkpoint matter most. Starting with an easy opening turn, and wording the first "not quite" kindly, plausibly reduces refusal. This is extrapolated from K-12 math, not tested on language role-plays.
-- The checkpoint can also serve Duolingo's purpose: measuring which units teach well. Logging attempts, passes and quits per checkpoint is also the only way Talkly will get drop-off data, since none is public.
+- The checkpoint can also serve Duolingo's purpose: measuring which units teach well. Logging attempts, passes and quits per checkpoint is also the only way Loudycat will get drop-off data, since none is public.
 - A waiting period like Busuu's 2 weeks fits a certificate test, not a progression gate.
 
 ### Gaps
@@ -208,7 +208,7 @@ Duolingo notes that one CEFR level can span several sections. Level completion i
   Grouping and labels can come straight from the unit drafts; the exact split belongs to the course-design researcher.
 - A numeric score like Duolingo's 0–160 needs calibration to be honest. A simpler, cheaper marker is "Unit 7 of 25 · A2 band." Showing it next to the course flag works per course (see Q6).
 - When a course runs out of published units (some units are still drafts), the pattern to copy is continued review, not a dead end. Show the "coming soon" units with titles, keep a review mode that replays earlier role-plays and due reviews (like Duolingo's Daily Refresh), and offer a push "notify me when Unit X is ready." The push option fits the existing push-only reminders. If units are later added or reordered, tell learners clearly that their "finished" state changed, since the Welsh example shows this can confuse people.
-- Busuu-style tests that gate a certificate are optional extras for later. If Talkly ever issues certificates, the wording should avoid implying an official CEFR or DELE result.
+- Busuu-style tests that gate a certificate are optional extras for later. If Loudycat ever issues certificates, the wording should avoid implying an official CEFR or DELE result.
 
 ### Gaps
 - I found no official description of Duolingo's current end-of-course screen or of section names and badges. The end-of-course details come from secondary sources.
@@ -218,7 +218,7 @@ Duolingo notes that one CEFR level can span several sections. Level completion i
 ## 5. Course overview: what can learners see ahead, and how do public web pages present each course's outline?
 
 ### Takeaway
-In the app, Duolingo shows the whole path, including upcoming sections. Each unit has a guidebook, introduced in 2022 when tips moved there, and each section can be opened to show its CEFR level, vocabulary and grammar. Public pages of the big apps do **not** list units. They present CEFR levels, can-do statements or article hubs, plus a "find my level" quiz and "try a free lesson" call to action. Talkly's public /spanish page lists all 25 units with "Coming soon," which is already more transparent than competitors.
+In the app, Duolingo shows the whole path, including upcoming sections. Each unit has a guidebook, introduced in 2022 when tips moved there, and each section can be opened to show its CEFR level, vocabulary and grammar. Public pages of the big apps do **not** list units. They present CEFR levels, can-do statements or article hubs, plus a "find my level" quiz and "try a free lesson" call to action. Loudycat's public /spanish page lists all 25 units with "Coming soon," which is already more transparent than competitors.
 
 ### Cited Findings
 - [Official, 2022] Tips moved into a guidebook for each unit. Unit headers describe the new concepts with plain labels, such as "get directions" instead of "City 3." — [Duolingo blog: new learning path](https://blog.duolingo.com/new-duolingo-home-screen-design)
@@ -236,13 +236,13 @@ In the app, Duolingo shows the whole path, including upcoming sections. Each uni
 
 ### Inferences
 - In the app, the cheap pattern is a full outline grouped by section. Each unit shows its title, one-line goal and lock state, and drafts show "Coming soon." Each unit's guidebook would hold its key phrases and the role-play scenario, so learners can preview what is ahead without unlocking it.
-- On the public site, Talkly can make one template per language (/spanish, /french, later /italian, /german and others) that shows:
+- On the public site, Loudycat can make one template per language (/spanish, /french, later /italian, /german and others) that shows:
   - sections with CEFR band and can-do statements
   - unit titles with "Coming soon" badges
   - "Try a free lesson" (tied to the 2-lesson guest limit)
   - optionally "Find my level," once a real test-out exists
 
-  Unlike competitors, Talkly lists units publicly. This openness about drafts suits a growing catalog, as long as unit counts and CEFR claims are kept accurate per language.
+  Unlike competitors, Loudycat lists units publicly. This openness about drafts suits a growing catalog, as long as unit counts and CEFR claims are kept accurate per language.
 
 ### Gaps
 - Duolingo's public course pages (e.g., duolingo.com/course/es/en/Learn-Spanish) load their content with JavaScript and could not be retrieved, so how Duolingo presents a course outline publicly is unknown.
@@ -263,13 +263,13 @@ Apps keep progress and level markers per course. Duolingo shows each course's Sc
 - [Secondary, 2023 report summary] More than 32 million. Countries are ranked by the share of learners studying three or more languages: Finland is #1 and Germany moved to #2 ahead of the UK. — [CIOL summary of the 2023 report](https://www.ciol.org.uk/duolingo-2023-global-trends-language-learning); [Duolingo 2023 Language Report](https://blog.duolingo.com/2023-duolingo-language-report/)
 
 ### Inferences
-- Talkly's per-course progress and course switching already match the industry pattern. Cheap additions that follow competitors:
+- Loudycat's per-course progress and course switching already match the industry pattern. Cheap additions that follow competitors:
   - a per-course level marker beside each course flag (section, CEFR band, units done)
   - a separate test-out per course
   - a clear rule on whether the daily plan covers the active course only or merges due reviews across courses
 
   The simplest choice is active course only, with due-review counts shown on the other courses' flags. No source tests either option.
-- Tens of millions of Duolingo learners study more than one language. As Talkly adds Italian, German, Portuguese, English and Japanese, multi-course learners should be treated as a normal case. That includes deciding whether the 2-lesson guest limit applies per account or per course.
+- Tens of millions of Duolingo learners study more than one language. As Loudycat adds Italian, German, Portuguese, English and Japanese, multi-course learners should be treated as a normal case. That includes deciding whether the 2-lesson guest limit applies per account or per course.
 
 ### Gaps
 - I found no published percentage of learners taking several courses (only absolute counts), and no data on whether learning several languages helps or hurts retention or progress in any single course.

@@ -4,8 +4,9 @@ import type { Drill } from "@/lib/course/types";
 
 export const drills: Drill[] = [
   {
-    id: "th", title: "The TH sounds", short: "think, this: the tongue between the teeth", level: "Essential", check: "word",
+    id: "th", title: "The TH sounds", sign: "th", short: "think, this: the tongue between the teeth", level: "Essential", check: "word",
     tip: "English has two th sounds and neither exists in Spanish (except in Spain, where z and c are close to the first), French, Italian or Portuguese. Put the tip of your tongue lightly between your teeth and push air out. For “think” the air is quiet (no voice); for “this” your voice buzzes. Do not say “t”, “s”, “f” or “d”: “think” is not “sink”, “tink” or “fink”. German speakers often say “s” or “z”.",
+    listenFor: "Listen to the start: th is soft air between the teeth, s hisses, t is a short stop.",
     steps: ["Smile slightly and put your tongue tip between your teeth: air only, “thhh”, for “think” and “three”.", "Keep the same tongue place and add your voice, “dhhh”, for “this” and “mother”.", "Say “think” and “sink” one after the other: the tongue is out for think and behind the teeth for sink."],
     mistake: "Saying “t” or “d” (French, Italian), “s” or “z” (German), or “f” (some speakers), so “three” sounds like “tree” or “free”, and “thank you” like “sank you”.",
     items: [
@@ -19,8 +20,9 @@ export const drills: Drill[] = [
     sentences: [{ es: "I think this is the third one.", en: "I believe it is number three." }, { es: "Thank you, my mother says.", en: "My mother thanks you." }, { es: "Three thin teachers.", en: "A tongue twister." }],
   },
   {
-    id: "vowels", title: "Short and long vowels", short: "ship, sheep: a short i and a long ee", level: "Essential", check: "word",
+    id: "vowels", title: "Short and long vowels", sign: "ee", short: "ship, sheep: a short i and a long ee", level: "Essential", check: "word",
     tip: "Spanish, Italian and Portuguese have one “i”; English has two. The short “i” in “ship” is relaxed and quick, the long “ee” in “sheep” is tense and longer. The same with “full” and “fool”, “bad” and “bed”. The length matters, but the mouth shape matters too: for “ee” spread your lips, for “i” keep them loose. French and German speakers know the difference from their own “i”/“ie”, so use it.",
+    listenFor: "Listen only to the vowel in the middle: short and loose, or longer and wider.",
     steps: ["Say “ee” with a big smile and hold it: “sheep”.", "Now relax your lips and say a short “i”: “ship”.", "Say the pairs in a row: “bit, beat”, “live, leave”, “full, fool”."],
     mistake: "Using the same “ee” for both, so “ship” sounds like “sheep” (“I live here” sounds like “I leave here”), or using “ee” in “it” and “this”.",
     items: [
@@ -34,8 +36,9 @@ export const drills: Drill[] = [
     sentences: [{ es: "The ship is big.", en: "It is a large boat." }, { es: "I live in a small town.", en: "My home is in a small town." }, { es: "Please don't leave the bed.", en: "Stay in bed." }],
   },
   {
-    id: "final", title: "Final consonants", short: "bag, back: say the last sound", level: "Essential", check: "word",
+    id: "final", title: "Final consonants", sign: "-g", short: "bag, back: say the last sound", level: "Essential", check: "word",
     tip: "English words often end in a consonant that matters: “bag”, “back”, “bad”, “bat”. Spanish, Italian and Portuguese speakers tend to drop it or add a vowel (“bag-uh”), and French speakers often swallow the last sound. In English the last consonant changes the word, and a voiced ending (b, d, g) makes the vowel before it longer: “bad” is longer than “bat”.",
+    listenFor: "Listen to the end: the vowel is longer before g, b and d.",
     steps: ["Say “bag” and stop your voice at the “g”; do not add “uh”.", "Say “bat” and “bad”: the vowel is longer in “bad”.", "Say the pairs “back, bag”, “cap, cab”, “seat, seed”."],
     mistake: "Dropping the final consonant (“bed” as “be”) or adding a vowel after it (“bag-uh”, “cab-ee”), or saying “bat” and “bad” the same.",
     items: [
@@ -49,7 +52,7 @@ export const drills: Drill[] = [
     sentences: [{ es: "My bag is on the seat.", en: "It is on the chair." }, { es: "Take a cab back.", en: "Go home by taxi." }, { es: "I like my bus ride.", en: "I enjoy the bus." }],
   },
   {
-    id: "ed", title: "-ed endings", short: "worked, played, wanted: three endings", level: "Next", check: "word",
+    id: "ed", title: "-ed endings", sign: "-ed", short: "worked, played, wanted: three endings", level: "Next", check: "word",
     tip: "The past ending -ed has three sounds. After a voiceless sound (p, k, f, s, sh, ch) it is a quick “t”: “worked”, “watched”. After a voiced sound (b, g, v, l, m, n, r, vowels) it is “d”: “played”, “called”. After t or d it is a full extra syllable “id”: “wanted”, “needed”. Do not say a vowel in “worked” (it is one syllable) and do not drop the ending.",
     steps: ["Say “work” then add a quick “t”: “worked”, one syllable.", "Say “play” then add “d” with your voice: “played”.", "Say “want” then add a full “id” syllable: “wanted”, two syllables."],
     mistake: "Saying every -ed as a separate syllable (“work-ed”), or leaving it out, so “I worked” sounds like “I work”.",
@@ -64,8 +67,9 @@ export const drills: Drill[] = [
     sentences: [{ es: "I worked and then I watched a movie.", en: "First work, then a movie." }, { es: "She called and wanted to play.", en: "She phoned to play." }, { es: "We needed a taxi.", en: "A taxi was necessary." }],
   },
   {
-    id: "stress", title: "Word stress", short: "photograph, photographer: the strong syllable moves", level: "Next", check: "word",
+    id: "stress", title: "Word stress", sign: "oO", short: "photograph, photographer: the strong syllable moves", level: "Next", check: "word",
     tip: "Every English word of two or more syllables has one strong syllable: louder, longer and higher. “HO-tel”, “ho-TEL” is wrong. Spanish, Italian and Portuguese speakers often place stress on the same syllable as in their language (“ho-TEL”, “ho-spi-TAL”), and French speakers often stress the last syllable of everything. The stress can change the word: “PHOtograph” and “phoTOGrapher”.",
+    listenFor: "Listen for the strongest part: PHO-tograph, pho-TO-grapher.",
     steps: ["Say the word and tap on the strong syllable: “TAB-le”, “com-PUT-er”.", "Say the strong syllable louder and longer; make the others quick and quiet: “BA-na-na” has the strong part in the middle: “ba-NA-na”.", "Say the pair “PHO-to-graph” and “pho-TOG-ra-pher”: the strong syllable moves."],
     mistake: "Putting equal stress on every syllable (French) or the stress from your own language (“ho-TEL”, “in-for-ma-SYON”), so the word is hard to understand.",
     items: [
@@ -79,7 +83,7 @@ export const drills: Drill[] = [
     sentences: [{ es: "The hotel has a reservation for you.", en: "A room is booked." }, { es: "It's an interesting present.", en: "A gift that is not boring." }, { es: "I bought a banana and a computer.", en: "Two things bought." }],
   },
   {
-    id: "schwa", title: "The schwa", short: "a coffee, about, banana: the quiet vowel", level: "Next", check: "word",
+    id: "schwa", title: "The schwa", sign: "ə", short: "a coffee, about, banana: the quiet vowel", level: "Next", check: "word",
     tip: "The most common vowel in English is a quiet, short “uh” called the schwa. It is in the weak syllables: the “a” in “about” and “banana”, the “er” in “teacher”, “to” in “I want to go”. Spanish, Italian and Portuguese speakers give every vowel its full sound (“a-BOUT” with a clear ah, “cof-FEE” with a full ee) and this makes English sound too slow. Say the weak syllables quickly and quietly.",
     steps: ["Say “uh” very quickly, with your jaw relaxed: “a-bout”, with a weak first syllable.", "Say “teacher” and “doctor”: the last syllable is a quiet “er”.", "Say “a cup of coffee” as “uh cup uh coffee”."],
     mistake: "Giving every vowel its full sound (“a-bowt”, “ban-ah-nah”, “tea-cher” with a clear “ay”), so the stress rhythm is lost.",
@@ -94,8 +98,9 @@ export const drills: Drill[] = [
     sentences: [{ es: "I have a problem with the banana.", en: "Something is wrong with the fruit." }, { es: "A teacher is about to arrive.", en: "A teacher is coming soon." }, { es: "Another family is at the hotel.", en: "One more family is there." }],
   },
   {
-    id: "h-r", title: "H and R", short: "hot, hello, red: breathe the h, curl the r", level: "Challenge", check: "word",
+    id: "h-r", title: "H and R", sign: "h r", short: "hot, hello, red: breathe the h, curl the r", level: "Challenge", check: "word",
     tip: "The English “h” is a light breath from the throat, like a sigh: “hello”. French and Italian speakers leave it out (“ello”), and Spanish speakers make it too rough (like a “j”: “jello”). The English “r” is made with the tongue curled back or bunched, with no tap and no touching the roof of the mouth: “red”, “car”. Spanish, Italian and Portuguese speakers tap or roll it, French and German speakers say it in the throat. Say “r” with rounded lips.",
+    listenFor: "Listen to the start: h is a light breath, r is dark and round, l is clear.",
     steps: ["Breathe out gently as if you want to fog a glass, and then add the vowel: “hhh-ello”.", "Pull your tongue back and up without touching anything and round your lips: “rrr-ed”.", "Say the pairs “hair, air”, “right, light”."],
     mistake: "Dropping the h (“ello”), rolling the r (“rrred”), saying it in the throat, or mixing r and l (“light” for “right”).",
     items: [

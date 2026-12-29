@@ -9,9 +9,10 @@ import { clearDevice, getSaved, onSavedChange, replaceSaved, useCourse, type Sav
 import { COURSES } from "@/lib/course";
 import { CourseReady, onCourseChange, useCourseId } from "@/lib/courseStore";
 import { checkReminder, reportActivity, showDueBadge, turnOffReminders } from "@/lib/reminders";
+import { usePlan } from "@/lib/premium";
 import { unitAudio } from "@/lib/speak";
 
-const OWNER_KEY = "talkly-progress-owner";
+const OWNER_KEY = "loudycat-progress-owner";
 
 /*
  * Keeps this device's progress and the signed-in account in step.
@@ -31,6 +32,7 @@ export function AppServices() {
   /** The running learner-data sync and whose it is (outlives effect re-runs for the same account). */
   const learner = useRef<{ uid: string; off: () => void } | null>(null);
   useAutoReview();
+  usePlan(); // keeps the plan known for the voices and listening (plan.ts)
 
   useEffect(() => {
     if (pending) return;
@@ -131,7 +133,7 @@ function useReminderUpkeep() {
   useEffect(() => { showDueBadge(due); }, [due]);
 }
 
-const SAVED_KEY = "talkly-offline-saved";
+const SAVED_KEY = "loudycat-offline-saved";
 /** Pages that should open without a connection. */
 const OFFLINE_PAGES = ["/course", "/lesson", "/review", "/checkpoint", "/progress", ...new Set(COURSES.flatMap((c) => c.units.map((u) => `/guide/${u.id}`)))];
 

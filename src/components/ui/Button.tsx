@@ -5,7 +5,7 @@ export type ButtonVariant = "primary" | "secondary" | "soft" | "ghost" | "danger
 export type ButtonSize = "md" | "lg" | "xl";
 
 /*
- * Voquilo Play buttons: chunky keys. A solid ledge sits under every button and
+ * Loudycat Play buttons: chunky keys. A solid ledge sits under every button and
  * it sinks when pressed. One primary per area.
  */
 const base =

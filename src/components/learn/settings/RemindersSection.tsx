@@ -18,8 +18,8 @@ function ReminderRows({ signedIn }: { signedIn: boolean }) {
 
   if (state.status === "unknown") return <p className="text-ink-muted">Loading…</p>;
   const cannot: Partial<Record<ReminderState["status"], { hint: string; action: ReactNode }>> = {
-    install: { hint: "On iPhone and iPad, reminders work once Voquilo is on your Home Screen.", action: <Link href="/install" className={buttonClasses("secondary", "lg")}>Show me how</Link> },
-    blocked: { hint: "Notifications are blocked for Voquilo. Allow them in your browser’s site settings, then come back here.", action: <span className="text-ink-muted">Blocked</span> },
+    install: { hint: "On iPhone and iPad, reminders work once Loudycat is on your Home Screen.", action: <Link href="/install" className={buttonClasses("secondary", "lg")}>Show me how</Link> },
+    blocked: { hint: "Notifications are blocked for Loudycat. Allow them in your browser’s site settings, then come back here.", action: <span className="text-ink-muted">Blocked</span> },
     unsupported: { hint: "This browser can’t show reminders. Chrome, Edge, Firefox and Safari can.", action: <span className="text-ink-muted">Not available</span> },
     unavailable: { hint: "Reminders aren’t set up on this server yet.", action: <span className="text-ink-muted">Not available</span> },
   };

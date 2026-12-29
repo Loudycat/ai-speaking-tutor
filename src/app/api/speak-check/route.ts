@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   if (instant) return Response.json(instant);
 
   const gate = await aiGate();
-  if (!gate.ok) return Response.json(fallbackVerdict(task)); // out of AI for today: the old rules still work
+  if (!gate.ok) return Response.json(fallbackVerdict(task)); // not on Premium, or out of AI for today: the old rules still work
 
   try {
     const { meta } = getCourse(typeof b.course === "string" ? b.course : null);

@@ -15,6 +15,8 @@ export type CourseMeta = {
   id: CourseId;
   /** "Spanish" */
   language: string;
+  /** What people call it, and search for, when `language` is a label: "Brazilian Portuguese" for "Portuguese (Brazil)". */
+  fullName?: string;
   /** The language's own name: "Español" */
   ownName: string;
   /** Who the course is for: "English" (speakers). */
@@ -77,7 +79,8 @@ export type Pair = [es: string, en: string];
 /**
  * One practice exercise. `ref` lists the phrases it tests, so a mistake can
  * send exactly those phrases back to tomorrow's review. `fresh` marks the
- * first exercise on a phrase no earlier lesson has taught.
+ * first exercise on a phrase no earlier lesson has taught. `word` marks an
+ * exercise on single words instead of phrases.
  */
 export type Ex = (
   /** Read the phrase, choose the English. */
@@ -91,7 +94,9 @@ export type Ex = (
   | { t: "listen"; audio: string; options: string[]; answer: string }
   /** `pairs` line up with `ref`; `right` is the order of the English column. */
   | { t: "match"; pairs: Pair[]; right: string[] }
-) & { ref: string[]; fresh?: boolean };
+  /** Say the phrase out loud. `recall`: only the English is shown, so it has to be remembered. */
+  | { t: "say"; es: string; en: string; recall: boolean }
+) & { ref: string[]; fresh?: boolean; word?: boolean };
 
 /**
  * "Answer the tutor": Maya asks a real question and the learner answers in
@@ -114,13 +119,20 @@ export type Ask = {
   own?: "name";
 };
 
-/** One lesson as written: six phrases, the one to say out loud and a tip for it. */
-export type LessonDef = { speak: Phrase; tip: string; phrases: Phrase[] };
+/**
+ * One lesson as written: six phrases, the one to say out loud and a tip for it.
+ * `words`: every word in the phrases that no earlier lesson's list has taught,
+ * lowercase, in the order they come up. The practice then teaches each one just
+ * before the first phrase that needs it. Without it, practice starts from phrases.
+ */
+export type LessonDef = { speak: Phrase; tip: string; phrases: Phrase[]; words?: Phrase[] };
 
 export type LessonContent = {
   warmUp: Phrase[];
   phrases: Phrase[];
-  /** Every phrase met so far, this lesson's first. Wrong answers can come from any of them. */
+  /** The single words this lesson teaches, if it has a list. */
+  words: Phrase[];
+  /** Every phrase met so far, this lesson's first, then its words. Wrong answers can come from any of them. */
   known: Phrase[];
   speak: Phrase;
   speakTip: string;
@@ -158,7 +170,8 @@ export type Guide = { intro: string; notes: GuideNote[]; sounds: GuideSound[]; r
 /** The four recorded voices (one per tutor character). */
 export type Voice = "maya" | "pip" | "sunny" | "momo";
 export type StoryLine = { who: string; es: string; en: string };
-export type Question = { q: string; options: string[]; answer: number };
+/** `answer` is the right option, counted from 0. `line` is the line that settles it, counted from 1: the learner sees it again after a wrong answer. */
+export type Question = { q: string; options: string[]; answer: number; line: number };
 export type Story = { id: string; unit: number; level: 1 | 2; minutes: number; title: string; intro: string; hero: string; lines: StoryLine[]; questions: Question[] };
 export type PictureWord = { es: string; en: string; picture: string };
 
@@ -168,12 +181,16 @@ export type Word = { es: string; en: string };
 export type Drill = {
   id: string;
   title: string;
-  /** One line for the sound map. */
+  /** The letters of the sound, shown big: "rr". At most five characters. */
+  sign: string;
+  /** One line for the list of sounds. */
   short: string;
   /** Plain-English tip, written for an English speaker. */
   tip: string;
   /** How to make the sound, step by step. */
   steps: string[];
+  /** For a sound with twin words (pero, perro): what tells them apart to the ear. */
+  listenFor?: string;
   /** What English speakers usually do instead. */
   mistake: string;
   /** Essential sounds come first; the rest sharpen your accent. */
@@ -191,9 +208,11 @@ export type PhraseEntry = { es: string; en: string; note?: string };
 export type Category = { id: string; title: string; phrases: PhraseEntry[] };
 
 export type Goal = { id: string; label: string };
+/** Something a learner can say in a role-play, and the goal it reaches. One that ends in "…" is for them to finish. */
+export type Starter = { es: string; en: string; goal?: string };
 /** A line of the example chat shown before free talk opens: the partner or the learner. */
 export type TasteLine = { who: "partner" | "you"; es: string; en?: string };
-export type Scenario = { id: string; title: string; blurb: string; icon: "plane" | "coffee" | "key" | "briefcase" | "chat" | "target"; tint: string; role: string; setting: string; goals: Goal[]; starters: string[] };
+export type Scenario = { id: string; title: string; blurb: string; icon: "plane" | "coffee" | "key" | "briefcase" | "chat" | "target"; tint: string; role: string; setting: string; goals: Goal[]; /** Phrases to hear before the talk, and to try when stuck. */ starters: Starter[] };
 
 /* ---------- A whole course ---------- */
 

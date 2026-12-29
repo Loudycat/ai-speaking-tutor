@@ -1,16 +1,16 @@
-# Voquilo
+# Loudycat
 
-Voquilo, an AI speaking tutor. **V1** teaches Spanish to English speakers,
+Loudycat, an AI speaking tutor. **V1** teaches Spanish to English speakers,
 level A1: three units of 4–5 lessons, each unit ending in a spoken
 checkpoint. Mobile-first, responsive on desktop, installable as a PWA.
 
 What's real in V1: lessons that teach six phrases purely through practice,
 from easy to hard (choose, listen, match, fill the gap, tap
-what you hear, write the sentence), bring the
+what you hear, write the sentence) with four short spoken turns in between, bring the
 missed ones back at the end, then have the learner say the last sentence out
-loud; speech recognition with the browser's own recogniser, spaced review
+loud; speech recognition with the browser's own recogniser or Gemini, spaced review
 (missed phrases come back tomorrow, known ones later), streak and daily goal,
-an English → Spanish translator, accounts, guest limits (2 lessons) and the
+an English → Spanish translator, accounts, one free lesson (the rest needs Premium) and the
 install prompt. Screens outside V1 (`/conversation`, `/paywall`, `/report`,
 `/welcome`, `/level-test`) are still mock data.
 
@@ -45,16 +45,27 @@ for the live site (where `BETTER_AUTH_URL` must be the live address). Google
 won't redirect to a phone's network address (`192.168.x.x`), so test Google
 sign-in on `localhost` or the live site.
 
-Speech recognition works best in Chrome and Edge, and needs an internet
-connection there. Where the browser can't listen (Firefox), lessons let you
-skip the speaking step and checkpoints let you type answers.
+**Password reset:** "Forgot password?" emails a link through Resend. Set
+`RESEND_API_KEY`, and `EMAIL_FROM` with a domain you have verified in Resend
+(without one, Resend only delivers to your own address). With no key,
+development prints the link in the terminal and the live site says reset isn't
+available yet.
 
-**Our own speech server (optional):** [`speech-server/`](speech-server/README.md)
-runs open speech models on a small VPS, so learners can speak as much as they
-like for a fixed monthly price. With it, recorded answers are written down
-there (Gemini is the backup), and lines without a recording are spoken there
-(the browser's voice is the backup). Set `SPEECH_SERVER_URL` and
-`SPEECH_SERVER_KEY`, then run `npm run speech:check`.
+**Free learners cost nothing to serve:** they get one lesson, reviews and the phrasebook. Every
+paid route goes through `aiGate` (`src/lib/usage.ts`), which refuses anyone
+without Premium. To test Premium, give your account Premium in the admin
+console. Free learners hear recordings and the browser's voice, and speak only
+in Chrome and Edge (not on iPhone or iPad).
+
+**Speech** (for Premium) runs on Gemini and needs `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and an
+internet connection. In Chrome and Edge the browser's own recogniser listens;
+elsewhere Gemini writes down what learners say (`/api/transcribe`). Gemini also
+speaks lines that have no recording, in the characters' voices (`/api/speak`).
+Each is the other's backup for listening, except on iPhones and iPads, where only
+Gemini listens. The browser's voice is the backup for speaking. Gemini's
+listening and speaking each have a daily allowance per learner, three times the
+AI limit, and count towards the daily AI budget. Where nothing can listen, lessons let you skip the speaking
+step and checkpoints let you type answers.
 
 Other scripts:
 
@@ -72,10 +83,16 @@ allow Node through the firewall the first time it asks.
 to any URL, e.g. `/course?theme=dark&lang=pt`. It applies to that
 visit only and doesn't change your saved choice.
 
-## The app: Voquilo
+**Search engines and shared links:** [`src/lib/site.ts`](src/lib/site.ts) lists
+the pages meant to be found (they go in the sitemap); every other page is an app
+screen, kept out of results in `next.config.ts`. A new page must go in one of the
+two, or `tests/site.test.ts` fails. Set `NEXT_PUBLIC_APP_URL` to the live address
+(on Vercel it defaults to the project's own domain).
 
-The app is called **Voquilo**. The design system is
-**ENQOR**: Instrument Sans (400 and 500 only), a warm off-white page, one blue
+## The app: Loudycat
+
+The app is called **Loudycat**. The design system
+started as: Instrument Sans (400 and 500 only), a warm off-white page, one blue
 for actions, 1px borders instead of shadows, pill buttons with a glassy top
 edge, and a halftone dot texture. Mascots (Maya, Pip, Sunny, Momo) and the icon
 tiles are drawn in code as 3D clay objects (`buddy/`, `ui/ClayIcon.tsx`).
@@ -93,6 +110,7 @@ the end of each unit, spaced-repetition review). Everything is mock data.
 | Onboarding | `/onboarding` | Language, goal, level, placement, mic check, daily habit, install |
 | Course | `/course` | The lesson path, stats panels, daily goals |
 | Lesson | `/lesson` | Warm-up, practise (10–15 exercises that also teach the new phrases, missed ones again at the end), speak, wrap-up |
+| Free talk | `/free-talk` | Live AI conversation (Premium), and one free role-play that runs from a checkpoint's script (`src/lib/rehearsal.ts`), so it needs no AI model |
 | Checkpoint | `/checkpoint` | Role-play with the waiter, tasks, three outcomes, report |
 | Review | `/review` | Daily spaced repetition |
 | Progress | `/progress` | Minutes, pronunciation trend, can-do goals, certificate |
@@ -100,8 +118,7 @@ the end of each unit, spaced-repetition review). Everything is mock data.
 | Settings | `/settings` | Account, learning, speaking, theme, language, privacy |
 | Earlier screens | `/conversation`, `/report`, `/paywall`, `/welcome`, `/level-test`, `/install`, `/open-in-browser` | The first-pass flow |
 
-Audio buttons use the browser's own Spanish voice; the mic and scoring are
-simulated. The new screens are English-only for now.
+In the earlier screens the mic and scoring are simulated. The new screens are English-only for now.
 
 ## Where things live
 

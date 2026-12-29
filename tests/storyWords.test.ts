@@ -1,9 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COURSES } from "../src/lib/course";
-
-/** A word as the story screen shows it for tapping: without ¿ ? ¡ ! , . and in lower case. */
-const bare = (w: string) => w.replace(/[¿?¡!,.]/g, "").toLowerCase();
+import { bareWord as bare, stepsOf } from "../src/lib/storySteps";
 
 for (const { meta, stories, glossary } of COURSES) {
   test(`${meta.language}: every word in a story has a meaning to show when it is tapped`, () => {
@@ -27,6 +25,17 @@ for (const { meta, stories, glossary } of COURSES) {
         assert.equal(q.options.length, 3, `story ${s.id}: “${q.q}” needs 3 options`);
         assert.ok(q.answer >= 0 && q.answer < q.options.length, `story ${s.id}: “${q.q}” points at a missing option`);
       }
+    }
+  });
+
+  test(`${meta.language}: the player tells the whole story first, then asks every question once, in the story's order`, () => {
+    for (const s of stories) {
+      const steps = stepsOf(s);
+      assert.deepEqual(steps.flatMap((x) => (x.k === "line" ? [x.i] : [])), s.lines.map((_, i) => i), `story ${s.id}: lines`);
+      assert.deepEqual(steps.flatMap((x) => (x.k === "ask" ? [x.q] : [])).sort(), s.questions.map((_, i) => i), `story ${s.id}: a question has a line number that isn't in the story`);
+      const asked = steps.slice(s.lines.length).map((x) => (x.k === "ask" ? s.questions[x.q].line : assert.fail(`story ${s.id}: a line comes after a question`)));
+      assert.deepEqual(asked, [...asked].sort((a, b) => a - b), `story ${s.id}: questions out of order`);
+      for (const n of asked) assert.ok(Number.isInteger(n) && n >= 1 && n <= s.lines.length, `story ${s.id}: line ${n} isn't in the story`);
     }
   });
 }

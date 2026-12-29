@@ -1,5 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { soundsSame } from "../src/lib/speechMatch";
+
+test("two spellings that sound the same are not a speaking mistake, a wrong word or ending is", () => {
+  for (const [a, b, lang] of [["otel", "hotel", "es"], ["Voy al hotel", "voy al hotel.", "es"], ["tu", "tú", "es"], ["l'eau tel", "l'hôtel", "fr"], ["o", "ho", "it"], ["ola", "olá", "pt-br"]]) assert.ok(soundsSame(a, b, lang), `${a} / ${b}`);
+  for (const [a, b, lang] of [["un table", "une table", "fr"], ["yo soy feliz", "estoy feliz", "es"], ["voy a hotel", "voy al hotel", "es"], ["i have reservation", "I have a reservation", "en"], ["je habite", "j'habite", "fr"], ["noce", "noche", "es"]]) assert.ok(!soundsSame(a, b, lang), `${a} / ${b}`);
+});
 import { scoreSpeech } from "../src/lib/speechMatch";
 import { instantVerdict } from "../src/lib/engine/speakCheck";
 

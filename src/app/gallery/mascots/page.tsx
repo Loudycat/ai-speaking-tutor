@@ -4,8 +4,8 @@ import { Buddy, type BuddyKind, type BuddyLook, type BuddyMood, type BuddyProp }
 export const metadata: Metadata = { title: "Mascot styles" };
 
 const looks: { look: BuddyLook; n: number; name: string; note: string }[] = [
-  { look: "clay", n: 4, name: "3D clay", note: "Soft modelled volume, rim light, glossy eyes, ENQOR colours." },
-  { look: "duotone", n: 1, name: "Duotone line", note: "Soft tint + clean outline, like the ENQOR icons." },
+  { look: "clay", n: 4, name: "3D clay", note: "Soft modelled volume, rim light, glossy eyes, our colours." },
+  { look: "duotone", n: 1, name: "Duotone line", note: "Soft tint + clean outline, like our icons." },
   { look: "halftone", n: 2, name: "Flat + halftone", note: "Flat colour, halftone dots instead of gloss. (Recommended)" },
   { look: "tile", n: 3, name: "Tile badge", note: "Small line character inside a round category tile." },
 ];
@@ -17,12 +17,12 @@ const cast: { kind: BuddyKind; mood: BuddyMood; prop?: BuddyProp; pose?: "wave" 
   { kind: "momo", mood: "smile", prop: "coffee" },
 ];
 
-/** Side-by-side comparison of the three ENQOR mascot styles, with the current glossy look for reference. */
+/** Side-by-side comparison of the three mascot styles, with the current glossy look for reference. */
 export default function MascotStylesPage() {
   return (
     <main className="mx-auto max-w-page px-5 py-10 md:px-10">
       <h1 className="text-[32px] leading-[1.1] tracking-[-0.02em]">Mascot styles</h1>
-      <p className="mt-2 text-ink-muted">Same characters in ENQOR colours. 3D clay first.</p>
+      <p className="mt-2 text-ink-muted">Same characters in our colours. 3D clay first.</p>
 
       {looks.map((l) => (
         <section key={l.look} className="mt-8 rounded-card border border-line bg-surface">

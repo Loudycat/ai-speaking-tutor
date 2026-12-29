@@ -1,5 +1,5 @@
 /*
- * Voquilo's service worker: keeps the app and the course recordings on the
+ * Loudycat's service worker: keeps the app and the course recordings on the
  * device, so lessons, review and the guidebooks work offline.
  *
  * - Pages: from the network if it answers within a few seconds, otherwise
@@ -20,9 +20,9 @@
  * saved copies, so `next dev` always serves fresh code.
  */
 
-const PAGES = "talkly-pages-v1";
-const FILES = "talkly-files-v1";
-const AUDIO = "talkly-audio-v1";
+const PAGES = "loudycat-pages-v1";
+const FILES = "loudycat-files-v1";
+const AUDIO = "loudycat-audio-v1";
 const CURRENT = [PAGES, FILES, AUDIO];
 const MAX_FILES = 400;
 const PAGE_WAIT_MS = 4000;
@@ -34,11 +34,27 @@ self.addEventListener("install", () => self.skipWaiting());
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter((name) => name.startsWith("talkly-") && (!CACHING || !CURRENT.includes(name)));
+    if (CACHING) await moveOldSaves();
+    const old = (await caches.keys()).filter((name) => /^(loudycat|talkly)-/.test(name) && (!CACHING || !CURRENT.includes(name)));
     await Promise.all(old.map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
 });
+
+/** The app had another name at first. What was saved under it moves over, so lessons kept for offline stay kept. */
+async function moveOldSaves() {
+  for (const name of CURRENT) {
+    const before = name.replace("loudycat-", "talkly-");
+    if (!(await caches.has(before))) continue;
+    try {
+      const from = await caches.open(before), to = await caches.open(name);
+      for (const req of await from.keys()) {
+        const saved = await from.match(req);
+        if (saved && !(await to.match(req))) await to.put(req, saved);
+      }
+    } catch { /* no room: the app saves them again as they are used */ }
+  }
+}
 
 if (CACHING) {
   self.addEventListener("fetch", (event) => {
@@ -74,7 +90,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(Promise.all([
     self.registration.showNotification(text(data.title, "Time for Spanish!"), {
       body: text(data.body, "Your next lesson is ready."),
-      icon: "/icons/icon.svg",
+      icon: "/icons/icon-192.png",
       tag: "daily-reminder", // a newer reminder replaces an unread one
       data: { url },
     }),
@@ -86,7 +102,7 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const target = new URL((event.notification.data && event.notification.data.url) || "/course", self.location.origin).href;
   event.waitUntil((async () => {
-    // If Voquilo is already open, bring it forward as it is (it may be mid-lesson); otherwise open the page the reminder is about.
+    // If Loudycat is already open, bring it forward as it is (it may be mid-lesson); otherwise open the page the reminder is about.
     const open = (await self.clients.matchAll({ type: "window", includeUncontrolled: true }))
       .find((client) => new URL(client.url).origin === self.location.origin);
     if (open) await open.focus();
@@ -146,7 +162,7 @@ async function page(req, url) {
 }
 
 function offlinePage() {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Voquilo</title>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline · Loudycat</title>
 <style>body{margin:0;min-height:100dvh;display:grid;place-items:center;font:18px/1.5 system-ui,sans-serif;background:#fff;color:#1f1d2b;padding:24px}main{max-width:26rem;text-align:center}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:14px;background:#6a3fd8;color:#fff;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#17151f;color:#f2f0f8}}</style></head>
 <body><main><h1>You’re offline</h1><p>This page isn’t saved on this device yet. Your lessons, review and guidebooks are.</p><a href="/course">Go to my lessons</a></main></body></html>`;
   return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });

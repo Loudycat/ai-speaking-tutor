@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 
 /* Light memory: a few short facts the learner volunteered ("has a dog named Luna").
  * Kept on this device only, capped, and fully visible and deletable in Settings. */
-const KEY = "talkly-memory-v1";
+const KEY = "loudycat-memory-v1";
 const MAX = 12;
 const EMPTY: string[] = [];
 let cache: string[] | null = null;

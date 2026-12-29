@@ -53,12 +53,10 @@ export function SettingsForm(p: Props) {
       {!p.tableOk && <p className="mb-3 rounded-xl bg-warning-soft px-4 py-2.5 text-sm">The settings table is missing, so these show .env and defaults and can’t be saved yet. Run db/settings.sql.</p>}
       <div className="grid gap-x-8 xl:grid-cols-2">
         <div>
-          <h3 className="mt-2 font-bold">Daily AI limits (calls a day)</h3>
-          <Field k="aiLimitGuest" label="Guest" hint="Not signed in, counted per IP." p={p}>{num("aiLimitGuest", "1")}</Field>
-          <Field k="aiLimitFree" label="Free account" p={p}>{num("aiLimitFree", "1")}</Field>
-          <Field k="aiLimitPremium" label="Premium" hint="0 turns AI off for a tier." p={p}>{num("aiLimitPremium", "1")}</Field>
+          <h3 className="mt-2 font-bold">Daily AI limit (calls a day)</h3>
+          <Field k="aiLimitPremium" label="Premium" hint="Guests and free accounts get no AI. 0 turns it off for Premium too." p={p}>{num("aiLimitPremium", "1")}</Field>
           <h3 className="mt-5 font-bold">Features</h3>
-          <Field k="freeTalkOpen" label="Free talk for everyone" hint="On lets every signed-in learner use it (testing); off is Premium only." p={p}>
+          <Field k="freeTalkOpen" label="Free talk for everyone" hint="On lets every signed-in learner use it, and you pay for their AI (testing only). Off is Premium only." p={p}>
             {pick("freeTalkOpen", [["on", "On"], ["off", "Off"]])}
           </Field>
         </div>

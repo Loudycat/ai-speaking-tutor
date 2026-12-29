@@ -13,7 +13,7 @@ export type AccountUser = { id: string; name: string; email: string };
  * use it until the server can answer again. A real sign-out (the server says
  * there is no session) forgets it.
  */
-const KEY = "talkly-last-account";
+const KEY = "loudycat-last-account";
 let last: { raw: string | null; user: AccountUser | null } = { raw: null, user: null };
 
 function remembered(): AccountUser | null {

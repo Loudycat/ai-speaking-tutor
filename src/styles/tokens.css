@@ -1,5 +1,5 @@
 /*
- * DESIGN TOKENS: Voquilo Play (2026-12-10). A learning app, not a dashboard:
+ * DESIGN TOKENS: Loudycat Play (2026-12-10). A learning app, not a dashboard:
  * big rounded type (Baloo 2 throughout), a warm cream page, navy ink, one bright
  * blue for actions, chunky 2px outlines with a "ledge" under every card and
  * button, and bold colour for each unit.
@@ -9,7 +9,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* ENQOR: warm off-white page, black-ish ink, one blue for actions. */
+  /* Warm off-white page, black-ish ink, one blue for actions. */
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-2: #f5f3fb;     /* paper: tracks, hover, chips, footers */
@@ -42,10 +42,10 @@
   --color-focus: #5230d2;
 
   --color-accent-ink: #5230d2;
-  --color-nav-on: #2f6fe4;        /* sidebar selected item: border */
-  --color-on-nav-on: #ffffff;     /* sidebar selected item: text on the solid fill */
-  --color-nav-on-soft: #e3edff;   /* sidebar selected item: fill */
-  --color-nav-on-ink: #1b4fb8;    /* sidebar selected item: text */
+  --color-side: #6a3fd8;         /* sidebar: the panel */
+  --color-side-deep: #4a24a6;    /* sidebar: hover, the learner's card, the selected item's ledge */
+  --color-side-line: #8560e6;    /* sidebar: divider */
+  --color-side-glow: #8a63ea;    /* sidebar: light in the bottom corner */
   --color-bubble-learner: #efe9ff;
   --color-meter: #5230d2;
   --color-glow: transparent;
@@ -54,7 +54,7 @@
   --color-dock: #ffffff;
   --color-on-dock: #23193f;
 
-  /* Category tints (ENQOR): peach=enquiry, mint=visit, butter=quote, lilac=auto */
+  /* Category tints: peach=enquiry, mint=visit, butter=quote, lilac=auto */
   --color-pastel-peach: #fbeedd;
   --color-pastel-peach-2: #f9e2d2;
   --color-pastel-mint: #d9f1ef;
@@ -65,6 +65,11 @@
   --color-pastel-lilac-2: #e6dcfa;
   --color-hero-from: #f0eaff;
   --color-hero-to: #e0d5ff;
+
+  /* The blue sunshine behind a finished lesson (sun-rays) */
+  --ray: #b5dcff;
+  --ray-gap: #e4f3ff;
+  --ray-glow: #5fb4ff;
 
   --shadow-color: 106 61 240;
 
@@ -83,11 +88,11 @@
   --glass-border: var(--color-line);
   --glass-highlight: transparent;
 
-  --font-sans: var(--font-display-face), ui-sans-serif, system-ui, sans-serif; /* one playful face everywhere */
-  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif; /* one playful face everywhere */
+  --font-display: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale (ENQOR): body 15/24, page title 32, big numbers up to 34. */
+  /* Type scale: body 15/24, page title 32, big numbers up to 34. */
   --text-xs: 0.8125rem;     --leading-xs: 1.15rem;
   --text-sm: 0.9375rem;   --leading-sm: 1.4rem;
   --text-md: 1.0625rem;   --leading-md: 1.6rem;
@@ -136,6 +141,12 @@
   --shadow-glow: 0 6px 0 #4a24a6;
   --shadow-glass: 0 0 0 1px var(--color-line);
   --grain-opacity: 0;
+
+  /* Room for the notch and the home indicator, in the installed app. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 /* Reduced motion: collapse all durations so every transition is instant. */
@@ -171,10 +182,10 @@
   --color-on-accent: #ffffff;
   --color-accent-soft: #352a66;
   --color-accent-ink: #c9b9ff;
-  --color-nav-on: #5b9bff;
-  --color-on-nav-on: #0b1a38;
-  --color-nav-on-soft: #1c2f57;
-  --color-nav-on-ink: #b8d2ff;
+  --color-side: #40278c;
+  --color-side-deep: #2b1866;
+  --color-side-line: #6447b8;
+  --color-side-glow: #5535ad;
   --color-focus: #c9b9ff;
   --color-meter: #c9b9ff;
   --color-companion: #7c4dff;
@@ -202,6 +213,10 @@
   --color-pastel-lilac-2: #433a72;
   --color-hero-from: #352a66;
   --color-hero-to: #1e2a5c;
+
+  --ray: #1c4274;
+  --ray-gap: #16294a;
+  --ray-glow: #2f7fd0;
 
   --shadow-color: 0 0 0;
   --tint-blue: #352a66;

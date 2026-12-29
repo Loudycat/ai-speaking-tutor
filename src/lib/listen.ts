@@ -1,39 +1,32 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { canRecord, startRecording, type Recorder, type Recording } from "@/lib/record";
+import { canRecord, MAX_UNTIL_STOPPED_MS, startRecording, type Recorder, type Recording } from "@/lib/record";
+import { listenUntilStopped, type ContinuousRecognizer } from "@/lib/listenUntilStopped";
 import { getCourse } from "@/lib/course";
 import { useCourseId } from "@/lib/courseStore";
+import { onIOS } from "@/lib/onIOS";
+import { isPremium, onPlanChange } from "@/lib/plan";
 
 /*
  * Hearing what the learner says, in one of two ways:
- * - "browser": the browser's own recogniser (Web Speech API). Free and quick;
- *   Chrome, Edge, Safari and Firefox 160+ have one.
- * - "server": we record the answer and our server writes down exactly what was
- *   said, with our own speech server or Gemini (see /api/transcribe). Used in
- *   the installed iPhone app, where the browser's recogniser has been reported
- *   missing; in browsers without a recogniser; and on a device where the
- *   recogniser failed.
+ * - "browser": the browser's own recogniser (Web Speech API). Free and quick.
+ *   Goes first in the browsers in GOOD_BROWSERS. Elsewhere it is only the
+ *   backup, for a while after Gemini fails or the learner has used today's
+ *   speaking checks.
+ * - "server": we record the answer and our server has Gemini write down
+ *   exactly what was said (see /api/transcribe). Goes first in every other
+ *   browser, and takes over for good on a device where the browser's
+ *   recogniser has failed.
+ * On iPhones and iPads it is always Gemini, with no backup: the recogniser
+ * there is unreliable, in Safari, other browsers and the installed app alike.
+ * Gemini costs money, so only Premium learners get it. Free learners speak in
+ * GOOD_BROWSERS; anywhere else the app leaves the speaking out.
  * Either way we learn which words were heard, not how well they were
  * pronounced.
  */
 
-type Alt = { transcript: string; confidence: number };
-type RecEvent = { results: ArrayLike<ArrayLike<Alt> & { isFinal: boolean }> };
-type RecError = { error: string };
-type Recognizer = {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  continuous: boolean;
-  onresult: ((e: RecEvent) => void) | null;
-  onerror: ((e: RecError) => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-};
-type RecCtor = new () => Recognizer;
+type RecCtor = new () => ContinuousRecognizer;
 
 function ctor(): RecCtor | null {
   if (typeof window === "undefined") return null;
@@ -45,8 +38,8 @@ function ctor(): RecCtor | null {
 
 export type SpeechEngine = "browser" | "server";
 
-/** Set on this device after the browser's recogniser fails, or from the dev menu for testing. */
-const ENGINE_KEY = "talkly-speech-engine";
+/** Set on this device after the browser's recogniser fails (then it is never the backup), or from the dev menu for testing. */
+const ENGINE_KEY = "loudycat-speech-engine";
 const engineListeners = new Set<() => void>();
 
 function chosen(): SpeechEngine | null {
@@ -59,29 +52,51 @@ export function setSpeechEngine(engine: SpeechEngine | null) {
   engineListeners.forEach((l) => l());
 }
 
-/** An iPhone or iPad running the app from its Home Screen. */
-function installedOnIOS() {
-  const n = navigator as Navigator & { standalone?: boolean };
-  const ios = /iphone|ipad|ipod/i.test(n.userAgent) || (/macintosh/i.test(n.userAgent) && n.maxTouchPoints > 1);
-  return ios && (n.standalone === true || !!window.matchMedia?.("(display-mode: standalone)").matches);
+/** While Gemini can't listen, the browser's recogniser does, until this time. */
+let geminiRestsUntil = 0;
+const REST_MS = { limit: 60 * 60_000, unavailable: 5 * 60_000 };
+
+/** The browser's recogniser is there and not known to fail on this device. */
+const browserWorks = () => ctor() !== null && chosen() !== "server" && !onIOS();
+
+/** After Gemini couldn't listen: use the browser's recogniser for a while. False if this device has no such backup. */
+function restGemini(why: keyof typeof REST_MS) {
+  if (!browserWorks()) return false;
+  geminiRestsUntil = Date.now() + REST_MS[why];
+  engineListeners.forEach((l) => l());
+  return true;
+}
+
+/**
+ * Browsers whose own recogniser goes first, by the name they give themselves.
+ * Add one only after trying it with learners' speech. Others built on Chrome
+ * (Brave, Opera, app web views) have their own names, so they aren't matched:
+ * they often have the recogniser but not the service behind it. Safari, Firefox
+ * and everything on an iPhone give no such name.
+ */
+const GOOD_BROWSERS = ["Google Chrome", "Microsoft Edge"];
+function goodBrowser() {
+  const brands = (navigator as Navigator & { userAgentData?: { brands?: { brand: string }[] } }).userAgentData?.brands;
+  return !!brands?.some((b) => GOOD_BROWSERS.includes(b.brand));
 }
 
 /** How this device listens, or null if it can't. */
 export function speechEngine(): SpeechEngine | null {
   if (typeof window === "undefined") return null;
-  const browser = ctor() !== null;
-  const server = canRecord();
-  const want = chosen() ?? (installedOnIOS() ? "server" : "browser");
-  if (want === "server" && server) return "server";
-  if (browser) return "browser";
-  return server ? "server" : null;
+  if (!isPremium()) return ctor() && ((goodBrowser() && !onIOS()) || chosen() === "browser") ? "browser" : null;
+  const resting = Date.now() < geminiRestsUntil;
+  const browserFirst = chosen() === "browser" || (browserWorks() && (goodBrowser() || resting));
+  if (canRecord() && !(browserFirst && ctor())) return "server";
+  if (ctor() && (!onIOS() || chosen() === "browser")) return "browser"; // on an iPhone only if picked in the dev menu
+  return canRecord() ? "server" : null;
 }
 
 function subscribeEngine(cb: () => void) {
   engineListeners.add(cb);
   const onStorage = (e: StorageEvent) => { if (e.key === ENGINE_KEY) cb(); };
   window.addEventListener("storage", onStorage);
-  return () => { engineListeners.delete(cb); window.removeEventListener("storage", onStorage); };
+  const offPlan = onPlanChange(cb);
+  return () => { offPlan(); engineListeners.delete(cb); window.removeEventListener("storage", onStorage); };
 }
 
 /** True when this device can hear the learner one way or another (false while server rendering). */
@@ -111,11 +126,11 @@ const brokenService = (e: string) =>
   e === "service-not-allowed" || e === "language-not-supported" || (e === "network" && navigator.onLine);
 
 export const listenMessage: Record<Reason, string> = {
-  unsupported: "This browser can’t use the microphone.",
+  unsupported: "Speaking checks aren’t available in this browser.",
   blocked: "The microphone is blocked. Allow it in your browser’s site settings, then try again.",
   silence: "I didn’t hear anything. Tap the mic and speak a little louder.",
   network: typeof navigator !== "undefined" && "brave" in navigator
-    ? "Brave blocks the speech service this app uses. Open Voquilo in Chrome or Edge to practise speaking."
+    ? "Brave blocks the speech service this app uses. Open Loudycat in Chrome or Edge to practise speaking."
     : "Checking your speech needs an internet connection. Check it and try again.",
   retry: "Let’s try that once more. Tap the mic and say it again.",
   unavailable: "Speech checking isn’t available right now. Try again in a minute, or skip this one.",
@@ -134,7 +149,7 @@ async function transcribe(rec: Recording, lang: string): Promise<HeardResult> {
     return { ok: false, reason: "network" };
   }
   const out = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
-  if (!res.ok) return { ok: false, reason: out.error === "limit" ? "limit" : res.status === 429 || res.status === 503 ? "unavailable" : "other" };
+  if (!res.ok) return { ok: false, reason: out.error === "limit" ? "limit" : res.status === 429 || res.status >= 500 ? "unavailable" : "other" };
   const text = out.text?.trim() ?? "";
   console.info("[listen] server heard:", text);
   return text ? { ok: true, alternatives: [text] } : { ok: false, reason: "silence" };
@@ -144,20 +159,21 @@ async function transcribe(rec: Recording, lang: string): Promise<HeardResult> {
  * Listen once, in the language of the learner's course unless `lang` says
  * otherwise (a BCP 47 tag such as "fr-FR"). Call `listen()` straight from a tap; it resolves
  * with what was heard or why nothing was. `stop()` ends the answer early.
- * `checking` is true while the server works out what was said.
+ * With `untilStopped` a pause doesn't end the answer, only `stop()` does (or 30 seconds): for conversations.
+ * `checking` is true while we work out what was said.
  */
 export function useListen(langOverride?: string) {
   const courseId = useCourseId();
   const lang = langOverride ?? getCourse(courseId).meta.locale;
   const [state, setState] = useState<"idle" | "listening" | "checking">("idle");
-  const rec = useRef<Recognizer | null>(null);
+  const rec = useRef<Pick<ContinuousRecognizer, "stop" | "abort"> | null>(null);
   const recorder = useRef<Recorder | null>(null);
   const turn = useRef(0); // only the latest answer may change the state
 
   // Leaving the screen mid-answer: let go of the microphone.
   useEffect(() => () => { rec.current?.abort(); recorder.current?.cancel(); }, []);
 
-  const listen = useCallback(async (): Promise<HeardResult> => {
+  const listen = useCallback(async ({ untilStopped = false }: { untilStopped?: boolean } = {}): Promise<HeardResult> => {
     const engine = speechEngine();
     if (!engine) return { ok: false, reason: "unsupported" };
     rec.current?.abort();
@@ -166,7 +182,7 @@ export function useListen(langOverride?: string) {
     const set = (s: "idle" | "listening" | "checking") => { if (turn.current === mine) setState(s); };
 
     if (engine === "server") {
-      const r = startRecording(); // before any await: iOS only starts audio inside the tap
+      const r = startRecording({ untilStopped }); // before any await: iOS only starts audio inside the tap
       recorder.current = r;
       set("listening");
       const got = await r.done;
@@ -175,11 +191,27 @@ export function useListen(langOverride?: string) {
       set("checking");
       const heard = await transcribe(got.rec, lang);
       set("idle");
+      // Gemini can't listen just now. If the browser can, ask for the answer once more and hear it that way.
+      if (!heard.ok && (heard.reason === "limit" || heard.reason === "unavailable") && restGemini(heard.reason)) return { ok: false, reason: "retry" };
       return heard.ok ? { ...heard, audio: got.rec.audio } : heard;
     }
 
     const C = ctor();
     if (!C) return { ok: false, reason: "unsupported" };
+    if (untilStopped) {
+      set("listening");
+      const l = listenUntilStopped(new C(), lang, MAX_UNTIL_STOPPED_MS);
+      rec.current = { stop: () => { set("checking"); l.stop(); }, abort: l.abort };
+      const got = await l.done;
+      set("idle");
+      if ("heard" in got) {
+        console.info("[listen] heard:", got.heard);
+        return got.heard.length ? { ok: true, alternatives: got.heard } : { ok: false, reason: "silence" };
+      }
+      console.info("[listen] recogniser error:", got.error);
+      if ((brokenService(got.error) || got.error === "start-failed") && canRecord() && isPremium()) { setSpeechEngine("server"); return { ok: false, reason: "retry" }; }
+      return { ok: false, reason: reasonOf(got.error) };
+    }
     return new Promise((resolve) => {
       const r = new C();
       rec.current = r;
@@ -199,16 +231,16 @@ export function useListen(langOverride?: string) {
       };
       r.onerror = (e) => {
         console.info("[listen] recogniser error:", e.error);
-        if (brokenService(e.error) && canRecord()) switchToServer();
+        if (brokenService(e.error) && canRecord() && isPremium()) switchToServer();
         else done({ ok: false, reason: reasonOf(e.error) });
       };
       r.onend = () => { if (!settled) console.info("[listen] recogniser stopped without hearing any words"); done({ ok: false, reason: "silence" }); };
       set("listening");
-      try { r.start(); } catch { if (canRecord()) switchToServer(); else done({ ok: false, reason: "other" }); }
+      try { r.start(); } catch { if (canRecord() && isPremium()) switchToServer(); else done({ ok: false, reason: "other" }); }
     });
   }, [lang]);
 
-  const stop = useCallback(() => { rec.current?.stop(); recorder.current?.stop(); }, []);
+  const stop = useCallback(() => { if (recorder.current) recorder.current.stop(); else rec.current?.stop(); }, []);
   return { listen, stop, listening: state === "listening", checking: state === "checking" };
 }
 

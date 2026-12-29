@@ -7,21 +7,24 @@ import { Cast } from "@/components/buddy/Cast";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import { useInstall } from "@/lib/install";
-import { GUEST_LESSON_LIMIT } from "@/lib/progressStore";
+import { useAccount } from "@/lib/account";
 import { dismissReminderOffer, hourLabel, turnOnReminders, useHourNow, useReminder, type TurnOnResult } from "@/lib/reminders";
 import { panel } from "./ui";
 
-/** Shown to a guest who has used up the free lessons. */
-export function SignUpWall({ next = "/lesson" }: { next?: string }) {
+/** Shown instead of a part of the course that needs Premium. `title` says which. */
+export function PremiumWall({ title = "You’ve finished your free lesson", next = "/course" }: { title?: string; next?: string }) {
+  const { signedIn } = useAccount();
   const q = `?next=${encodeURIComponent(next)}`;
   return (
     <section className={cx(panel, "text-center")}>
       <Buddy kind="maya" mood="grin" pose="wave" className="mx-auto w-32" />
-      <h1 className="mt-4 font-display text-4xl text-balance">You’ve finished your {GUEST_LESSON_LIMIT} free lessons</h1>
-      <p className="mx-auto mt-2 max-w-[32rem] text-lg text-ink-muted">Create a free account to keep going. Your streak, your phrases and your place in the course come with you.</p>
+      <h1 className="mt-4 font-display text-4xl text-balance">{title}</h1>
+      <p className="mx-auto mt-2 max-w-[32rem] text-lg text-ink-muted">Premium opens every lesson, checkpoint and story, and free talk. The phrases you’ve learned stay yours to review.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href={`/sign-up${q}`} className={buttonClasses("primary", "xl")}>Create a free account</Link>
-        <Link href={`/sign-in${q}`} className={buttonClasses("secondary", "xl")}>I have an account</Link>
+        <Link href="/paywall" className={buttonClasses("primary", "xl")}>See Premium</Link>
+        {signedIn
+          ? <Link href="/review" className={buttonClasses("secondary", "xl")}>Review phrases</Link>
+          : <Link href={`/sign-in${q}`} className={buttonClasses("secondary", "xl")}>I have an account</Link>}
       </div>
     </section>
   );
@@ -37,7 +40,7 @@ export function ReminderHourSelect({ value, onChange, disabled, className }: { v
 }
 
 const offerNotes: Record<Exclude<TurnOnResult, "on">, string> = {
-  blocked: "Notifications are blocked for Voquilo. To get reminders, allow them in your browser’s settings, then turn them on in Settings.",
+  blocked: "Notifications are blocked for Loudycat. To get reminders, allow them in your browser’s settings, then turn them on in Settings.",
   dismissed: "No problem. You can turn reminders on in Settings any time.",
   failed: "Couldn’t turn reminders on just now. Try again, or later from Settings.",
 };
@@ -94,7 +97,7 @@ export function InstallCard({ className }: { className?: string }) {
     <section className={cx(panel, "flex flex-wrap items-center gap-4 p-5 text-left", className)}>
       <Cast kind="maya" mood="happy" className="w-20 shrink-0" />
       <div className="min-w-[12rem] flex-1">
-        <h2 className="font-display text-xl">Put Voquilo on your home screen</h2>
+        <h2 className="font-display text-xl">Put Loudycat on your home screen</h2>
         <p className="text-ink-muted">One tap to your daily lesson, full screen, like any other app.</p>
       </div>
       <div className="flex gap-2">

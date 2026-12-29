@@ -1,5 +1,5 @@
 /*
- * The languages Talkly will teach next, in the order they are planned. The app
+ * The languages Loudycat will teach next, in the order they are planned. The app
  * shows them as "coming soon" wherever a learner picks a language. When one of
  * them gets its first unit (src/lib/courses/<id>/), it is added to the courses
  * in index.ts and drops out of this list by itself: no screen needs to change.

@@ -1,4 +1,4 @@
-# Talkly in 2027: an AI engine you can trust, and a course that ends in a real certificate
+# Loudycat in 2027: an AI engine you can trust, and a course that ends in a real certificate
 
 *Written 21 December 2026, on branch `french-course`. It builds on [Language learning app feature ideas.md](Language%20learning%20app%20feature%20ideas.md) (14 December), most of which is now built. Market and pricing figures marked **[secondary]** come from blogs and aggregators, not the companies themselves; check them before you bet money on them.*
 

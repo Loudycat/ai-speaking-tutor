@@ -4,6 +4,11 @@
 /* A short window (a small laptop), for pages that should fit it without scrolling. */
 @custom-variant short (@media (max-height: 760px));
 
+/* The sidebar minimized to its icons (useSidebar.ts). */
+@custom-variant mini (html[data-sidebar="mini"] &);
+/* A screen too short for the sign-up card at full size: laptops and most phones. */
+@custom-variant compact (@media (max-height: 860px));
+
 /*
  * Tailwind ↔ token mapping.
  *
@@ -47,10 +52,10 @@
   --color-correction-soft: var(--color-correction-soft);
   --color-focus: var(--color-focus);
   --color-accent-ink: var(--color-accent-ink);
-  --color-nav-on: var(--color-nav-on);
-  --color-nav-on-soft: var(--color-nav-on-soft);
-  --color-nav-on-ink: var(--color-nav-on-ink);
-  --color-on-nav-on: var(--color-on-nav-on);
+  --color-side: var(--color-side);
+  --color-side-deep: var(--color-side-deep);
+  --color-side-line: var(--color-side-line);
+  --color-side-glow: var(--color-side-glow);
   --color-bubble-learner: var(--color-bubble-learner);
   --color-meter: var(--color-meter);
   --color-glow: var(--color-glow);
@@ -232,6 +237,34 @@
   clip-path: inset(0 0 var(--cut) 0);
   @variant lg { --cut: 14px; }
 }
+/* The four characters together on onboarding's first screen, as large as the space allows: two in front of two in a tall
+   space, side by side in a wide one. */
+.cast-group {
+  container-type: size;
+  position: relative;
+  & > div { position: absolute; bottom: 0; left: 50%; translate: -50% 0; width: min(100cqw - 1.5rem, 98cqh, 38rem); aspect-ratio: 1 / 0.9; }
+  & [data-cast] { position: absolute; }
+  & [data-cast="sunny"] { left: 0; bottom: 42%; width: 50%; }
+  & [data-cast="momo"] { right: 0; bottom: 27%; width: 56%; }
+  & [data-cast="maya"] { left: 0; bottom: 0; width: 58%; z-index: 1; }
+  & [data-cast="pip"] { right: 0; bottom: 0; width: 52%; z-index: 1; }
+}
+@container (min-aspect-ratio: 3 / 2) {
+  .cast-group > div { width: min(100cqw - 2.5rem, 300cqh, 84rem); aspect-ratio: 3.05; }
+  .cast-group [data-cast="sunny"] { left: 0; bottom: 0; width: 27%; }
+  .cast-group [data-cast="maya"] { left: 22.5%; width: 32.5%; }
+  .cast-group [data-cast="pip"] { right: auto; left: 51%; width: 28%; }
+  .cast-group [data-cast="momo"] { right: 0; bottom: 0; width: 31%; }
+}
+/* Blue sunshine: rays fanning out from the bottom center, brightest where they start. They shine out once. */
+@utility sun-rays {
+  background:
+    radial-gradient(circle at 50% 100%, var(--ray-glow), transparent min(60vw, 34rem)),
+    repeating-conic-gradient(from -95deg at 50% 100%, var(--ray) 0deg 9.9deg, var(--ray-gap) 10.1deg 19.9deg, var(--ray) 20deg);
+  transform-origin: 50% 100%;
+  animation: shine 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes shine { from { clip-path: circle(0% at 50% 100%); } to { clip-path: circle(150% at 50% 100%); } }
 @utility animate-rise { animation: rise 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 @keyframes pop {
   0% { transform: scale(0.4); opacity: 0; }
@@ -367,6 +400,11 @@
   animation: bob 3.2s ease-in-out infinite;
   transform-origin: 50% 100%;
 }
+/* The lesson characters acting (LiveCast in buddy/Cast.tsx). The two mouths take turns: one is seen exactly when the other isn't. */
+@keyframes mouth-open { 0%, 22%, 44%, 58%, 82% { opacity: 1; } 12%, 34%, 50%, 70%, 92%, 100% { opacity: 0; } }
+@keyframes mouth-shut { 0%, 22%, 44%, 58%, 82% { opacity: 0; } 12%, 34%, 50%, 70%, 92%, 100% { opacity: 1; } }
+@utility animate-mouth-open { animation: mouth-open 1.1s step-end infinite; }
+@utility animate-mouth-shut { animation: mouth-shut 1.1s step-end infinite; }
 /* From one unit to the next on the course page: the old one slides out ahead of the new one. See Turn in learn/ui.tsx. */
 @keyframes turn-out { to { opacity: 0; transform: translateX(calc(var(--turn) * -1)); } }
 @keyframes turn-in { from { opacity: 0; transform: translateX(var(--turn)); } }
@@ -388,7 +426,7 @@
   transform-origin: 20% 90%;
 }
 
-/* ENQOR signature: halftone dot texture in a corner. Parent: relative + overflow-hidden. */
+/* Halftone dot texture in a corner. Parent: relative + overflow-hidden. */
 @utility halftone-corner {
   position: absolute;
   inset: 0;
@@ -398,14 +436,14 @@
   -webkit-mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 55%);
   mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 55%);
 }
-/* ENQOR stat tiles: tinted, colour = meaning. */
+/* Stat tiles: tinted, colour = meaning. */
 @utility tile-new { background: linear-gradient(135deg, #eaf0fd, #dbe6fb); }
 @utility tile-money { background: linear-gradient(135deg, #e4f4ea, #d6eedf); }
 @utility tile-repeat { background: linear-gradient(135deg, #f1ecfc, #e6dcfa); }
 @utility tile-wait { background: linear-gradient(135deg, #fbeedd, #f9e2d2); }
 @utility tile-late { background: linear-gradient(135deg, #fdecee, #f8dcdf); }
 @utility tile-calm { background: linear-gradient(135deg, #f5f2ea, #efebe3); }
-/* ENQOR pill button edges (glassy top sheen + dark top edge). */
+/* Pill button edges (glassy top sheen + dark top edge). */
 @utility btn-sheen {
   background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 65%);
 }
@@ -434,7 +472,7 @@
 }
 
 @layer base {
-  /* talkly-play headings */
+  /* loudycat-play headings */
   h1, h2, h3, .font-display { font-weight: 700; letter-spacing: -0.005em; }
 
   html {
@@ -483,12 +521,17 @@
 }
 
 
-/* Purple scrollbars everywhere */
+/* Purple scrollbars on a computer */
 * { scrollbar-color: #997cf0 transparent; scrollbar-width: thin; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #997cf0; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-thumb:hover { background: #7c5ce6; background-clip: padding-box; }
+/* None in the phone and tablet layout, or on a touch screen: pages still scroll. */
+@media (width < 64rem), (pointer: coarse) {
+  * { scrollbar-width: none; }
+  ::-webkit-scrollbar { display: none; }
+}
 /* Critters (critters.tsx): body motions, face parts and effects for her ten moods. */
 @keyframes pcat-breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.015,1.025); } }
 @keyframes pcat-hop { 0%,100% { transform: translateY(0) scale(1,1); } 15% { transform: translateY(0) scale(1.06,0.94); } 40% { transform: translateY(-12px) scale(0.96,1.05); } 62% { transform: translateY(0) scale(1.06,0.94); } 78% { transform: scale(1,1); } }
