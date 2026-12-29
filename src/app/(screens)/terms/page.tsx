@@ -9,10 +9,10 @@ const link = (href: string, text: string) => <a href={href} className="underline
 
 export default function Page() {
   return (
-    <LegalPage title="Terms of use" updated="17 December 2026">
+    <LegalPage title="Terms of use" updated="29 December 2026">
       <section>
         <h2>Using Loudycat</h2>
-        <p>Loudycat helps you learn to speak Spanish. You can use it as a guest or with a free account. Keep your sign-in details to yourself, and use the app for learning, not to misuse or overload it.</p>
+        <p>Loudycat helps you learn to speak a new language. You can use it as a guest or with a free account. Keep your sign-in details to yourself, and use the app for learning, not to misuse or overload it.</p>
       </section>
 
       <section>
