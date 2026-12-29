@@ -16,6 +16,22 @@ export const GROUPS: { id: Group; title: string; note: string; frame: Frame }[] 
   { id: "explorer", title: "Explorer", note: "Trying something new.", frame: "star" },
 ];
 
+const scallop = Array.from({ length: 24 }, (_, k) => {
+  const a = (k / 24) * Math.PI * 2 - Math.PI / 2;
+  const r = k % 2 ? 38 : 45;
+  return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`;
+}).join(" L");
+/** Each frame as a path, in a space 100 wide. On the trophies page and in the picture a learner shares. */
+export const BADGE_PATH: Record<Frame, string> = {
+  round: "M50 6 A44 44 0 1 1 50 94 A44 44 0 1 1 50 6 Z",
+  star: `M${scallop} Z`,
+  shield: "M50 5 L88 17 V50 C88 74 70 90 50 96 C30 90 12 74 12 50 V17 Z",
+  leaf: "M50 5 C82 12 94 40 88 64 C83 84 62 94 50 94 C38 94 17 84 12 64 C6 40 18 12 50 5 Z",
+};
+/** Ring colours for bronze, silver, gold. The ring is also thicker with each tier, and pips and a word say it too. */
+export const RING = ["", "#a8582c", "#6f7a8e", "#a87800"];
+export const RING_WIDTH = [3, 4, 5, 6];
+
 export type TrophyId =
   | "first-words" | "first-talk" | "long-turn" | "no-net"
   | "clear-voice" | "stuck" | "sound-sharp" | "good-ear" | "milestones"

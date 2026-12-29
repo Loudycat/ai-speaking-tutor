@@ -28,4 +28,4 @@ export const guideUnits = (id: CourseId) => { const c = getCourse(id); return c.
 const guidePages = GUIDE_COURSES.filter((g) => g.read).flatMap((g) => guideUnits(g.id).map((u) => `/languages/${g.id}/${slug(u.title)}`));
 
 /** The pages someone might search for. Every other page is a screen of the app, kept out of search results in next.config.ts. */
-export const PUBLIC_PAGES = ["/", "/languages", ...COURSES.map((c) => `/languages/${c.meta.id}`), ...guidePages, ...COMPARISONS.map((c) => `/compare/${c.id}`), "/pricing", "/about", "/help", "/privacy", "/terms"];
+export const PUBLIC_PAGES = ["/", "/languages", ...COURSES.map((c) => `/languages/${c.meta.id}`), ...guidePages, ...COMPARISONS.map((c) => `/compare/${c.id}`), "/hiragana-katakana-chart", "/pricing", "/about", "/help", "/privacy", "/terms"];

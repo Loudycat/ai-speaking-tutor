@@ -269,7 +269,7 @@ function ProductBand() {
     <section className={wrap}>
       <div className={cx(band, "grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")} style={{ background: "var(--tint-yellow)" }}>
         <div>
-          <Cast kind="maya" mood="cheer" className="w-32" />
+          <Cast lazy kind="maya" mood="cheer" className="w-32" />
           <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02] font-display font-extrabold tracking-[-0.01em]">Every free talk ends with a recap</h2>
           <Link href="/free-talk" className={cx(buttonClasses("primary", "lg"), "mt-7")}>Try free talk</Link>
           <p className="mt-3 text-[15px] font-bold text-ink-muted">Free talk with Maya comes with Premium.</p>

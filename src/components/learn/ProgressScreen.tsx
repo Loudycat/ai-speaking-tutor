@@ -9,7 +9,7 @@ import { useActiveCourse } from "@/lib/courseStore";
 import { setPrefs, useCourse, useSaved, wholeMinutes } from "@/lib/progressStore";
 import { speak } from "@/lib/speak";
 import { levelOf } from "@/lib/level";
-import { ShareCard } from "./ShareCard";
+import { ShareButton } from "./Share";
 import { Stage, StagePage, Tick } from "./ui";
 
 /** A list: a thin line between the rows. */
@@ -80,12 +80,9 @@ export function ProgressScreen() {
           <h2 id="cando" className="font-display text-2xl lg:text-3xl">Things I can now do</h2>
           <ul className={rows}>
             {done.map((u) => (
-              <li key={u.id} className="grid gap-3 py-3">
-                <span className="flex items-center gap-3"><Tick ok /><span><span className="block font-bold">{u.canDo}</span><span className="block text-sm text-ink-muted">Unit {u.id} · {u.title}</span></span></span>
-                <details>
-                  <summary className="w-fit cursor-pointer text-sm font-bold text-accent-ink">Share this</summary>
-                  <div className="mt-3"><ShareCard data={{ eyebrow: `Unit ${u.id} complete`, title: u.canDo, lines: [u.title, `${u.lessons.length} lessons`, level.label] }} /></div>
-                </details>
+              <li key={u.id} className="flex items-center justify-between gap-3 py-3">
+                <span className="flex min-w-0 items-center gap-3"><Tick ok /><span><span className="block font-bold">{u.canDo}</span><span className="block text-sm text-ink-muted">Unit {u.id} · {u.title}</span></span></span>
+                <ShareButton className="shrink-0" title={u.canDo} note={`In ${meta.language}`} people={["maya-cheer", "pip-cheer"]} />
               </li>
             ))}
             {ahead.slice(0, 3).map((u) => <Ahead key={u.id} id={u.id} canDo={u.canDo} />)}
@@ -145,16 +142,7 @@ export function ProgressScreen() {
           <h2 id="week" className="font-display text-2xl lg:text-3xl">My week</h2>
           <p className="text-ink-muted">{activeDays === 0 ? "No practice yet this week. One lesson is a good start." : `Practiced on ${activeDays} day${activeDays === 1 ? "" : "s"}${bestSaid !== null ? `. Best speaking result: ${bestSaid}%.` : "."}`}{streakOn && p.longest > 0 ? ` Longest streak: ${p.longest} day${p.longest === 1 ? "" : "s"}.` : ""} Goal: {today.goal} minutes a day.</p>
           {weekMinutes > 0 && (
-            <details className="mt-2">
-              <summary className="w-fit cursor-pointer py-2 font-bold text-accent-ink">Share my week</summary>
-              <div className="mt-2">
-                <ShareCard data={{
-                  eyebrow: "My week",
-                  title: `${weekMinutes} minutes practicing ${meta.language}`,
-                  lines: [`${activeDays} day${activeDays === 1 ? "" : "s"} practiced`, `${p.phrasesLearned} phrases learned`, level.label],
-                }} />
-              </div>
-            </details>
+            <ShareButton className="mt-3" label="Share my week" title={`I practiced ${meta.language} for ${weekMinutes} minute${weekMinutes === 1 ? "" : "s"} this week`} note={`On ${activeDays} day${activeDays === 1 ? "" : "s"}`} people={["momo-cheer", "sunny-cheer"]} />
           )}
           <label className="mt-3 flex items-center justify-between gap-4 border-t-2 border-line pt-4">
             <span>

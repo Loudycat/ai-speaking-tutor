@@ -70,10 +70,10 @@ export function CheckIn({ mood, onMood, className, strip = false }: { mood: Mood
               {strip ? (
                 /* zoomed in to head and shoulders: the tile cuts them off at the chest */
                 <span className="relative block size-[76px] shrink-0 overflow-hidden rounded-[18px] bg-[var(--tint-lilac)] lg:size-16">
-                  <Cast kind={m.kind} mood={m.face} className="absolute top-[6%] left-1/2 w-[135%] max-w-none -translate-x-1/2" />
+                  <Cast lazy kind={m.kind} mood={m.face} className="absolute top-[6%] left-1/2 w-[135%] max-w-none -translate-x-1/2" />
                 </span>
               ) : (
-                <Cast kind={m.kind} mood={m.face} className="w-[76px] shrink-0" />
+                <Cast lazy kind={m.kind} mood={m.face} className="w-[76px] shrink-0" />
               )}
               {strip ? (
                 <span className="flex min-w-0 flex-col gap-0.5">

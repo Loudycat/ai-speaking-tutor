@@ -24,8 +24,8 @@ const src = (kind: BuddyKind, mood: Frame) => `/cast/${kind}-${mood}.webp`;
  * The service worker keeps these files for good: give a redrawn picture a new name.
  * Decorative: always aria-hidden (the page says what matters in text).
  */
-export function Cast({ kind, mood, className }: { kind: BuddyKind; mood: CastMood; className?: string }) {
-  return <Image src={src(kind, mood)} alt="" aria-hidden="true" width={512} height={512} unoptimized loading="eager" draggable={false} className={cx("h-auto select-none", className)} />;
+export function Cast({ kind, mood, className, lazy }: { kind: BuddyKind; mood: CastMood; className?: string; /** Further down a long page: loads when someone scrolls near it. */ lazy?: boolean }) {
+  return <Image src={src(kind, mood)} alt="" aria-hidden="true" width={512} height={512} unoptimized loading={lazy ? "lazy" : "eager"} draggable={false} className={cx("h-auto select-none", className)} />;
 }
 
 /** Pictures drawn a little to one side of the resting one: how far to move them back, in % of their width. */

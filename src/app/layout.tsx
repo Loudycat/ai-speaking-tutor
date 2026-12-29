@@ -15,7 +15,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description: "Speak Spanish, French, Italian, German, Portuguese, English or Japanese out loud with a friendly AI tutor. Short lessons, role-plays and clear corrections. Start free.",
+  description: "Speak Spanish, French, Italian, German, Portuguese, English or Japanese out loud with a friendly AI tutor. Short lessons and clear corrections. Start free.",
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: APP_NAME, url: "./" }, // the title, description and picture come from each page
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },

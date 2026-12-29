@@ -13,7 +13,7 @@ let over: (() => void) | null = null; // tells whoever is playing now that it en
 const stop = () => { player?.pause(); over?.(); over = null; };
 
 /** One recording at a time on a public page. The app's own player follows the learner's course, which a visitor doesn't have. */
-function useRecording() {
+export function useRecording() {
   const [playing, setPlaying] = useState<string | null>(null);
   const play = (src: string) => {
     stop();

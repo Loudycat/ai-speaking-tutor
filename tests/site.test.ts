@@ -6,7 +6,7 @@ import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import { COURSES } from "../src/lib/course";
 import { COMPARISONS } from "../src/lib/comparisons";
-import { GUIDE_COURSES, guideUnits, PUBLIC_PAGES, SITE_URL, slug } from "../src/lib/site";
+import { APP_NAME, GUIDE_COURSES, guideUnits, PUBLIC_PAGES, SITE_URL, slug } from "../src/lib/site";
 
 /** Every page's address, read from the files in src/app. Folders in brackets, like "(screens)", aren't part of it. */
 const pages = readdirSync("src/app", { recursive: true, encoding: "utf8" })
@@ -45,6 +45,15 @@ test("a guide nobody has checked stays out of search results, and every address 
     const { robots: rule } = await generateMetadata({ params: Promise.resolve({ id, unit: slugs[0] }), searchParams: Promise.resolve({}) });
     assert.deepEqual(rule, read ? undefined : { index: false });
     assert.equal(PUBLIC_PAGES.includes(`/languages/${id}/${slugs[0]}`), read);
+  }
+});
+
+test("titles and descriptions fit in a search result", async () => {
+  const { generateMetadata } = await import("../src/app/(screens)/languages/[id]/page");
+  for (const { meta } of COURSES) {
+    const { title, description } = await generateMetadata({ params: Promise.resolve({ id: meta.id }), searchParams: Promise.resolve({}) });
+    assert.ok(`${title} · ${APP_NAME}`.length <= 62, `${title} is too long`);
+    assert.ok(description!.length <= 160, `${meta.id}: the description is too long`);
   }
 });
 

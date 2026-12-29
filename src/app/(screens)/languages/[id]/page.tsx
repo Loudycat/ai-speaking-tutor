@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!course) return { title: "Languages" };
   const name = courseName(course.meta);
   return {
-    title: `Learn ${name} by speaking: free A1 to A2 course`,
+    // Search results cut a title off at about 60 letters, and the app's name goes after it.
+    title: `Learn ${name} by speaking: free ${name.length > 10 ? "course" : "A1 to A2 course"}`,
     description: `${course.units.length} units of spoken ${name}, from your first “${firstWord(course)}” to everyday conversations. Say every phrase out loud and get clear, friendly corrections.`,
   };
 }

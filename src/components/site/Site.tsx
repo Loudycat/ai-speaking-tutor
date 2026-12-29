@@ -266,7 +266,7 @@ export function Cta({ title = "Start speaking today", text = "Try 2 lessons free
     <section className={wrap}>
       <div className={cx(band, "bg-[var(--tint-pink)] text-center")}>
         <span aria-hidden="true" className="halftone-corner" />
-        <Cast kind="maya" mood="talk" className="relative mx-auto w-32" />
+        <Cast lazy kind="maya" mood="talk" className="relative mx-auto w-32" />
         <h2 className="relative mt-4 text-[clamp(2.4rem,4.4vw,3.75rem)] leading-[1.05] font-display font-bold tracking-[-0.01em]">{title}</h2>
         <p className="relative mt-2 text-[18px] text-ink-muted">{text}</p>
         <Link href="/onboarding" className={cx(buttonClasses("primary", "xl"), "relative mt-7")}>
@@ -280,7 +280,7 @@ export function Cta({ title = "Start speaking today", text = "Try 2 lessons free
 
 /* ---------- footer: one panel ---------- */
 const footerCols: [string, [string, string][]][] = [
-  ["Product", [["/#features", "Features"], ["/#practise", "Scenarios"], ["/languages", "Courses"], ["/pricing", "Pricing"], ["/compare/duolingo", "Loudycat or Duolingo"], ["/compare/babbel", "Loudycat or Babbel"]]],
+  ["Product", [["/#features", "Features"], ["/#practise", "Scenarios"], ["/languages", "Courses"], ["/hiragana-katakana-chart", "Japanese letters"], ["/pricing", "Pricing"], ["/compare/duolingo", "Loudycat or Duolingo"], ["/compare/babbel", "Loudycat or Babbel"]]],
   ["Practice", [["/onboarding", "Get started"], ["/report", "Sample report"], ["/translate", "Translator"], ["/install", "Install the app"]]],
   ["Company", [["/about", "About"], ["/help", "Help"], ["/privacy", "Privacy"], ["/terms", "Terms"]]],
 ];
@@ -294,7 +294,7 @@ function Footer() {
           {/* the brand on the side */}
           <div className="flex flex-col justify-between gap-10 px-4 pt-6 md:px-6 md:py-8">
             <div className="flex items-center gap-3 md:gap-4">
-              <Cast kind="maya" mood="talk" className="w-14 shrink-0 md:w-20" />
+              <Cast lazy kind="maya" mood="talk" className="w-14 shrink-0 md:w-20" />
               <p className="text-[clamp(2.5rem,6vw,4.5rem)] leading-none font-medium tracking-[-0.04em]">{t.app.name}</p>
             </div>
             <p className="text-[15px] text-[rgb(255_255_255/0.75)]">© 2026 {t.app.name}</p>
