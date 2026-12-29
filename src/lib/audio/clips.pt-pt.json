@@ -7996,6 +7996,10 @@
     "3d2bd0f83ef1",
     "53c73eee3ed4"
    ],
+   "a casa tem uma mesa rosa": [
+    "775b3fe8831a",
+    "81ca83959efe"
+   ],
    "a cozinha": [
     "8d1b2023f059",
     null
@@ -8024,6 +8028,22 @@
     "c6fd82939495",
     "85ede05e0b04"
    ],
+   "a minha avó faz café": [
+    "651d0921d457",
+    "d6f28a45f76f"
+   ],
+   "a minha filha toma banho": [
+    "3ff39349ce44",
+    "af253b3dcd43"
+   ],
+   "a minha mãe vive lá": [
+    "0f0f0cfd1297",
+    "834d8424b58b"
+   ],
+   "a mulher assa o pão": [
+    "8dcd91903ead",
+    "63e490fd0ff9"
+   ],
    "a pé": [
     "ab91e17fdf7e",
     "ed3fb9c0c7b2"
@@ -8035,6 +8055,10 @@
    "a que horas acordas?": [
     "22648450fd36",
     "9cc3229e8bba"
+   ],
+   "a rua é perto do rio": [
+    "7b0b524e0b48",
+    "538cac8c9adc"
    ],
    "a sala é grande e muito clara": [
     "0380ca23f0d5",
@@ -8308,6 +8332,14 @@
     "8d215d93d2b2",
     "cdf1787e7f97"
    ],
+   "asa": [
+    "95072af377f9",
+    "e06ad47bdcd2"
+   ],
+   "assa": [
+    "351fb63ee807",
+    "404f946b5433"
+   ],
    "até": [
     "091ed6e524c2",
     null
@@ -8322,11 +8354,19 @@
    ],
    "avião": [
     "09c21923ac91",
-    null
+    "c7ae46944370"
+   ],
+   "aviões": [
+    "f6ee619a295e",
+    "464ba748ae50"
    ],
    "avó": [
     "f93d24694316",
-    null
+    "11cec88504a7"
+   ],
+   "avô": [
+    "13539fd23e9b",
+    "6a5d612fa648"
    ],
    "azuis": [
     "ebc3c84f6f0e",
@@ -8339,6 +8379,10 @@
    "baixo": [
     "49f6777eeab0",
     null
+   ],
+   "banho": [
+    "d1d20ea8de04",
+    "c1762a85cc63"
    ],
    "barata": [
     "2715bb2b93b8",
@@ -8438,7 +8482,7 @@
    ],
    "bom": [
     "0aab43a805f3",
-    null
+    "4779e285ef45"
    ],
    "bom dia": [
     "d24e1456e1e2",
@@ -8484,9 +8528,13 @@
     "185bdce30f62",
     null
    ],
+   "caça": [
+    "12c280fc535f",
+    "7cc68db4cf9a"
+   ],
    "café": [
     "4a07b1ad7fd1",
-    null
+    "90437690c265"
    ],
    "calma": [
     "662022fee193",
@@ -8514,7 +8562,11 @@
    ],
    "caro": [
     "b601cd039bda",
-    null
+    "dfd6cf60ceb6"
+   ],
+   "carro": [
+    "20bcc3d5f86f",
+    "08d56ce3bed4"
    ],
    "cartão": [
     "8c365dc2e236",
@@ -8522,7 +8574,7 @@
    ],
    "casa": [
     "c43bb0ab5d88",
-    null
+    "e46e6d00e4c1"
    ],
    "casaco": [
     "12a52c1ba5f8",
@@ -8724,6 +8776,10 @@
     "3f488f932d97",
     "e60b0ff05885"
    ],
+   "companhia": [
+    "cf48eff12bf6",
+    "3d8c55a47603"
+   ],
    "comprimido": [
     "3e755d0e23cd",
     null
@@ -8763,6 +8819,10 @@
    "conversar": [
     "fe77dd4f8452",
     null
+   ],
+   "coração": [
+    "f4c72b1d5e3d",
+    "69443f1c0275"
    ],
    "correr": [
     "a60f8c4fb297",
@@ -8974,7 +9034,7 @@
    ],
    "dois": [
     "db39b86c0599",
-    null
+    "cd1ea077db96"
    ],
    "dois euros e cinquenta": [
     "210512cbf0b8",
@@ -9104,6 +9164,10 @@
     "0be09632ddd6",
     "3bb9fa41b15b"
    ],
+   "ela lava as mãos": [
+    "e64200e323c9",
+    "d42e36655adf"
+   ],
    "ela tem cabelo comprido": [
     "0d293e2117ac",
     "5273d42e2d8a"
@@ -9111,6 +9175,10 @@
    "ela tem olhos castanhos": [
     "b53a2614bfc5",
     "27ecc221571b"
+   ],
+   "ela tem os olhos castanhos": [
+    "461f69d1a0f6",
+    "3d33665ce08e"
    ],
    "elas": [
     "48bea6cc309c",
@@ -9462,7 +9530,7 @@
    ],
    "falar": [
     "a167c006ca3d",
-    null
+    "93dd9ffaf3b0"
    ],
    "fale": [
     "83c6418671e7",
@@ -9568,6 +9636,10 @@
     "59c4913b4bb5",
     null
    ],
+   "filho": [
+    "74b936d3b082",
+    "1c7b8d43ac2e"
+   ],
    "filhos": [
     "39d1737234f4",
     null
@@ -9575,6 +9647,10 @@
    "fim": [
     "3b0fcf791378",
     null
+   ],
+   "fio": [
+    "437acdfd994c",
+    "7fda6f6716c8"
    ],
    "fique": [
     "4a0ea613c33b",
@@ -9820,6 +9896,10 @@
     "a3f46671b6c0",
     "bdff9ddcfbbc"
    ],
+   "hora": [
+    "bd879c75fb04",
+    "1a4ce2421f0f"
+   ],
    "horas": [
     "3db25799165a",
     null
@@ -9830,7 +9910,7 @@
    ],
    "hotel": [
     "2877b600667d",
-    null
+    "317e6dfe64bf"
    ],
    "ideia": [
     "ef9224101157",
@@ -9902,7 +9982,11 @@
    ],
    "lá": [
     "63873efbf4bf",
-    null
+    "7477f39ac559"
+   ],
+   "lã": [
+    "0316a2717100",
+    "55d63b8bf8d2"
    ],
    "lado": [
     "6ae045740062",
@@ -9919,6 +10003,10 @@
    "leio muito": [
     "a7045b8f7474",
     "a63a34c653de"
+   ],
+   "leite": [
+    "4c234af7c9f0",
+    "d31a0a7f9daf"
    ],
    "lento": [
     "1f2fba213c19",
@@ -9944,6 +10032,14 @@
     "ebffd54a86f8",
     null
    ],
+   "limão": [
+    "8875a748ac45",
+    "413e3b735a6f"
+   ],
+   "limões": [
+    "79242366c03e",
+    "38aa9a1f348b"
+   ],
    "lisboa": [
     "773cadd835f7",
     null
@@ -9966,7 +10062,7 @@
    ],
    "mãe": [
     "204c5e95b786",
-    null
+    "216be47c56fd"
    ],
    "mãe esta é a minha amiga marta": [
     "1e51d2a60e69",
@@ -9978,7 +10074,7 @@
    ],
    "mais": [
     "e28fb0a11fe2",
-    null
+    "bb07749a5c64"
    ],
    "mais alguma coisa?": [
     "655657fc38f4",
@@ -9995,6 +10091,18 @@
    "mala": [
     "e357397190c1",
     null
+   ],
+   "manhã": [
+    "9d9f4b266316",
+    "8e2164a8a0ad"
+   ],
+   "mão": [
+    "b0606611b720",
+    "69e4a9dadfb8"
+   ],
+   "mãos": [
+    "42e866bf507c",
+    "19a6f98a9871"
    ],
    "marcar": [
     "52f627b891df",
@@ -10066,7 +10174,7 @@
    ],
    "mesa": [
     "1d03a9419686",
-    null
+    "847671514a4b"
    ],
    "meu": [
     "25dea9d38c05",
@@ -10078,7 +10186,7 @@
    ],
    "minha": [
     "e5ce3e6fdc30",
-    null
+    "301b45bb4953"
    ],
    "minutos": [
     "1975c86a34a0",
@@ -10151,6 +10259,10 @@
    "muito prazer marta sou o tiago": [
     "11f5c9e59245",
     "e80424970605"
+   ],
+   "mulher": [
+    "11cc32ceb8a5",
+    "05ae89c2671b"
    ],
    "museus": [
     "58ac3ac70183",
@@ -10348,6 +10460,14 @@
     "324f3193570a",
     "033b17c3d5c2"
    ],
+   "o avião tem dois pilotos": [
+    "f1955e4a6176",
+    "1506ec3a566e"
+   ],
+   "o carro é caro": [
+    "2b756240f8d6",
+    "62b7ec2d04c0"
+   ],
    "o condomínio está incluído?": [
     "ac44fdebd438",
     "db3d96e128f4"
@@ -10376,6 +10496,10 @@
     "f51f89b21e21",
     "287992aba6fc"
    ],
+   "o meu avô vive no hotel": [
+    "2883d8ded15a",
+    "a4af30a3013c"
+   ],
    "o meu e-mail é": [
     "fd4a7f75b5e7",
     "64b947569abe"
@@ -10403,6 +10527,14 @@
    "o meu telemóvel é": [
     "bd9d6cae05bd",
     "169245965fdd"
+   ],
+   "o pão está bom": [
+    "7cdd3583100c",
+    "37680d22b76b"
+   ],
+   "o pequeno-almoço é leite e pão": [
+    "e6343345efbc",
+    "8cad9c247eb8"
    ],
    "o pequeno-almoço está incluído?": [
     "3acdb69bf77f",
@@ -10444,6 +10576,10 @@
     "31115ca6224e",
     "8f7a4ba676a5"
    ],
+   "o restaurante é pequeno": [
+    "98c064a86c84",
+    "5bb3b62aca3a"
+   ],
    "o sapato": [
     "cfc38cb992a6",
     "e15a638d0dd8"
@@ -10474,11 +10610,15 @@
    ],
    "obrigado": [
     "4f1687ad7176",
-    null
+    "9925eac3c8a5"
    ],
    "obrigado boa tarde": [
     "39bd91c28f40",
     "241d21fe9689"
+   ],
+   "obrigado o telemóvel é novo": [
+    "a72f45ae32de",
+    "df9a282bae31"
    ],
    "oito": [
     "2c5c71a15bb8",
@@ -10560,6 +10700,10 @@
     null,
     "9353e79d4e7c"
    ],
+   "olho": [
+    "2f1b5e392f15",
+    "bdacfd7c5b26"
+   ],
    "olhos": [
     "e7c0d274e319",
     null
@@ -10624,6 +10768,10 @@
     "5d193f306f5f",
     null
    ],
+   "pães": [
+    "e940a6d3803c",
+    "19453c10093a"
+   ],
    "pagar": [
     "c40859b1a35a",
     null
@@ -10662,7 +10810,7 @@
    ],
    "pão": [
     "4418bab0680d",
-    null
+    "6567214e8764"
    ],
    "para": [
     "aadb39e219e3",
@@ -10694,7 +10842,7 @@
    ],
    "pé": [
     "07c29fbe5152",
-    null
+    "81b1475fafdf"
    ],
    "peço desculpa vamos ajudar já": [
     null,
@@ -10712,9 +10860,17 @@
     "49df13f088a6",
     null
    ],
+   "pequeno": [
+    "63b144123031",
+    "e8fc897185a4"
+   ],
    "pequeno-almoço": [
     "2bc707c9db54",
     null
+   ],
+   "pêra": [
+    "e91ca0328a8b",
+    "d4c033e8fbae"
    ],
    "percebi está em cima da mesa": [
     "1f745c53a5d6",
@@ -10746,11 +10902,19 @@
    ],
    "pode": [
     "e692202f0217",
-    null
+    "4552ff1c54d2"
+   ],
+   "pôde": [
+    "3e1723637601",
+    "27c7fce3eff0"
    ],
    "pode ajudar-me?": [
     "4307a835c9d6",
     "0486e6741098"
+   ],
+   "pode pôr o café aqui": [
+    "0f717292735d",
+    "66b018ccb046"
    ],
    "pode repetir por favor?": [
     "bae12fecdaa0",
@@ -10798,11 +10962,11 @@
    ],
    "por": [
     "41e5f6b42029",
-    null
+    "2eaf83f19fde"
    ],
    "pôr": [
     "70394068ed0e",
-    null
+    "3c45ad6a1c8d"
    ],
    "porto": [
     "94a861100244",
@@ -11096,6 +11260,18 @@
     "e4fe12e30706",
     null
    ],
+   "quero falar com a mulher": [
+    "ef1bfb12f00e",
+    "817addb68226"
+   ],
+   "quero mais dois pães": [
+    "4140d06e38f9",
+    "044da95b20b8"
+   ],
+   "quero pão e limão": [
+    "8966cb466901",
+    "9f5f4491e885"
+   ],
    "quero viajar mais": [
     "5940991b1161",
     "c8d1c4a20963"
@@ -11132,9 +11308,21 @@
     "5fed5add716d",
     null
    ],
+   "restaurante": [
+    "e1b5ce2a8c94",
+    "b1bca0a7026b"
+   ],
+   "rio": [
+    "3c4296ef016f",
+    "4722be4db6d6"
+   ],
+   "rosa": [
+    "fd62217e3a7d",
+    "9a96004eb16c"
+   ],
    "rua": [
     "6a83a45ba8dd",
-    null
+    "964301747a60"
    ],
    "sábado": [
     "9183d76ed4de",
@@ -11254,11 +11442,15 @@
    ],
    "sim": [
     "847c4ffab1b8",
-    null
+    "4d3540f6b1ea"
    ],
    "sim ao lado da janela": [
     "0e1beb54d634",
     "31a9365bc075"
+   ],
+   "sim de manhã tomo café": [
+    "a3b1fd42c931",
+    "9bfdc5ceb05e"
    ],
    "sim e todos os domingos visitávamos a avó": [
     "1d02c4a8b109",
@@ -11418,7 +11610,7 @@
    ],
    "telemóvel": [
     "8b0d4da597f9",
-    null
+    "29264ba10b62"
    ],
    "televisão": [
     "c6e541dbf5ad",
@@ -11515,6 +11707,10 @@
    "tenho trinta anos": [
     "664f7ce3e545",
     "4ff584380cb7"
+   ],
+   "tenho um filho e um trabalho novo": [
+    "27b5f4ce231f",
+    "65d9e22d0107"
    ],
    "tenho uma consulta às dez": [
     "b53aeff29aff",
@@ -11618,7 +11814,7 @@
    ],
    "trabalho": [
     "53803ff17480",
-    null
+    "5331a542d04a"
    ],
    "trabalho de segunda a sexta": [
     "48d58b60e884",
@@ -12342,6 +12538,14 @@
     "ced78ab18045",
     "9f565c091793"
    ],
+   "asa": [
+    "2d39c9903bac",
+    null
+   ],
+   "assa": [
+    "8e1b7d1d1005",
+    null
+   ],
    "até": [
     "7c55f677ca1b",
     null
@@ -12374,8 +12578,16 @@
     "81a905492b5f",
     null
    ],
+   "aviões": [
+    "187f9874185d",
+    null
+   ],
    "avó": [
     "439056020c5c",
+    null
+   ],
+   "avô": [
+    "600bf6ec4f58",
     null
    ],
    "avós": [
@@ -12510,6 +12722,10 @@
     "fe6a87309f08",
     null
    ],
+   "caça": [
+    "e5f37497c81c",
+    null
+   ],
    "café": [
     "933b9fe7ecc8",
     null
@@ -12544,6 +12760,10 @@
    ],
    "caro": [
     "aea7742ea931",
+    null
+   ],
+   "carro": [
+    "3f852747b5e0",
     null
    ],
    "carta": [
@@ -13526,12 +13746,20 @@
     "25289a4a6868",
     null
    ],
+   "filho": [
+    "9b9a8216c59d",
+    null
+   ],
    "filme": [
     "8e9e63661c4f",
     null
    ],
    "fim": [
     "a73b25a0115f",
+    null
+   ],
+   "fio": [
+    "95a8eacd70c6",
     null
    ],
    "fique": [
@@ -13846,6 +14074,10 @@
     "0bc6923f87b1",
     null
    ],
+   "lã": [
+    "59a4f63cdde0",
+    null
+   ],
    "lado": [
     "f1700a74c464",
     null
@@ -13890,6 +14122,14 @@
     "813ad346a1a4",
     null
    ],
+   "limão": [
+    "d3a2c49d3fb8",
+    null
+   ],
+   "limões": [
+    "13eba8ddc124",
+    null
+   ],
    "lisboa": [
     "65372319e54a",
     null
@@ -13920,6 +14160,14 @@
    ],
    "mais": [
     "4211c78dbd31",
+    null
+   ],
+   "mão": [
+    "601a680bc5c4",
+    null
+   ],
+   "mãos": [
+    "1853b9294ded",
     null
    ],
    "março": [
@@ -14458,6 +14706,10 @@
     "60773f39e9c7",
     null
    ],
+   "pães": [
+    "ca8a3d879d1d",
+    null
+   ],
    "pagar": [
     "0d40082f9c4e",
     null
@@ -14530,6 +14782,10 @@
     "296720a703b3",
     null
    ],
+   "pêra": [
+    "304a99800538",
+    null
+   ],
    "percebi": [
     "f10c22f1878f",
     null
@@ -14556,6 +14812,10 @@
    ],
    "pode": [
     "d0ed0aa4be62",
+    null
+   ],
+   "pôde": [
+    "a76fa337ea88",
     null
    ],
    "pode ajudar-me?": [
@@ -16048,6 +16308,14 @@
     "82a6d91edfbd",
     null
    ],
+   "asa": [
+    "927d5c38a050",
+    null
+   ],
+   "assa": [
+    "bf8ce7b6278d",
+    null
+   ],
    "até amanhã marta": [
     "0217f62f3b05",
     "f6b2955a92d4"
@@ -16078,6 +16346,22 @@
    ],
    "autocarro": [
     "e1edfac2591d",
+    null
+   ],
+   "avião": [
+    "c812d2a2ce98",
+    null
+   ],
+   "aviões": [
+    "f6170f61d9ea",
+    null
+   ],
+   "avó": [
+    "a70654a7faa1",
+    null
+   ],
+   "avô": [
+    "81c7c4efb093",
     null
    ],
    "azul": [
@@ -16232,6 +16516,10 @@
     "0a4b4d7c939d",
     null
    ],
+   "caça": [
+    "3a28090e2891",
+    null
+   ],
    "café": [
     "7e7b511edc23",
     null
@@ -16262,6 +16550,10 @@
    ],
    "caro": [
     "778e5772ec4f",
+    null
+   ],
+   "carro": [
+    "be265d80b764",
     null
    ],
    "cartão": [
@@ -17180,6 +17472,10 @@
     "dc353450998d",
     null
    ],
+   "filho": [
+    "23f8a36d0464",
+    null
+   ],
    "filhos": [
     "95798271ad91",
     null
@@ -17194,6 +17490,10 @@
    ],
    "fim": [
     "5879442c0a3d",
+    null
+   ],
+   "fio": [
+    "9b3b9d8ff9df",
     null
    ],
    "fiquei": [
@@ -17460,6 +17760,14 @@
     "297877d7a0a8",
     null
    ],
+   "lá": [
+    "139984001ede",
+    null
+   ],
+   "lã": [
+    "3433955f5fcc",
+    null
+   ],
    "lado": [
     "46304e4bd392",
     null
@@ -17494,6 +17802,14 @@
    ],
    "licença": [
     "2350073022ce",
+    null
+   ],
+   "limão": [
+    "4bc133330f61",
+    null
+   ],
+   "limões": [
+    "1df5a1ed21a3",
     null
    ],
    "livre": [
@@ -17542,6 +17858,14 @@
    ],
    "manhã": [
     "c52017151b01",
+    null
+   ],
+   "mão": [
+    "a3d78af52bdc",
+    null
+   ],
+   "mãos": [
+    "7a9e1fa38356",
     null
    ],
    "março": [
@@ -18108,6 +18432,10 @@
     "970841d99050",
     "8c28e89f0dac"
    ],
+   "pães": [
+    "40e772ea187e",
+    null
+   ],
    "pago": [
     "d3a4b7b44ce8",
     null
@@ -18126,6 +18454,10 @@
    ],
    "palavra-passe": [
     "487a4060a002",
+    null
+   ],
+   "pão": [
+    "c37a2560d45e",
     null
    ],
    "para": [
@@ -18164,6 +18496,10 @@
     "58426162f258",
     null
    ],
+   "pé": [
+    "eeef3d43e2be",
+    null
+   ],
    "peixe": [
     "77e5f067698e",
     null
@@ -18178,6 +18514,10 @@
    ],
    "pequeno-almoço": [
     "302aedcbb1e3",
+    null
+   ],
+   "pêra": [
+    "94c9e7e430e7",
     null
    ],
    "percebi": [
@@ -18206,6 +18546,10 @@
    ],
    "pode": [
     "1193da08c037",
+    null
+   ],
+   "pôde": [
+    "4bbc6a7e0bcb",
     null
    ],
    "pode pôr num saco": [
@@ -19393,6 +19737,7 @@
    "a4c98eba4a0c",
    "b2939b8d452e",
    "0aab43a805f3",
+   "4779e285ef45",
    "cea5eeed9abe",
    "94b360e22269",
    "9f6c60f6197d",
@@ -19772,6 +20117,7 @@
    "3dd00efa154c",
    "454e1de54292",
    "4a07b1ad7fd1",
+   "90437690c265",
    "5d1afd57f9f2",
    "7e7b511edc23",
    "4c08740b91f2",
@@ -20182,6 +20528,7 @@
    "e7a8a789fa25",
    "e917a0f53e5e",
    "2877b600667d",
+   "317e6dfe64bf",
    "f43066c190e5",
    "badb76fd9db9",
    "34f9195cd8bf",
@@ -20344,6 +20691,7 @@
    "aadb39e219e3",
    "1a3688855203",
    "07c29fbe5152",
+   "81b1475fafdf",
    "df7bccd1a91d",
    "bd596dc02672",
    "747cef9c7fe9",
@@ -20365,6 +20713,7 @@
    "489f62595982",
    "02ef22455c0a",
    "4f1687ad7176",
+   "9925eac3c8a5",
    "347ad4f9a123",
    "344fd86689a2",
    "b13de9e29d5e",
@@ -20482,6 +20831,7 @@
    "332a1ed7dc62",
    "454e1de54292",
    "4a07b1ad7fd1",
+   "90437690c265",
    "4c08740b91f2",
    "87590896a53a",
    "d9bdbb4ac688",
@@ -20639,6 +20989,7 @@
    "3432b2e06d49",
    "1c210955c2e5",
    "847c4ffab1b8",
+   "4d3540f6b1ea",
    "a2e275ef765c",
    "ad2c19b32f75",
    "b1c551204e76",
@@ -20648,6 +20999,7 @@
    "0350f91e1d43",
    "e7e6ef0bab34",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "112198a665de",
    "7567ecce03ee",
    "02b0ee3bbd10",
@@ -20694,6 +21046,7 @@
    "2fbd418eadcb",
    "633e40ef4b09",
    "db39b86c0599",
+   "cd1ea077db96",
    "ab055cae5e34",
    "f2c7da7c69e5",
    "38fb400e38a1",
@@ -20750,10 +21103,12 @@
    "d86f78bf7381",
    "0a135366ce37",
    "e692202f0217",
+   "4552ff1c54d2",
    "83a8a9220564",
    "39cd820041bf",
    "6976cc7062ac",
    "70394068ed0e",
+   "3c45ad6a1c8d",
    "8fbcda109a5d",
    "900cf97c3d49",
    "2647f54d6667",
@@ -20909,6 +21264,7 @@
    "3dc1a628e0fe",
    "454e1de54292",
    "4a07b1ad7fd1",
+   "90437690c265",
    "7e7b511edc23",
    "4c08740b91f2",
    "612df63e654c",
@@ -21350,6 +21706,7 @@
    "22b971cb8394",
    "774d655163f9",
    "847c4ffab1b8",
+   "4d3540f6b1ea",
    "112198a665de",
    "7567ecce03ee",
    "4328fe9f1522",
@@ -21360,9 +21717,11 @@
    "65c4cea2d14a",
    "e107b37cae1e",
    "e692202f0217",
+   "4552ff1c54d2",
    "39cd820041bf",
    "6976cc7062ac",
    "70394068ed0e",
+   "3c45ad6a1c8d",
    "d0ed0aa4be62",
    "f522e85cae76",
    "61b15f661a52",
@@ -21785,6 +22144,7 @@
    "1f8dd36f1f76",
    "100a10b47b9b",
    "db39b86c0599",
+   "cd1ea077db96",
    "ab055cae5e34",
    "e107b37cae1e",
    "6976cc7062ac",
@@ -21880,6 +22240,7 @@
    "d0333c53c21a",
    "36ff40c1ad8b",
    "e5ce3e6fdc30",
+   "301b45bb4953",
    "f895c05e2f78",
    "59213d846803",
    "264736c7a33a",
@@ -21892,6 +22253,7 @@
    "7bde77c83670",
    "e52e9956dcdd",
    "204c5e95b786",
+   "216be47c56fd",
    "ba9fd26f96c0",
    "ac0aee43eed6",
    "6a6d98b2b777",
@@ -22353,6 +22715,7 @@
    "52e09deef543",
    "ac1b3ce40d01",
    "53803ff17480",
+   "5331a542d04a",
    "1f3a422a3bef",
    "8fefce6d06ef",
    "498580335451",
@@ -22407,6 +22770,7 @@
    "d5fc8113f28b",
    "c7f8beb03b0c",
    "8b0d4da597f9",
+   "29264ba10b62",
    "c068d11f84d5",
    "8ccde8d271f2",
    "62129b7f94ec",
@@ -22606,6 +22970,7 @@
    "71cd8cc1a817",
    "df7bccd1a91d",
    "4f1687ad7176",
+   "9925eac3c8a5",
    "ff1ee93b5c2f",
    "0ce0315781e5",
    "c38ddea328e8",
@@ -22637,6 +23002,7 @@
    "16cb460687f8",
    "a263bb041927",
    "e5ce3e6fdc30",
+   "301b45bb4953",
    "fd8f13611445",
    "7bde77c83670",
    "3f44d34ec355",
@@ -23033,6 +23399,7 @@
    "0b277063f761",
    "1fb606e9d030",
    "db39b86c0599",
+   "cd1ea077db96",
    "10259fd8a847",
    "6976cc7062ac",
    "35f15a9e93e6",
@@ -23121,6 +23488,7 @@
    "772e2e989434",
    "5d4ed9b9ecd6",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "b2afb33a5b91",
    "dc66982a1ef5",
    "a7c15f36e1c5",
@@ -23217,6 +23585,7 @@
    "4e0513a74e17",
    "4d6b6c9b66da",
    "1d03a9419686",
+   "847671514a4b",
    "1abd83919701",
    "6df96a94f6f7",
    "d1999f4862e5",
@@ -23423,6 +23792,7 @@
    "aa20414988c2",
    "c38ddea328e8",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "255c3cde94c3",
    "03056783ddfc",
    "e59ad6b91b2d",
@@ -23485,6 +23855,7 @@
    "259f06d97058",
    "302aedcbb1e3",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "dc66982a1ef5",
    "d2a293bf13b5",
    "3c3112b1e974",
@@ -23800,6 +24171,7 @@
    "65651972c32e",
    "bee9a8534985",
    "4a07b1ad7fd1",
+   "90437690c265",
    "d9bdbb4ac688",
    "9bbce5fcda66",
    "0d40082f9c4e",
@@ -24618,6 +24990,7 @@
    "22b971cb8394",
    "4211c78dbd31",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "4328fe9f1522",
    "ff7e0a354e21",
    "2e5c0eed2842",
@@ -25059,6 +25432,7 @@
    "0ce0315781e5",
    "22b971cb8394",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "4cb57bd35372",
    "0b277063f761",
    "2e5c0eed2842",
@@ -25068,6 +25442,7 @@
    "0caad066ce5a",
    "e107b37cae1e",
    "e692202f0217",
+   "4552ff1c54d2",
    "d0ed0aa4be62",
    "03056783ddfc",
    "910906cd5bda",
@@ -25108,6 +25483,7 @@
    "e45b42655756",
    "c0458da07cd4",
    "1d03a9419686",
+   "847671514a4b",
    "38bd74b8c5cb",
    "e700ac3476c9",
    "2899c74228ea",
@@ -25273,6 +25649,7 @@
    "dfed107980d2",
    "30cc99ddb16e",
    "4418bab0680d",
+   "6567214e8764",
    "eca56fc5222c",
    "11f45530dbb0",
    "3b4cad17e1a8",
@@ -25434,6 +25811,7 @@
    "332a1ed7dc62",
    "454e1de54292",
    "4a07b1ad7fd1",
+   "90437690c265",
    "d9bdbb4ac688",
    "6cee38c9b39c",
    "04358f778d07",
@@ -25719,6 +26097,7 @@
    "20faa9873ec7",
    "df396fa1841b",
    "41e5f6b42029",
+   "2eaf83f19fde",
    "6ab5d428fad5",
    "e325787581a3",
    "6bfc3f27a640",
@@ -25806,6 +26185,7 @@
    "df7e23bb9f23",
    "a120d01129ea",
    "0aab43a805f3",
+   "4779e285ef45",
    "d1417b72579e",
    "0250280af7bb",
    "544064f7e5e5",
@@ -25839,6 +26219,7 @@
    "3dc1a628e0fe",
    "454e1de54292",
    "4a07b1ad7fd1",
+   "90437690c265",
    "5d1afd57f9f2",
    "c9975aa746a9",
    "f1d83e89b387",
@@ -25866,6 +26247,7 @@
    "22b971cb8394",
    "774d655163f9",
    "847c4ffab1b8",
+   "4d3540f6b1ea",
    "10259fd8a847",
    "e107b37cae1e",
    "6976cc7062ac",
@@ -26295,6 +26677,7 @@
    "c38ddea328e8",
    "4211c78dbd31",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "10259fd8a847",
    "e107b37cae1e",
    "35f15a9e93e6",
@@ -26348,6 +26731,7 @@
    "944edb40a3c6",
    "29047953a226",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "410fb2f20fc4",
    "32796e41c91f",
    "38bd74b8c5cb",
@@ -26550,6 +26934,7 @@
    "0bc1908c52a1",
    "20c1a2c2f7f0",
    "a167c006ca3d",
+   "93dd9ffaf3b0",
    "274959526f37",
    "89081c782268",
    "91d2d1ac762a",
@@ -26594,6 +26979,7 @@
    "9df7be5d6f62",
    "12d2f441811d",
    "09c21923ac91",
+   "c7ae46944370",
    "412289ffbbae",
    "b2baf056d08b",
    "231326042f56",
@@ -26788,6 +27174,7 @@
    "de0816591146",
    "a114d19a8616",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "5dc5f22c3c39",
    "1abd83919701",
    "38bd74b8c5cb",
@@ -27167,6 +27554,7 @@
    "687daca43f71",
    "9de1cbd6e94e",
    "db39b86c0599",
+   "cd1ea077db96",
    "10259fd8a847",
    "910906cd5bda",
    "ddfc7cde6f0d",
@@ -27246,6 +27634,7 @@
    "1cec068e74bb",
    "9df7be5d6f62",
    "09c21923ac91",
+   "c7ae46944370",
    "412289ffbbae",
    "b2baf056d08b",
    "231326042f56",
@@ -27647,6 +28036,7 @@
    "772e2e989434",
    "5d4ed9b9ecd6",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "bd7206b792d1",
    "b9d7372e695b",
    "cbe9e2b02a10",
@@ -27916,6 +28306,7 @@
    "8a834d5e3909",
    "66f75e64eff5",
    "6a83a45ba8dd",
+   "964301747a60",
    "abdc97501cf4",
    "df247738cab2",
    "5a1cb820e08c",
@@ -27925,6 +28316,7 @@
    "797720b5284a",
    "9e24548a0c1a",
    "f93d24694316",
+   "11cec88504a7",
    "2ba8b238167b",
    "f011625e9b7f",
    "8a8d6a3f4320",
@@ -28126,6 +28518,7 @@
    "0caad066ce5a",
    "e107b37cae1e",
    "e692202f0217",
+   "4552ff1c54d2",
    "d0ed0aa4be62",
    "eeba1eed9161",
    "184fd4eaf933",
@@ -28180,6 +28573,7 @@
    "f0ce3adbb6b7",
    "afe67f001793",
    "1d03a9419686",
+   "847671514a4b",
    "dab18b5984be",
    "c640e0b99e5b",
    "ab2ce3b81e8b",
@@ -28200,6 +28594,7 @@
    "7e9bbea05a14",
    "8786fce5311a",
    "a167c006ca3d",
+   "93dd9ffaf3b0",
    "69c704328943",
    "1a3920d18843",
    "091ed6e524c2",
@@ -28256,6 +28651,7 @@
    "fa8a6276e9b7",
    "ce1abab48c13",
    "63873efbf4bf",
+   "7477f39ac559",
    "d291cb50b7f8",
    "0b2e7d77ae2b",
    "87322c09817d",
@@ -28578,6 +28974,7 @@
    "e04afd3b4bec",
    "4211c78dbd31",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "100a10b47b9b",
    "910906cd5bda",
    "104d719d2b39",
@@ -28635,6 +29032,7 @@
    "d12902108c81",
    "6072dac81e2b",
    "41e5f6b42029",
+   "2eaf83f19fde",
    "1eb69e0893c6",
    "427c1b18a1ed",
    "24c5dc5027eb",
@@ -28979,9 +29377,11 @@
    "687daca43f71",
    "774d655163f9",
    "847c4ffab1b8",
+   "4d3540f6b1ea",
    "4211c78dbd31",
    "ca3286cc3b1d",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "4328fe9f1522",
    "ff7e0a354e21",
    "e107b37cae1e",
@@ -29246,6 +29646,7 @@
    "78aaefe069f1",
    "79fd844018c4",
    "b601cd039bda",
+   "dfd6cf60ceb6",
    "7ff7b2403ea6",
    "5119b43bb381",
    "a9f0d05cde7d",
@@ -29415,6 +29816,7 @@
    "687daca43f71",
    "774d655163f9",
    "e28fb0a11fe2",
+   "bb07749a5c64",
    "220bc498a709",
    "1de0b48f293a",
    "23013995e968",
@@ -29485,6 +29887,7 @@
    "3d096b0ad2c4",
    "afe67f001793",
    "1d03a9419686",
+   "847671514a4b",
    "12812a805584",
    "13cbf7315eb9",
    "f516e34a9309",
@@ -29506,6 +29909,7 @@
    "a2df181eb236",
    "1193da08c037",
    "41e5f6b42029",
+   "2eaf83f19fde",
    "1c3c519437f1",
    "6a2cef83c965",
    "b3c9ac5cf430",

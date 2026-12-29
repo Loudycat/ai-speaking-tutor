@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
-import type { Voice } from "@/lib/course";
+import type { Voice, Word } from "@/lib/course";
+import { useActiveCourse } from "@/lib/courseStore";
 import { listenMessage, scoreSpeech, useListen, type Score } from "@/lib/listen";
 import { sfx } from "@/lib/sfx";
 import { speakAs, stopSpeaking } from "@/lib/speak";
@@ -63,10 +64,11 @@ export const helpName = (course: string) => (course === "en" ? "Meaning" : "Engl
 
 /**
  * One screen of the player: the stage, then what goes with it, then the buttons, which stay in reach. It fills the
- * window, and the people on the stage shrink to fit. `long`: what goes with the stage may need scrolling.
+ * window, and the people on the stage shrink to fit. `long`: what goes with the stage may need scrolling. With "stage" the stage still
+ * takes all the room that is left over, otherwise they share it.
  */
-export function Frame({ scene, children, foot, long }: { scene: ReactNode; children?: ReactNode; foot?: ReactNode; long?: boolean }) {
-  return <main className={cx("flex flex-col", long ? "min-h-dvh" : "h-dvh")}>{scene}{children && <div className={cx("shrink-0", long && "flex-1")}>{children}</div>}{foot}</main>;
+export function Frame({ scene, children, foot, long }: { scene: ReactNode; children?: ReactNode; foot?: ReactNode; long?: boolean | "stage" }) {
+  return <main className={cx("flex flex-col", long ? "min-h-dvh" : "h-dvh")}>{scene}{children && <div className={cx("shrink-0", long === true && "flex-1")}>{children}</div>}{foot}</main>;
 }
 
 /** Across the top of the stage: the way out, then what the learner is working towards. */
@@ -123,4 +125,21 @@ export function Said({ who, long, children }: { who: string; long?: boolean; chi
 /** What the learner should have said, with the words that didn't come through underlined. */
 export function Heard({ words, className }: { words: { word: string; heard: boolean }[]; className: string }) {
   return words.map((w, k) => <span key={k}><span className={cx(!w.heard && `underline decoration-wavy decoration-2 underline-offset-4 ${className}`)}>{w.word}</span> </span>);
+}
+
+/** Words with their meaning: tap one to hear it, or put it in the review. */
+export function WordChips({ words, saved, onSave, onHear, className }: { words: Word[]; saved: string[]; onSave: (w: Word) => void; onHear: (w: Word) => void; className?: string }) {
+  const lang = useActiveCourse().meta.htmlLang;
+  return (
+    <ul className={cx("flex flex-wrap gap-2", className)}>
+      {words.map((w) => (
+        <li key={w.es} className="flex items-center gap-1 rounded-full bg-surface-2 py-0.5 pr-1 pl-4">
+          <button type="button" onClick={() => onHear(w)} className="flex min-h-10 items-center gap-2 text-left"><b lang={lang}>{w.es}</b><span className="text-ink-muted">{w.en}</span></button>
+          {saved.includes(w.es)
+            ? <span className="grid size-10 place-items-center text-success"><Icon name="check" size={18} strokeWidth={3} label="Saved" /></span>
+            : <button type="button" aria-label={`Save ${w.es} to review`} onClick={() => onSave(w)} className="grid size-10 place-items-center rounded-full text-accent-ink hover:bg-primary-soft"><Icon name="plus" size={18} /></button>}
+        </li>
+      ))}
+    </ul>
+  );
 }

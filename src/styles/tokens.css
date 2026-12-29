@@ -136,6 +136,12 @@
   --shadow-glow: 0 6px 0 #4a24a6;
   --shadow-glass: 0 0 0 1px var(--color-line);
   --grain-opacity: 0;
+
+  /* Room for the notch and the home indicator, in the installed app. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 /* Reduced motion: collapse all durations so every transition is instant. */

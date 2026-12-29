@@ -8412,6 +8412,10 @@
     "ccf6cddecf19",
     null
    ],
+   "abuelo": [
+    "ebb190b7d424",
+    "dcf0e5ebb3e3"
+   ],
    "abuelos": [
     "c9118bbde190",
     null
@@ -8450,7 +8454,7 @@
    ],
    "ahora": [
     "9351a73bbc64",
-    null
+    "bd7b539c7f00"
    ],
    "ahora trabajo en casa": [
     "bc4334770a46",
@@ -8568,6 +8572,10 @@
     "8c33b745d1cb",
     null
    ],
+   "azúcar": [
+    "2b17f36b491f",
+    "22d61113769e"
+   ],
    "bailar": [
     "3a05bd588d10",
     null
@@ -8592,9 +8600,21 @@
     "08de0d832df5",
     null
    ],
+   "barco": [
+    "e22d12b8ce52",
+    "f766af09d1bf"
+   ],
    "bate los huevos": [
     "6beea2c811ec",
     "711f8c32eb82"
+   ],
+   "bebe": [
+    "77f86f42c95c",
+    "65b11deecf3e"
+   ],
+   "bebé": [
+    "80b55d4e61da",
+    "9c5c4f398f69"
    ],
    "beber": [
     "8dac5b1b4705",
@@ -8700,6 +8720,10 @@
     "8d1c69165dba",
     null
    ],
+   "calle": [
+    "ade35d82db70",
+    "1cc27849c54d"
+   ],
    "calor": [
     "2deeb84534dd",
     null
@@ -8712,9 +8736,21 @@
     "1ab38d868f42",
     null
    ],
+   "canto": [
+    "26ab10f8353c",
+    "ff036d364dff"
+   ],
+   "cantó": [
+    "017eeb93e77d",
+    "5c8d0a9b11e1"
+   ],
    "caro": [
     "b601cd039bda",
-    null
+    "dfd6cf60ceb6"
+   ],
+   "carro": [
+    "20bcc3d5f86f",
+    "08d56ce3bed4"
    ],
    "carta": [
     "38c2f754249f",
@@ -8722,15 +8758,23 @@
    ],
    "casa": [
     "c43bb0ab5d88",
-    null
+    "e46e6d00e4c1"
    ],
    "casada": [
     "1b2640754b28",
     null
    ],
+   "cena": [
+    "bd7a1f4fd95b",
+    "502116ac9138"
+   ],
    "cenado": [
     "5dcaa43b641b",
     null
+   ],
+   "cenamos en casa gracias": [
+    "cc756c1d14a5",
+    "bd6e002ddaf4"
    ],
    "ceno a las nueve": [
     "059725f81b44",
@@ -8748,9 +8792,17 @@
     "7a6eae2e0baf",
     null
    ],
+   "cero": [
+    "9b2dc742707c",
+    "34ea5a2da79c"
+   ],
    "chaqueta": [
     "ecfaa2dc42a6",
     null
+   ],
+   "chico": [
+    "20cde934675b",
+    "5edaf40c2568"
    ],
    "cinco": [
     "ab055cae5e34",
@@ -8763,6 +8815,10 @@
    "cita": [
     "e2b380517993",
     null
+   ],
+   "ciudad": [
+    "4100854a110c",
+    "97436bf1084b"
    ],
    "claro": [
     "c85ad8e7afc6",
@@ -8848,9 +8904,17 @@
     "11eaf30e3b9b",
     null
    ],
+   "coro": [
+    "82642e28ed66",
+    "a7719f11d820"
+   ],
    "correo": [
     "2b9439501ff3",
     null
+   ],
+   "corro": [
+    "5ea9262f8909",
+    "6b70e99007ba"
    ],
    "creo": [
     "14857f2bbf42",
@@ -9084,6 +9148,10 @@
     "1e7ea7054eb3",
     "45526108d60a"
    ],
+   "dime la verdad de verdad": [
+    "61407b99c2fe",
+    "76b35ecca1ce"
+   ],
    "divertido": [
     "753b63fe0d18",
     null
@@ -9172,6 +9240,10 @@
     "5ae550f9487e",
     "e46b18de13a2"
    ],
+   "el chico quiere queso": [
+    "b23a3a113fc5",
+    "7578002ac00e"
+   ],
    "el colegio estaba cerca": [
     "cb7de6276030",
     "f764b879f45e"
@@ -9184,6 +9256,10 @@
     "368cb08ac033",
     "fdfaa25e483c"
    ],
+   "el libro es de pepe": [
+    "0a42d1db9842",
+    "01eb1faf2e4e"
+   ],
    "el menú del día": [
     "c3a4b85cc060",
     "b29f2cf7b6da"
@@ -9195,6 +9271,18 @@
    "el museo": [
     "ec9a4ec40c4f",
     null
+   ],
+   "el papa está en roma": [
+    "ba40d6386d71",
+    "b46a3b910e79"
+   ],
+   "el perro corre rápido": [
+    "e35d9ff90a0a",
+    "cf9d35737e9d"
+   ],
+   "el perro de san roque no tiene rabo": [
+    "c1672ae9b8b6",
+    "61b19f3a91d2"
    ],
    "el primer día descansamos": [
     "cfd74fa278a4",
@@ -9239,6 +9327,10 @@
    "el vuelo llegó tarde y perdí el tren": [
     "136a4597e1dc",
     "96cfa3f8e3d1"
+   ],
+   "ella habló y yo hablo": [
+    "3de575188686",
+    "d84b422f28ca"
    ],
    "empiezo": [
     "64ae0817e583",
@@ -9324,6 +9416,10 @@
     "317d700bc1c4",
     null
    ],
+   "erre con erre cigarro": [
+    "58f22e7c450d",
+    "a6e643a444c6"
+   ],
    "es": [
     "3d9a8759735f",
     null
@@ -9396,6 +9492,10 @@
     "360d30879639",
     "1d4b4c81ebf8"
    ],
+   "esa mujer tiene un coche rojo": [
+    "809f106c41bb",
+    "45e2dc9ca6b2"
+   ],
    "escribe": [
     "12a333e799f5",
     null
@@ -9422,11 +9522,11 @@
    ],
    "esta": [
     "f895c05e2f78",
-    null
+    "bd18ebf070cb"
    ],
    "está": [
     "0f54a0165413",
-    null
+    "6ba44a9d15d0"
    ],
    "esta es mi amiga marta": [
     "8ab5b4d492d6",
@@ -9668,6 +9768,10 @@
     null,
     "d7d2d321a0fb"
    ],
+   "gente": [
+    "d9035e8f9b38",
+    "c04904799c30"
+   ],
    "gire": [
     "25e4320c8237",
     null
@@ -9678,7 +9782,7 @@
    ],
    "gracias": [
     "f398b85d11ae",
-    null
+    "f5bb83121bce"
    ],
    "grande": [
     "4e6c1b908401",
@@ -9687,6 +9791,14 @@
    "gripe": [
     "1dd9e89dd269",
     null
+   ],
+   "guerra": [
+    "894c09a713a8",
+    "8ca3eacc49c2"
+   ],
+   "guitarra": [
+    "cf79a59728fb",
+    "6758da51d02d"
    ],
    "gusta": [
     "dadbfa184c0f",
@@ -9710,11 +9822,19 @@
    ],
    "hablar": [
     "3ebf6ecf8234",
-    null
+    "30ac4498545e"
    ],
    "hablo": [
     "35dc9aab1277",
-    null
+    "0f3725c59e50"
+   ],
+   "habló": [
+    "da0e0265ad19",
+    "72026892eea6"
+   ],
+   "hablo con mi hermana ahora": [
+    "6861ab0eb61b",
+    "b900ed104372"
    ],
    "hablo inglés": [
     "11b17595576a",
@@ -9788,6 +9908,10 @@
     "1a62ec07a7d3",
     null
    ],
+   "hay huevos en el hotel": [
+    "7517480fbb76",
+    "497effb62434"
+   ],
    "hay mucho tráfico": [
     "a239e1132a95",
     "26cace88f388"
@@ -9846,7 +9970,7 @@
    ],
    "hermano": [
     "aee2803e26d1",
-    null
+    "0e9ba6c17bc0"
    ],
    "hermanos": [
     "9b27d443e385",
@@ -9866,7 +9990,7 @@
    ],
    "hola": [
     "1d74ef186e95",
-    null
+    "168d405aaedc"
    ],
    "hola buenas tardes": [
     null,
@@ -9879,6 +10003,10 @@
    "hola busco una chaqueta": [
     "8ca58190e5d3",
     "1c5fecdc54f6"
+   ],
+   "hola hermano cómo estás hoy?": [
+    "8d8b5c4d4500",
+    "0d1d9b9cbacb"
    ],
    "hola me llamo ana soy de kenia": [
     "3ac5e7cbe933",
@@ -9924,6 +10052,10 @@
     "ac1b3ce40d01",
     null
    ],
+   "hotel": [
+    "2877b600667d",
+    "317e6dfe64bf"
+   ],
    "hoy": [
     "3b51c1d29266",
     null
@@ -9947,6 +10079,10 @@
    "hoy he trabajado mucho": [
     "3b17dd7395e7",
     "77ccc9a9575a"
+   ],
+   "huevo": [
+    "5f3b40ab5846",
+    "9cd40423cb7d"
    ],
    "increíble": [
     "28eed5cfd13f",
@@ -9984,6 +10120,10 @@
     "5e5800cd0f0c",
     null
    ],
+   "jamón": [
+    "b33844266298",
+    "e6c5b09387bd"
+   ],
    "joven": [
     "4c5c442ecd68",
     null
@@ -10016,6 +10156,10 @@
     "fec16ee0743f",
     null
    ],
+   "la calle es pequeña": [
+    "c19459b71950",
+    "ba1c7763f5cd"
+   ],
    "la ducha no funciona": [
     "c4e4a52b6820",
     "a3d394cc7c58"
@@ -10023,6 +10167,10 @@
    "la farmacia": [
     "9c9f03a1f6aa",
     null
+   ],
+   "la gente come jamón": [
+    "c293123c99fc",
+    "d1c511011c33"
    ],
    "la plaza": [
     "1582ef343b34",
@@ -10044,9 +10192,21 @@
     "040dd879f775",
     "ea7ed70c0d6b"
    ],
+   "la vaca bebe agua": [
+    "2c10a59616d7",
+    "bec29865c3f8"
+   ],
+   "lado": [
+    "6ae045740062",
+    "4a904774a755"
+   ],
    "las": [
     "96dcd3a8a1c5",
     null
+   ],
+   "lavar": [
+    "483f7f2bbd19",
+    "d7d0b608201f"
    ],
    "leer": [
     "7ff6f6d430fe",
@@ -10064,6 +10224,10 @@
     "c26389a451c2",
     null
    ],
+   "libro": [
+    "f04858aa705a",
+    "699f07892693"
+   ],
    "llama": [
     "3a6988cfa558",
     null
@@ -10071,6 +10235,10 @@
    "llamas": [
     "b45e8515eb29",
     null
+   ],
+   "llave": [
+    "926849fb78e8",
+    "5893d9cfd04a"
    ],
    "llevo": [
     "137b16b51e05",
@@ -10120,6 +10288,10 @@
     "917c91347a3b",
     "f81d91f67ba6"
    ],
+   "los zapatos son de zaragoza": [
+    "0c6e96c1a1d9",
+    "3bedfe426450"
+   ],
    "luego": [
     "851fc20be81b",
     null
@@ -10147,6 +10319,10 @@
    "mañana": [
     "4af87a322c7b",
     "72d80ca1d7b6"
+   ],
+   "mañana el niño va a españa": [
+    "6d2204becbda",
+    "3fb21b2fc75b"
    ],
    "marido": [
     "e77c70af69cf",
@@ -10224,6 +10400,10 @@
     null,
     "f3c6170e11f5"
    ],
+   "me llamo yolanda y quiero pollo": [
+    "28c247aadc40",
+    "368490c26a67"
+   ],
    "me lo llevo": [
     "7d9efa311194",
     null
@@ -10270,7 +10450,7 @@
    ],
    "mesa": [
     "1d03a9419686",
-    null
+    "847671514a4b"
    ],
    "méxico": [
     "d9abf67700b7",
@@ -10316,6 +10496,10 @@
     "9b9f1030eca3",
     "65d9325b3046"
    ],
+   "mi mesa es negra": [
+    "09c7ab3d434d",
+    "d12cab71b9d5"
+   ],
    "mi mujer": [
     "bc0f34eb03fd",
     "ee585dcd808f"
@@ -10324,6 +10508,10 @@
     "abce610fb55a",
     "798e7f302e4a"
    ],
+   "mi papá está aquí": [
+    "4fa1c9e4e040",
+    "f5e047e51980"
+   ],
    "mi piso tiene dos dormitorios": [
     "8e4c3150c0c0",
     "7cda721a90d6"
@@ -10331,6 +10519,14 @@
    "mi piso tiene dos dormitorios y está en el centro": [
     "8c9a6e54e21f",
     "14a87e8e67da"
+   ],
+   "mi viaje es en julio": [
+    "99840bff56bd",
+    "556b357726e7"
+   ],
+   "miedo": [
+    "a9938a3203b3",
+    "da057f0eb244"
    ],
    "mis": [
     "267889e580e7",
@@ -10374,7 +10570,7 @@
    ],
    "mujer": [
     "e89bbf40320c",
-    null
+    "8767d71b70fe"
    ],
    "museo": [
     "92ae6288882d",
@@ -10418,7 +10614,7 @@
    ],
    "nada": [
     "bc83d4db2156",
-    null
+    "f587be0b9a1e"
    ],
    "nada más gracias": [
     "209c068a6f28",
@@ -10427,6 +10623,10 @@
    "nadar": [
     "89072b850225",
     null
+   ],
+   "naranja": [
+    "a46bbc456194",
+    "17d42fdf40bd"
    ],
    "necesito": [
     "71fd1d6bdf10",
@@ -10456,9 +10656,13 @@
     "42f29cb9d01a",
     "92ee7aa05aee"
    ],
+   "niño": [
+    "4e12dbf642dc",
+    "3fa9bd33161c"
+   ],
    "no": [
     "4a3f5d21205d",
-    null
+    "510effbb3ce9"
    ],
    "no está cerca de la estación": [
     "bf70f2f7589e",
@@ -10508,13 +10712,17 @@
     "f8e00f7fec64",
     "afa710ce7e7c"
    ],
+   "no tengo uno": [
+    "63d57e1a17e3",
+    "be03acf82d58"
+   ],
    "no trabajo": [
     "6d8158ea33f8",
     "cdbc84e89219"
    ],
    "noche": [
     "9ca855d43eba",
-    null
+    "8a68dd18ba2d"
    ],
    "normalmente me levanto a las siete": [
     "4a248e48a763",
@@ -10572,6 +10780,10 @@
     "12f08bdbba18",
     "84eb1a7e9872"
    ],
+   "pablito clavó un clavito": [
+    "6d0a3d6eb4ed",
+    "e0e9d6a2422f"
+   ],
    "padre": [
     "5171003db064",
     null
@@ -10596,6 +10808,14 @@
     "0a2cb7f6e33c",
     null
    ],
+   "papa": [
+    "581c39421491",
+    "bd177c726d7e"
+   ],
+   "papá": [
+    "4d5230255a0f",
+    "fff277cc4e21"
+   ],
    "paquete": [
     "85144ec8d211",
     null
@@ -10615,6 +10835,10 @@
    "para esta noche": [
     "20bd95288fb2",
     "51da518f1f56"
+   ],
+   "para mí la pera es cara": [
+    "2b12cb17adc6",
+    "6c86cb96ba01"
    ],
    "para mí un té y una tortilla por favor": [
     "7a3a7eec5dee",
@@ -10644,6 +10868,10 @@
     "d74ef5cc0c3d",
     null
    ],
+   "pelo": [
+    "d84d83b8f7eb",
+    "f273ef0f6dc2"
+   ],
    "pena": [
     "bfc59f0a77ca",
     null
@@ -10655,6 +10883,10 @@
    "pequeño": [
     "1201bd449e5a",
     null
+   ],
+   "pera": [
+    "120b973d752b",
+    "630b82ed9525"
    ],
    "perdí el tren": [
     "2148442efaa3",
@@ -10684,6 +10916,22 @@
     null,
     "12fdc794cb95"
    ],
+   "pero": [
+    "15818b651577",
+    "73cb4ce977b6"
+   ],
+   "pero yo quiero otro perro": [
+    "bb9532b31bb5",
+    "6a9fc0153e72"
+   ],
+   "perra": [
+    "6d262f35565d",
+    "816f2c8b22c7"
+   ],
+   "perro": [
+    "b749967b5519",
+    "41ffc0f157a7"
+   ],
    "personas": [
     "0841a6148f40",
     null
@@ -10712,6 +10960,14 @@
     "3f9bcfaa65a0",
     null
    ],
+   "poco a poco": [
+    "c0c5cf0177aa",
+    "c6c0c5f5887d"
+   ],
+   "pollo": [
+    "c46726acbcbf",
+    "a8759ba0e798"
+   ],
    "pon": [
     "5b27bd83670e",
     null
@@ -10727,6 +10983,10 @@
    "por favor": [
     "34ab5872e42a",
     "fc1e8b057a86"
+   ],
+   "por la noche toco la guitarra": [
+    "ee515634a049",
+    "791f80cdff57"
    ],
    "por la tarde": [
     "c4fa2a614e4c",
@@ -10912,9 +11172,17 @@
     "d7efa8a94e4a",
     "2f4404bb9472"
    ],
+   "queso": [
+    "e370a6d4e045",
+    "bdc474843679"
+   ],
    "quién": [
     "190107ec48d5",
     null
+   ],
+   "quién llega esta noche?": [
+    "2bc35dd3510d",
+    "f9b2c6de153d"
    ],
    "quiere dejar un mensaje?": [
     "9015c5e45528",
@@ -10930,11 +11198,15 @@
    ],
    "quiero": [
     "59b5d9c9ebbd",
-    null
+    "a2b1c21d21d9"
    ],
    "quiero aprender a nadar": [
     "1ea5470b0558",
     "b73234d28d26"
+   ],
+   "quiero azúcar y cerezas": [
+    "f7a6f6cee9a3",
+    "ef577e403f67"
    ],
    "quiero reservar una mesa para dos": [
     "8493135fb307",
@@ -10984,6 +11256,10 @@
     "4af90c0633d7",
     null
    ],
+   "rojo": [
+    "2d4b6623352f",
+    "17a35762cbff"
+   ],
    "sábado": [
     "9183d76ed4de",
     null
@@ -11027,6 +11303,10 @@
    "semana": [
     "ab67e730a1bf",
     null
+   ],
+   "señor": [
+    "cbfd7ce2ce78",
+    "1495dd3b517f"
    ],
    "serio": [
     "b2a022538f4e",
@@ -11111,6 +11391,10 @@
    "son ochocientos euros al mes y está cerca del metro": [
     null,
     "e9bdbbc274fc"
+   ],
+   "sopa": [
+    "33585052cc1e",
+    "c1a822f67d36"
    ],
    "soy": [
     "daec9c0d8e90",
@@ -11326,7 +11610,11 @@
    ],
    "todo": [
     "9c5e8ede7a65",
-    null
+    "be6e6e62d55e"
+   ],
+   "todo está bien nada más": [
+    "d1f2414ce69c",
+    "0e0a79513514"
    ],
    "todo recto": [
     "39d28340ef41",
@@ -11411,6 +11699,14 @@
    "tren": [
     "12169a34491d",
     null
+   ],
+   "tres tigres tragan trigo": [
+    "57088db7d0c8",
+    "622d609be8b6"
+   ],
+   "tres tristes tigres": [
+    "cad0dc1cc3a7",
+    "8c1b4ba902be"
    ],
    "tres veces al día y tiene que descansar que se mejore": [
     null,
@@ -11512,6 +11808,10 @@
     "dc7f4c310b2c",
     null
    ],
+   "uno": [
+    "5ab98072bb91",
+    "4b20887e2fc7"
+   ],
    "unos pantalones": [
     "69929a59629d",
     "097e2792d441"
@@ -11520,9 +11820,17 @@
     "71451e90a814",
     null
    ],
+   "uva": [
+    "bf60dde10223",
+    "862b542cc163"
+   ],
    "va": [
     "8852d5e3176f",
     null
+   ],
+   "vaca": [
+    "49df4b3c8ded",
+    "a62a8ceaacd9"
    ],
    "vale a qué hora quedamos?": [
     null,
@@ -11588,6 +11896,10 @@
     "fb27cccde456",
     null
    ],
+   "verdad": [
+    "d1396f02da9f",
+    "c0afd6db88e2"
+   ],
    "verlo": [
     "e4e6eda509d9",
     null
@@ -11606,7 +11918,7 @@
    ],
    "viaje": [
     "e129870d7c60",
-    null
+    "8fefb51ff717"
    ],
    "viajé en tren": [
     "a44b6706ca10",
@@ -11619,6 +11931,10 @@
    "viernes": [
     "deb39ea642c3",
     null
+   ],
+   "vino": [
+    "672bfc80c48c",
+    "6088162bc8e8"
    ],
    "visité": [
     "799a083fd321",
@@ -11652,9 +11968,17 @@
     "671fc1658182",
     "a822a0c93e60"
    ],
+   "vivo en un barrio bonito": [
+    "9662665cb2df",
+    "12c237b175e0"
+   ],
    "vivo en un piso en el centro": [
     "731df2bad151",
     "88db9e85ebb1"
+   ],
+   "vivo en una ciudad grande": [
+    "f19cefe0fac0",
+    "5779c48af44f"
    ],
    "volviste": [
     "b60f2ef2c0ef",
@@ -11679,6 +12003,10 @@
    "voy a la estación": [
     "dcaf15f247c1",
     "343c006498f9"
+   ],
+   "voy a valencia en autobús": [
+    "68e3edf7d144",
+    "fa40c398edb8"
    ],
    "voy a viajar": [
     "fbf4ff03590e",
@@ -11747,6 +12075,10 @@
    "ya no vivo allí": [
     "f1b3916d3001",
     "e38b94bddfb3"
+   ],
+   "zapato": [
+    "cb560d2fc28e",
+    "0f8f7e17bccf"
    ]
   },
   "sunny": {
@@ -12038,6 +12370,10 @@
     "3f2ab52822c7",
     "0bc1738a8254"
    ],
+   "bebe": [
+    "47536043a8de",
+    null
+   ],
    "bebé": [
     "e628059c1fc8",
     null
@@ -12162,12 +12498,24 @@
     "86dbdca62fce",
     null
    ],
+   "canto": [
+    "faf303391b78",
+    null
+   ],
+   "cantó": [
+    "449b78f6c3db",
+    null
+   ],
    "carlos": [
     "fbeb0d778307",
     null
    ],
    "caro": [
     "aea7742ea931",
+    null
+   ],
+   "carro": [
+    "3f852747b5e0",
     null
    ],
    "carta": [
@@ -12330,8 +12678,16 @@
     "342b671083ac",
     null
    ],
+   "coro": [
+    "e89e452b061e",
+    null
+   ],
    "correo": [
     "07438f857cb0",
+    null
+   ],
+   "corro": [
+    "f16ae4915831",
     null
    ],
    "corta": [
@@ -13300,6 +13656,10 @@
    ],
    "hablo": [
     "3235bd3bcc34",
+    null
+   ],
+   "habló": [
+    "92207dfcd26b",
     null
    ],
    "hablo un poco de español": [
@@ -14318,6 +14678,14 @@
     "4c4f9246d36b",
     null
    ],
+   "papa": [
+    "cd2ef59f9b60",
+    null
+   ],
+   "papá": [
+    "15378873a82b",
+    null
+   ],
    "paquete": [
     "f73f10a9db0d",
     null
@@ -14426,6 +14794,10 @@
     "7647d8205b3f",
     null
    ],
+   "pera": [
+    "79df91453512",
+    null
+   ],
    "perdí": [
     "ca0093c1a2da",
     null
@@ -14460,6 +14832,10 @@
    ],
    "pero": [
     "e987607d920b",
+    null
+   ],
+   "perra": [
+    "36b4cb60ed2a",
     null
    ],
    "perro": [
@@ -16144,6 +16520,14 @@
     "d0183e6b79fa",
     null
    ],
+   "bebe": [
+    "34e16c9ab7d6",
+    null
+   ],
+   "bebé": [
+    "ed043ee8e608",
+    null
+   ],
    "bebida": [
     "12e72114c328",
     null
@@ -16252,8 +16636,20 @@
     "9850075d56fd",
     null
    ],
+   "canto": [
+    "9bebe74d94d6",
+    null
+   ],
+   "cantó": [
+    "cec8164047c2",
+    null
+   ],
    "caro": [
     "778e5772ec4f",
+    null
+   ],
+   "carro": [
+    "be265d80b764",
     null
    ],
    "casa": [
@@ -16400,8 +16796,16 @@
     "11f27637566b",
     null
    ],
+   "coro": [
+    "c6cdafc3f26c",
+    null
+   ],
    "correo": [
     "d673ea290881",
+    null
+   ],
+   "corro": [
+    "1bf118d5028a",
     null
    ],
    "creo": [
@@ -17328,6 +17732,10 @@
     "fed6361e4958",
     null
    ],
+   "habló": [
+    "c7d6f68ad1ad",
+    null
+   ],
    "hablo inglés": [
     "8238e0018f00",
     "8770ba49253f"
@@ -18224,6 +18632,14 @@
     "dc8e940957e4",
     null
    ],
+   "papa": [
+    "732b97cf4927",
+    null
+   ],
+   "papá": [
+    "1c2b363a7a28",
+    null
+   ],
    "paquete": [
     "cae23cfd351b",
     null
@@ -18320,6 +18736,10 @@
     "ff8d1e7e1ae4",
     null
    ],
+   "pera": [
+    "f1a2adcc6fd2",
+    null
+   ],
    "perdí el pasaporte": [
     "a3445f139406",
     null
@@ -18351,6 +18771,14 @@
    "perfecto muchas gracias hasta luego": [
     null,
     "0536664435e6"
+   ],
+   "pero": [
+    "73f7233d64c8",
+    null
+   ],
+   "perra": [
+    "819097517958",
+    null
    ],
    "perro": [
     "c7927075bd67",
@@ -19704,6 +20132,7 @@
    "b8fdfdf97d87",
    "956d40fea6df",
    "1d74ef186e95",
+   "168d405aaedc",
    "8accd6c09106",
    "3c71d17451fe",
    "caacb8424247",
@@ -19838,6 +20267,7 @@
    "11b17595576a",
    "a35adcca8697",
    "35dc9aab1277",
+   "0f3725c59e50",
    "fcf20b8f5d52",
    "ad473828c1a8",
    "2d525abd05c8",
@@ -20291,6 +20721,7 @@
    "354c21cb1218",
    "6e059f937ddd",
    "f398b85d11ae",
+   "f5bb83121bce",
    "b4098a8d392b",
    "e27176f461c7",
    "ffc26df4a9ba",
@@ -20517,6 +20948,7 @@
    "5ae1ea4bb345",
    "5e5800cd0f0c",
    "9c5e8ede7a65",
+   "be6e6e62d55e",
    "25e4320c8237",
    "7460c8ebd138",
    "b0c796aa4e64",
@@ -20569,6 +21001,7 @@
    "2d6c66af6be7",
    "7a6eae2e0baf",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "3575d3d87f03",
    "9294dc25491b",
    "77d0b268ab97",
@@ -20773,6 +21206,7 @@
    "2254e917c775",
    "7718863242dd",
    "f398b85d11ae",
+   "f5bb83121bce",
    "0234339cc5c9",
    "025c51c0e805",
    "168f7633cebb",
@@ -21004,6 +21438,7 @@
    "df6051af35d8",
    "f3a38fdcd5a8",
    "bc83d4db2156",
+   "f587be0b9a1e",
    "c8761f0b6c69",
    "736d27f51a0b",
    "1e382e8b9eb0",
@@ -21363,6 +21798,7 @@
    "bb952b448b17",
    "7bc0423168f2",
    "59b5d9c9ebbd",
+   "a2b1c21d21d9",
    "13b2776f52b6",
    "a095862e576e",
    "9e31e83c9ced",
@@ -21508,6 +21944,7 @@
    "8c2b8ad614bd",
    "98ff2260c5aa",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "aa855b16ede4",
    "8e345ff0e6ff",
    "47879d10d5a7",
@@ -21582,6 +22019,7 @@
    "734c65980d4d",
    "c860c7be60aa",
    "9ca855d43eba",
+   "8a68dd18ba2d",
    "766639450633",
    "b5426c11e089",
    "ebd63e6f2368",
@@ -21772,6 +22210,7 @@
    "7407ff3bd7cf",
    "6db682ea94a8",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "e21b29352c69",
    "839a97c991c9",
    "daa56032ab6c",
@@ -21960,6 +22399,7 @@
    "af1dbd64555e",
    "034a2221e157",
    "aee2803e26d1",
+   "0e9ba6c17bc0",
    "2d9c2e3ec53c",
    "5171003db064",
    "7a3bc61c0d90",
@@ -22065,6 +22505,7 @@
    "affdd0b7f355",
    "011fa40ab868",
    "e89bbf40320c",
+   "8767d71b70fe",
    "e77c70af69cf",
    "0c4ebb0bc3aa",
    "58d669b8b2b4",
@@ -22130,6 +22571,7 @@
    "65d9325b3046",
    "ba7847c6c1e3",
    "f895c05e2f78",
+   "bd18ebf070cb",
    "ebc21e1f02a0",
    "72d70ddc5faa",
    "5d831169e108",
@@ -22354,6 +22796,7 @@
    "f6d73ba88ae0",
    "aea9f5c62a3b",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "a1667db81dca",
    "9c2b854ccdd8",
    "10897dfb04f8",
@@ -22465,6 +22908,7 @@
    "6d8158ea33f8",
    "cdbc84e89219",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "8340f2c951f4",
    "b37490c63311",
    "385858acd7bc",
@@ -22739,6 +23183,7 @@
    "8c2b8ad614bd",
    "98ff2260c5aa",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "aa855b16ede4",
    "8e345ff0e6ff",
    "47879d10d5a7",
@@ -22771,6 +23216,7 @@
    "f94c08e6f742",
    "2ac049c8fe39",
    "aee2803e26d1",
+   "0e9ba6c17bc0",
    "2d9c2e3ec53c",
    "f2e4f563d3da",
    "45df5b83a2a2",
@@ -23162,6 +23608,7 @@
    "98ff2260c5aa",
    "2d6c66af6be7",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "1780c3ad086a",
    "8e345ff0e6ff",
    "47879d10d5a7",
@@ -23184,6 +23631,7 @@
    "eae8a0c60464",
    "034a2221e157",
    "aee2803e26d1",
+   "0e9ba6c17bc0",
    "7a3bc61c0d90",
    "551d9ceadb94",
    "67e8e2b4df93",
@@ -23350,6 +23798,7 @@
    "5fcc153b117d",
    "ce485975c1b3",
    "1d03a9419686",
+   "847671514a4b",
    "fd90065e8c43",
    "59e1d967665c",
    "fd8c3c86fd33",
@@ -23601,6 +24050,7 @@
    "9a8532d7bb16",
    "e917a0f53e5e",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "65f6202edb62",
    "67d4914939d8",
    "a280d6e5f53d",
@@ -23621,6 +24071,7 @@
    "e9117ecd29cd",
    "162bda68e328",
    "1d03a9419686",
+   "847671514a4b",
    "59e1d967665c",
    "fca38e885108",
    "47d93cd04c99",
@@ -23977,6 +24428,7 @@
    "22cc3f9c945f",
    "c554a6c95a7a",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "e21b29352c69",
    "9a8532d7bb16",
    "65f6202edb62",
@@ -24705,6 +25157,7 @@
    "0d4c843517b4",
    "d9ef65aa25c6",
    "1d74ef186e95",
+   "168d405aaedc",
    "2b23216521ce",
    "0c884888efb1",
    "0cdd46d14805",
@@ -24807,6 +25260,7 @@
    "c2a7bda2a2af",
    "179c161483a5",
    "f895c05e2f78",
+   "bd18ebf070cb",
    "055466ed20e6",
    "5bbb7977f041",
    "abe9fa22b618",
@@ -25231,6 +25685,7 @@
    "8c2b8ad614bd",
    "98ff2260c5aa",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "8e345ff0e6ff",
    "47879d10d5a7",
    "03a86fd11408",
@@ -25270,6 +25725,7 @@
    "b98f189e427c",
    "179c161483a5",
    "f895c05e2f78",
+   "bd18ebf070cb",
    "07ba06415b07",
    "21cea3c99a55",
    "65f6202edb62",
@@ -26076,6 +26532,7 @@
    "97f647dc6579",
    "734c65980d4d",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "a1667db81dca",
    "1ea86a7dd06d",
    "7dddcc45a30a",
@@ -26485,6 +26942,7 @@
    "d7881b517c8c",
    "97f647dc6579",
    "9ca855d43eba",
+   "8a68dd18ba2d",
    "a1667db81dca",
    "49035f7efd6c",
    "7a3bc61c0d90",
@@ -26498,6 +26956,7 @@
    "4553e8e912de",
    "1489a7d889e6",
    "f895c05e2f78",
+   "bd18ebf070cb",
    "ebc21e1f02a0",
    "70001d21bbf0",
    "48e80a12a6df",
@@ -26864,6 +27323,7 @@
    "8c7237766401",
    "f6e4bc175708",
    "f398b85d11ae",
+   "f5bb83121bce",
    "a9e06dfb0d19",
    "cc6fb531ca9d",
    "4fab55a025f7",
@@ -26882,6 +27342,7 @@
    "919cb80d10d1",
    "2c84453115c6",
    "bc83d4db2156",
+   "f587be0b9a1e",
    "53b360bc1d23",
    "e863a77a200a",
    "37e6fda125ba",
@@ -26898,6 +27359,7 @@
    "c23a5f7ca2a2",
    "243b455226a5",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "104f0c1f941b",
    "661b5032ffce",
    "a1667db81dca",
@@ -27630,6 +28092,7 @@
    "178e267c8d1f",
    "c4e7ee9eb8d6",
    "e129870d7c60",
+   "8fefb51ff717",
    "9ad26beeb8e8",
    "0525e983bb2c",
    "c5c980444b83",
@@ -27778,6 +28241,7 @@
    "92cac818fd9b",
    "97f647dc6579",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "a1667db81dca",
    "d4f676c87b06",
    "28fd1c7b1080",
@@ -27799,6 +28263,7 @@
    "1d23287e67da",
    "e917a0f53e5e",
    "c43bb0ab5d88",
+   "e46e6d00e4c1",
    "d44f943190b4",
    "86dbf4e3a895",
    "c6460fb644c8",
@@ -27979,6 +28444,7 @@
    "f1b3916d3001",
    "e38b94bddfb3",
    "9351a73bbc64",
+   "bd7b539c7f00",
    "e2a19c829365",
    "b80b6de751e0",
    "d3472a97079a",
@@ -28166,6 +28632,7 @@
    "5d5a74db2eb0",
    "64d8472b13e5",
    "1d74ef186e95",
+   "168d405aaedc",
    "2b23216521ce",
    "b8fe6596f4c1",
    "d80a9c8d33e1",
@@ -28239,6 +28706,7 @@
    "8c2b8ad614bd",
    "98ff2260c5aa",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "f514094941ad",
    "aa855b16ede4",
    "a71f1067e0e6",
@@ -28276,6 +28744,7 @@
    "d6eaa4b1e80a",
    "bbaf51c16b75",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "e21b29352c69",
    "a1667db81dca",
    "00117aa5dcdb",
@@ -28433,6 +28902,7 @@
    "273a6f4e8231",
    "092f68118710",
    "3ebf6ecf8234",
+   "30ac4498545e",
    "1cafda3cdc6d",
    "41d8b8bed5b3",
    "22ad0d281367",
@@ -28697,6 +29167,7 @@
    "8c2b8ad614bd",
    "98ff2260c5aa",
    "0f54a0165413",
+   "6ba44a9d15d0",
    "aa855b16ede4",
    "47879d10d5a7",
    "03a86fd11408",
@@ -29194,6 +29665,7 @@
    "c554a6c95a7a",
    "88eb43477bc5",
    "4a3f5d21205d",
+   "510effbb3ce9",
    "a1667db81dca",
    "7e395cb7c061",
    "2366da5ac8fb",
@@ -29312,6 +29784,7 @@
    "2ed422567cc0",
    "e304b903bec5",
    "b601cd039bda",
+   "dfd6cf60ceb6",
    "14857f2bbf42",
    "185cd85e90d5",
    "4b7371c91f77",
@@ -29641,6 +30114,7 @@
    "c2a7bda2a2af",
    "179c161483a5",
    "f895c05e2f78",
+   "bd18ebf070cb",
    "205184516369",
    "70001d21bbf0",
    "48e80a12a6df",

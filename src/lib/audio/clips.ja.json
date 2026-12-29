@@ -9168,6 +9168,10 @@
     "e30ce3d835ee",
     "37d90e83f5df"
    ],
+   "arigatou": [
+    "309ca7e9c552",
+    "64fb0ddc0917"
+   ],
    "arimasen": [
     "5eaba9b7a01e",
     null
@@ -9720,6 +9724,10 @@
     null,
     "b762777374ee"
    ],
+   "eki e ikimasu": [
+    "79fe7834317c",
+    "fb06a047d6d8"
+   ],
    "eki kara tooi desu ka?": [
     "0e93dae68eb1",
     "35295ce7725c"
@@ -9791,6 +9799,10 @@
    "ga": [
     "59a57a4a397d",
     null
+   ],
+   "gakkou e": [
+    "2856a388b625",
+    "43ae09752eff"
    ],
    "gakusei": [
     "5a7064b65a8b",
@@ -10158,11 +10170,19 @@
    ],
    "hon": [
     "82f35e830edc",
-    null
+    "75d0f821db29"
    ],
    "hon ga arimasu": [
     "d6d8bdddfc7a",
     "2b5b93c1182e"
+   ],
+   "hon'ya": [
+    "0752fd2a69b7",
+    "a0db2f08baba"
+   ],
+   "hon'ya e ikimasu": [
+    "2a06ceeaf870",
+    "38dc8eedc5f9"
    ],
    "hontō": [
     "3d42450624c4",
@@ -10199,6 +10219,10 @@
    "hyakugojuu": [
     "d67d794eb0a8",
     null
+   ],
+   "ichi": [
+    "294687056a04",
+    "a9bed9a0fc4a"
    ],
    "ichi ni san hai sanmai arimasu": [
     "3d61032ef5de",
@@ -10520,6 +10544,10 @@
     "96fe69295982",
     null
    ],
+   "itchi": [
+    "8cf43577df9d",
+    "0c183dd72c60"
+   ],
    "itsu": [
     "3ef819e10c18",
     null
@@ -10626,7 +10654,11 @@
    ],
    "kaado": [
     "7cdfaa59f329",
-    null
+    "20b41f2376b8"
+   ],
+   "kaado o kudasai": [
+    "3d4ce64dd8b3",
+    "c832011222a0"
    ],
    "kaado wa tsukaemasu ka?": [
     "129d305fb8e6",
@@ -10634,7 +10666,7 @@
    ],
    "kado": [
     "eb9bb623de75",
-    null
+    "fb825caf3fea"
    ],
    "kaemasen": [
     "6a344ece4bc5",
@@ -10800,6 +10832,10 @@
     "b9c8a85a7746",
     null
    ],
+   "kinen": [
+    "e082bddb75fc",
+    "1b8a0a1dbed7"
+   ],
    "kinō": [
     "e7cabc64ded5",
     null
@@ -10838,11 +10874,15 @@
    ],
    "kirei": [
     "6d6290a1a0be",
-    null
+    "c2709922bf7e"
+   ],
+   "kirei na sora desu ne": [
+    "5e7d4070a009",
+    "0d165f2fbfae"
    ],
    "kite": [
     "347df92172c6",
-    null
+    "b9b7364de6c2"
    ],
    "kite mite mo ii desu ka?": [
     "3c2f43b27a3a",
@@ -10850,7 +10890,11 @@
    ],
    "kitte": [
     "cd8a616f2edc",
-    null
+    "5bb5114bba96"
+   ],
+   "kitte o kudasai": [
+    "18acce49a3e2",
+    "578bb1ba0358"
    ],
    "kitte o sanmai kudasai": [
     "2fc7c22dd41b",
@@ -10875,6 +10919,14 @@
    "kōen ga ooi desu": [
     "670698a3cd0d",
     "4e16bed0d1fc"
+   ],
+   "kokai": [
+    "d8739b30b176",
+    "72e97694059b"
+   ],
+   "kokkai": [
+    "5452e1c30edd",
+    "5f6cffa99ca7"
    ],
    "koko": [
     "980fe4eda02a",
@@ -11112,6 +11164,10 @@
     "1a0da458aa76",
     null
    ],
+   "kyō wa sanpo shimashita": [
+    "a229a66de485",
+    "0d8affeb2d23"
+   ],
    "kyōto": [
     "5336d529ce68",
     null
@@ -11291,6 +11347,14 @@
    "mizu": [
     "be166dc515cc",
     null
+   ],
+   "mizu o": [
+    "8a71ff547dec",
+    "ae1330542f58"
+   ],
+   "mizu o kudasai": [
+    "cd00abcf8a68",
+    "98b88416f6b4"
    ],
    "mizu o nihon kudasai": [
     "b33370a822e3",
@@ -11578,7 +11642,11 @@
    ],
    "nihon": [
     "b8993fa72c48",
-    null
+    "80bf671e6645"
+   ],
+   "nihon e ikimasu": [
+    "139c6b83dd0d",
+    "b3b878615e69"
    ],
    "nihon ni itta koto ga arimasu": [
     "f46402e7f416",
@@ -11682,11 +11750,19 @@
    ],
    "obaasan": [
     "e4c1a09e6ec8",
-    null
+    "75945837b6d5"
    ],
    "obaasan no ie ni tomarimashita": [
     "dffabc5b10c1",
     "10b46f64cd41"
+   ],
+   "obaasan wa ogenki desu": [
+    "05c0ee3eb4f1",
+    "15204275fecc"
+   ],
+   "obasan": [
+    "d4a8275e9948",
+    "909ae70f41d0"
    ],
    "ocha": [
     "46bab95310cd",
@@ -11716,6 +11792,14 @@
     "c9cd817f91ca",
     "c786e6a2c9bc"
    ],
+   "ohayou": [
+    "c73871af6b71",
+    "4018b1151a8e"
+   ],
+   "ohayou gozaimasu": [
+    "262d06db8c8a",
+    "1ff1bf31128d"
+   ],
    "oishii": [
     "3cdc43031d3c",
     null
@@ -11739,6 +11823,14 @@
    "oiwai o kuremashita": [
     "f7c0b988af9f",
     "79b6e58b8241"
+   ],
+   "ojiisan": [
+    "f4863c90cbcb",
+    "3199bb622cae"
+   ],
+   "ojisan": [
+    "971dc3df4251",
+    "ee031b7cc8a7"
    ],
    "okaikei": [
     "62298693d0cf",
@@ -11892,9 +11984,17 @@
     "1027be5cffe6",
     "2d709dfe78af"
    ],
+   "oto": [
+    "12ce9410b3d6",
+    "8af134ef579c"
+   ],
    "otōto ga imasu": [
     "6b1f1ec12d43",
     "1bb0a74d03af"
+   ],
+   "otto": [
+    "644881c0b0cc",
+    "c1502f14113b"
    ],
    "otto wa tarō desu": [
     "b9be5132e6a4",
@@ -11958,7 +12058,11 @@
    ],
    "ringo": [
     "a1565efe136d",
-    null
+    "3de32b8fea25"
+   ],
+   "ringo o kudasai": [
+    "f8bd28f1809a",
+    "c8595b5c2b0e"
    ],
    "ringo o onegaishimasu": [
     "b765240fa806",
@@ -11991,6 +12095,14 @@
    "rusu": [
     "be4546aee0fa",
     null
+   ],
+   "ryokou": [
+    "e8d48978be93",
+    "ca33638a2802"
+   ],
+   "ryokou wa tanoshikatta desu": [
+    "882c313835e9",
+    "64a7b5b215eb"
    ],
    "ryōri": [
     "d3d30114a99b",
@@ -12027,6 +12139,22 @@
    "saizu wa nan desu ka?": [
     "5919c959cdd6",
     "c67b5da0e538"
+   ],
+   "saka": [
+    "d5bbe15b1eaa",
+    "5fea89abbd8b"
+   ],
+   "sakana": [
+    "6ef648309be0",
+    "14bae05b46a7"
+   ],
+   "sakana ga suki desu": [
+    "911b6bb9e0c2",
+    "e20fc2900e32"
+   ],
+   "sakka": [
+    "f4612fb439f9",
+    "c215e206eeb4"
    ],
    "samui": [
     "3e5cc59fd60f",
@@ -12075,6 +12203,10 @@
    "sannin desu": [
     "9220428ec42d",
     "7bc67f8693da"
+   ],
+   "sanpo": [
+    "47c7a2ad3783",
+    "d44605e4cfea"
    ],
    "satsuei": [
     "d57d9fe1420a",
@@ -12175,6 +12307,14 @@
    "shimasu": [
     "e1abe9c7df4e",
     null
+   ],
+   "shinbun": [
+    "7bce89ad28d8",
+    "4ac560222af6"
+   ],
+   "shinbun o yomimasu": [
+    "bb3dc7820ec5",
+    "5659de506ed7"
    ],
    "shinguru": [
     "aea5817de9a0",
@@ -12303,6 +12443,10 @@
    "sono ato tomodachi ni atta": [
     "9df268b21a6b",
     "40f4f16387fc"
+   ],
+   "sora": [
+    "f93033850c33",
+    "94f8a1657b3e"
    ],
    "sore": [
     "69c1347a71d9",
@@ -12688,9 +12832,17 @@
     "5b53281bc8e8",
     null
    ],
+   "toori": [
+    "86757085995d",
+    "89c93c409dd5"
+   ],
    "toranaide": [
     "5a9304fb3ca3",
     null
+   ],
+   "tori": [
+    "d1efe12b3e5b",
+    "1eca897072f1"
    ],
    "torimashita": [
     "406f944c490c",
@@ -12888,9 +13040,17 @@
     "1e28af7f1ca8",
     "137c2aa1fb50"
    ],
+   "watashi wa": [
+    "942bf0c7a74b",
+    "ee34e6d1c7bd"
+   ],
    "watashi wa chigaimasu": [
     "54fdb64b5f63",
     "d580ae430c0c"
+   ],
+   "watashi wa gakusei desu": [
+    "5f9fe48d7e10",
+    "0aa2b28c2e4b"
    ],
    "watashi wa sō omoimasu": [
     "250a7385271a",
@@ -13030,7 +13190,11 @@
    ],
    "yuki": [
     "ed99e6c34115",
-    null
+    "ff41469fa460"
+   ],
+   "yuki ga furimashita": [
+    "95871c163754",
+    "505e397f3450"
    ],
    "yukkuri": [
     "db588fc5c2af",
@@ -13052,9 +13216,17 @@
     "72d79d1eff32",
     "e3717e04653e"
    ],
+   "yuuki": [
+    "434f565f25e9",
+    "c3902895fd17"
+   ],
    "zannen desu ga dekimasen": [
     "27961ad22340",
     null
+   ],
+   "zasshi o kaimashita": [
+    "5e4cbfaeefe9",
+    "65f3b802c1e8"
    ],
    "zehi": [
     "59a2ece86cba",
@@ -14738,6 +14910,10 @@
     "a05a1640d88e",
     null
    ],
+   "itchi": [
+    "ebb757a47743",
+    null
+   ],
    "itsu": [
     "8a4b0e210889",
     null
@@ -14841,6 +15017,10 @@
    "kaban wa beddo no shita desu": [
     "85910d6c8bcb",
     "507532d4ab06"
+   ],
+   "kado": [
+    "ccaf72741884",
+    null
    ],
    "kaete": [
     "b059873b45f4",
@@ -15006,6 +15186,10 @@
     "0783ce82060a",
     "19ffc14845ca"
    ],
+   "kin'en": [
+    "90991fc8f329",
+    null
+   ],
    "kin'en seki wa arimasu ka": [
     "89c1533e2b57",
     null
@@ -15025,6 +15209,10 @@
    "kin'yōbi wa isogashii desu": [
     "51b8d03e3ace",
     "bd6c6259d57a"
+   ],
+   "kinen": [
+    "8c8ca0c03e76",
+    null
    ],
    "kinō": [
     "0d2f5653b8a3",
@@ -15129,6 +15317,14 @@
    "kōen wa dō datta?": [
     "7137d87177df",
     "fb3aa6b2efb8"
+   ],
+   "kokai": [
+    "32a3c81060f7",
+    null
+   ],
+   "kokkai": [
+    "50b277c52e63",
+    null
    ],
    "koko": [
     "d3331382fe42",
@@ -15986,6 +16182,14 @@
     "ae7b78ea9c41",
     null
    ],
+   "obaasan": [
+    "4b0a44cb7669",
+    null
+   ],
+   "obasan": [
+    "17d98efb8f0d",
+    null
+   ],
    "ocha": [
     "a32a8b0e3642",
     null
@@ -16033,6 +16237,14 @@
    "oiwai ni issho ni sushi o tabemasen ka?": [
     "a2c216ce8e4d",
     "b313e10f49d4"
+   ],
+   "ojiisan": [
+    "d88e7fef5221",
+    null
+   ],
+   "ojisan": [
+    "6fc0c6b9875d",
+    null
    ],
    "okaasan": [
     "a68c60bb200e",
@@ -16181,6 +16393,10 @@
    "osusume wa nan desu ka?": [
     "5ab13f9a5007",
     "7ef69c5a98af"
+   ],
+   "oto": [
+    "727eab70aad0",
+    null
    ],
    "otoshimashita": [
     "329deb4cde9d",
@@ -16340,6 +16556,14 @@
    ],
    "saizu wa nan desu ka?": [
     "707eb67c50dd",
+    null
+   ],
+   "saka": [
+    "858d4da393b8",
+    null
+   ],
+   "sakka": [
+    "a01a7a9a7ea3",
     null
    ],
    "samui": [
@@ -17178,8 +17402,16 @@
     "af54b70221b8",
     null
    ],
+   "toori": [
+    "1cd33f578749",
+    null
+   ],
    "toranaide": [
     "4f59cf10aeb2",
+    null
+   ],
+   "tori": [
+    "33aa9214dbeb",
     null
    ],
    "torimashita": [
@@ -17618,6 +17850,10 @@
     "52a77229ccd5",
     "7e2a6df7cfa1"
    ],
+   "yuki": [
+    "8c7eef430611",
+    null
+   ],
    "yukkuri": [
     "b8f771ff2863",
     null
@@ -17640,6 +17876,10 @@
    ],
    "yuugohan o tsukurimasu": [
     "c164c61b570a",
+    null
+   ],
+   "yuuki": [
+    "fe683be54122",
     null
    ],
    "zannen": [
@@ -18948,6 +19188,10 @@
     "7c9682478175",
     null
    ],
+   "ichi": [
+    "184cd5e67d3a",
+    null
+   ],
    "ichi ni san hai dōzo": [
     "6e2c1c224ddb",
     "d3b4c37ccc1a"
@@ -19308,6 +19552,10 @@
     "03ae2f14f959",
     null
    ],
+   "itchi": [
+    "85dee4d7fe34",
+    null
+   ],
    "itsu": [
     "2c08a26d6c2e",
     null
@@ -19411,6 +19659,10 @@
    "kaado de onegaishimasu": [
     "17a36a616d46",
     "fc1b83fd85db"
+   ],
+   "kado": [
+    "23200fa0d5db",
+    null
    ],
    "kaemasen": [
     "e04fe2c2e607",
@@ -19592,6 +19844,10 @@
     "200dea11080f",
     null
    ],
+   "kinen": [
+    "95b4fa2d5c0f",
+    null
+   ],
    "kinō": [
     "fba02ddb363f",
     null
@@ -19679,6 +19935,14 @@
    "kōen de wa yasunde mo ii desu": [
     "6e5e4cdb0fb2",
     "b10ba44b4719"
+   ],
+   "kokai": [
+    "a2bd22fbd9b8",
+    null
+   ],
+   "kokkai": [
+    "07478507a230",
+    null
    ],
    "koko": [
     "1268ddd4d4fa",
@@ -20476,9 +20740,17 @@
     "47f7436aab71",
     null
    ],
+   "obaasan": [
+    "c57dffc9edc3",
+    null
+   ],
    "obaasan no ie ni tomarimashita": [
     "5b4aabd7e238",
     "74d2d1bf8656"
+   ],
+   "obasan": [
+    "c4bb25d76557",
+    null
    ],
    "ocha": [
     "f54a8733c131",
@@ -20514,6 +20786,14 @@
    ],
    "oishikatta": [
     "4c56b7ca9a55",
+    null
+   ],
+   "ojiisan": [
+    "78c166341616",
+    null
+   ],
+   "ojisan": [
+    "b61384eb2a49",
     null
    ],
    "okaasan wa ogenki desu ka?": [
@@ -20639,6 +20919,10 @@
    "oshigoto wa nan desu ka?": [
     "e030a8ddd7b2",
     "dbdf99f0b314"
+   ],
+   "oto": [
+    "02afa7950aa6",
+    null
    ],
    "otōto": [
     "5b9fe7e80ae0",
@@ -20798,6 +21082,14 @@
    ],
    "saizu": [
     "583b0a02906c",
+    null
+   ],
+   "saka": [
+    "3876ac7296bd",
+    null
+   ],
+   "sakka": [
+    "fe9753b24f99",
     null
    ],
    "samukatta": [
@@ -21544,6 +21836,10 @@
     "cbc2a5e89dcd",
     null
    ],
+   "tori": [
+    "269b05b4ae58",
+    null
+   ],
    "totemo": [
     "7889aaaa066d",
     null
@@ -21911,6 +22207,10 @@
    "yuugohan o tsukurimasu ka?": [
     "220063bece9c",
     "57442dbe4ef4"
+   ],
+   "yuuki": [
+    "933136cbb791",
+    null
    ],
    "zannen desu ga dekimasen": [
     "91ac7f815649",
@@ -22482,6 +22782,7 @@
    "ae33b7eb5dd4",
    "5debfd2db757",
    "7cdfaa59f329",
+   "20b41f2376b8",
    "6e801fd89aa7",
    "7d0533858a31",
    "40d96a4ea4c3",
@@ -22986,6 +23287,7 @@
    "032e700eea25",
    "a6beef62d678",
    "a1565efe136d",
+   "3de32b8fea25",
    "1d4b85b1a7ec",
    "25b94ffa8d23",
    "26760fb4ef2d",
@@ -23278,6 +23580,7 @@
    "020338f6607b",
    "95484cd168cb",
    "7cdfaa59f329",
+   "20b41f2376b8",
    "6b82bdccd309",
    "623e2df28e68",
    "e610e5e022c0",
@@ -23399,6 +23702,7 @@
    "b33370a822e3",
    "d48a6e23245a",
    "b8993fa72c48",
+   "80bf671e6645",
    "e87968f49cd9",
    "bee44288de9f",
    "2976594f68c5",
@@ -25638,6 +25942,7 @@
    "c3340b3344ee",
    "31f0fe4e4417",
    "6d6290a1a0be",
+   "c2709922bf7e",
    "6005590c6f6e",
    "b3ebfd36417c",
    "39f126b31cc5",
@@ -25696,6 +26001,7 @@
    "b70f7ff31191",
    "1807628a6ac2",
    "82f35e830edc",
+   "75d0f821db29",
    "09969279e76f",
    "76aa497ce4de",
    "4590a13c1b18",
@@ -25945,6 +26251,7 @@
    "b70f7ff31191",
    "1807628a6ac2",
    "82f35e830edc",
+   "75d0f821db29",
    "09969279e76f",
    "76aa497ce4de",
    "df2e474a6b40",
@@ -27102,6 +27409,7 @@
    "fe687538516e",
    "9497215263b2",
    "ed99e6c34115",
+   "ff41469fa460",
    "ecf9969ae690",
    "fd0c0bdc9334",
    "64b6cccf4c53",
@@ -27963,6 +28271,7 @@
    "bf0821eb0e8b",
    "eab810b6b0a5",
    "347df92172c6",
+   "b9b7364de6c2",
    "9a325b6fadea",
    "085b087a14ab",
    "0ece15a78d01",
@@ -29272,6 +29581,7 @@
    "4c3db833ca10",
    "f55725497325",
    "b8993fa72c48",
+   "80bf671e6645",
    "f1ddf60eddae",
    "78069c38f058",
    "c4bf8cdb5d72",
@@ -31540,6 +31850,7 @@
    "9d56ad4cf39c",
    "d0c896df0e1d",
    "e4c1a09e6ec8",
+   "75945837b6d5",
    "b52fce753aaa",
    "186fb845b75a",
    "e8ebed475d89",
@@ -31666,6 +31977,7 @@
    "ed60b8c76d8a",
    "53a60caf7f90",
    "7cdfaa59f329",
+   "20b41f2376b8",
    "537a2114d4be",
    "a5913633ddf9",
    "8bef956814be",
@@ -32142,6 +32454,7 @@
    "4a87abd30bf1",
    "929571b47fe1",
    "82f35e830edc",
+   "75d0f821db29",
    "44be53772d3b",
    "7ec063c903c9",
    "010dab47666c",
@@ -32165,6 +32478,7 @@
    "4050ce4ffaf8",
    "b2481ca4e797",
    "347df92172c6",
+   "b9b7364de6c2",
    "1df660e4943a",
    "175523b6a940",
    "293efd3938ba",
@@ -32660,6 +32974,7 @@
    "5b3a0c881145",
    "921772958c31",
    "eb9bb623de75",
+   "fb825caf3fea",
    "0d50cb400ddb",
    "6a9cd4273d09",
    "1dd1fb1a5562",
@@ -32806,6 +33121,7 @@
    "2d66fdd771c0",
    "6905c51cbd85",
    "cd8a616f2edc",
+   "5bb5114bba96",
    "52a9ef94bab9",
    "566c62f93434",
    "6b403da5f10e",

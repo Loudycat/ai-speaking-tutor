@@ -14,7 +14,7 @@ import { kanaSteps, soundOf } from "../src/lib/courses/ja/kana";
  */
 for (const c of COURSES) {
   const { id, language } = c.meta;
-  const { clips } = JSON.parse(readFileSync(new URL(`../src/lib/audio/clips${id === DEFAULT_COURSE ? "" : `.${id}`}.json`, import.meta.url), "utf8")) as { clips: Record<string, (string | null)[]> };
+  const { clips, cast } = JSON.parse(readFileSync(new URL(`../src/lib/audio/clips${id === DEFAULT_COURSE ? "" : `.${id}`}.json`, import.meta.url), "utf8")) as { clips: Record<string, (string | null)[]>; cast: Record<string, Record<string, (string | null)[]>> };
   const checkpoints = c.units.map((u) => c.checkpointFor(u.id));
   const guides = c.units.map((u) => c.guideFor(u.id));
   const spoken: Record<string, string[]> = {
@@ -30,6 +30,12 @@ for (const c of COURSES) {
     "free-talk phrases": c.scenarios.flatMap((s) => s.starters.map((p) => p.es)),
     ...(id === "ja" && { "kana chart": kanaSteps.flatMap((s) => s.kana.map(soundOf)) }),
   };
+  test(`${language}: Pip says every practice word, and twin words come in all four voices`, () => {
+    const pip = c.drills.flatMap((d) => [...d.items.flat(), ...d.sentences]).filter((w) => !findClip(cast.pip, w.es)).map((w) => w.es);
+    const twins = c.drills.flatMap((d) => d.items.filter((g) => g.length > 1).flat());
+    const others = twins.filter((w) => !findClip(cast.sunny, w.es) || !findClip(cast.momo, w.es)).map((w) => w.es);
+    assert.deepEqual([...pip, ...others], [], `Run: npm run audio -- --course ${id}`);
+  });
   for (const [kind, lines] of Object.entries(spoken)) {
     test(`${language}: ${kind} have recordings`, () => {
       const all = [...new Set(lines)].filter((l) => /[\p{L}\p{N}]/u.test(l));

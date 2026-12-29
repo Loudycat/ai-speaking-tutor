@@ -171,12 +171,16 @@ export type Word = { es: string; en: string };
 export type Drill = {
   id: string;
   title: string;
-  /** One line for the sound map. */
+  /** The letters of the sound, shown big: "rr". At most five characters. */
+  sign: string;
+  /** One line for the list of sounds. */
   short: string;
   /** Plain-English tip, written for an English speaker. */
   tip: string;
   /** How to make the sound, step by step. */
   steps: string[];
+  /** For a sound with twin words (pero, perro): what tells them apart to the ear. */
+  listenFor?: string;
   /** What English speakers usually do instead. */
   mistake: string;
   /** Essential sounds come first; the rest sharpen your accent. */

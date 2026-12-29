@@ -16,7 +16,7 @@ import { useSpeakingPause } from "@/lib/speakingPause";
 import { bareWord, isName, peopleIn, stepsOf, wordsIn } from "@/lib/storySteps";
 import { recordQuiz, recordReadAloud, understood, useStories } from "@/lib/storyStore";
 import { ProgressBar } from "./LessonStep";
-import { Foot, Frame, Go, Heard, helpName, MicButton, Said, Tool, Top, useSayLine, useVoice, type VoiceControl } from "./Player";
+import { Foot, Frame, Go, Heard, helpName, MicButton, Said, Tool, Top, useSayLine, useVoice, WordChips, type VoiceControl } from "./Player";
 import { Asks, Scene, type Player } from "./Scene";
 import { SpeakingPaused } from "./ui";
 
@@ -81,7 +81,7 @@ export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; nex
   const finish = (score: number | null) => { voice.stop(); setActed(score); setPhase({ k: "end" }); if (pct >= 67) sfx.win(); };
 
   const stand = (mood: Player["mood"], talker?: string): Player[] => names.map((name) => ({ name, voice: voiceOf(name), mood: name === talker ? "talk" : mood }));
-  const top = (progress?: number) => <Top leave="Leave and go back to all stories" onExit={onExit}>{progress !== undefined && <ProgressBar title={story.title} progress={progress} className="bg-[rgb(35_25_63/0.14)]" />}</Top>;
+  const top = (progress?: number) => <Top leave="Leave and go back to all stories" onExit={onExit}>{progress !== undefined && <ProgressBar title={story.title} progress={progress} className="bg-[color-mix(in_srgb,var(--color-ink)_14%,transparent)]" />}</Top>;
 
   if (phase.k === "text") return <WholeStory story={story} onBack={() => { voice.stop(); setWord(null); setPhase({ k: phase.back }); }} voice={voice} voiceOf={voiceOf} words={words} meaning={meaning} saved={saved} onSave={save} onListen={practice.touch} />;
 
@@ -167,7 +167,7 @@ export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; nex
           {tapped.length > 0 && (
             <section aria-labelledby="tapped" className="mt-6">
               <h2 id="tapped" className="font-bold">Words you looked up</h2>
-              <WordChips words={tapped} saved={saved} onSave={save} onHear={(w) => voice.say("maya", w, { slow: true, aside: true })} className="mt-2.5 justify-center" />
+              <WordChips words={tapped.map((w) => ({ es: w, en: glossary[w] }))} saved={saved} onSave={(w) => save(w.es)} onHear={(w) => voice.say("maya", w.es, { slow: true, aside: true })} className="mt-2.5 justify-center" />
             </section>
           )}
         </div>
@@ -318,7 +318,7 @@ function WholeStory({ story, onBack, voice, voiceOf, words, meaning, saved, onSa
             <h2 id="w-title" className="font-display text-2xl">Words in this story</h2>
             <Button variant="secondary" disabled={used.every((w) => saved.includes(w))} onClick={() => used.filter((w) => !saved.includes(w)).forEach(onSave)}>Save all to review</Button>
           </div>
-          <WordChips words={used} saved={saved} onSave={onSave} onHear={(w) => { setNow(null); voice.say("maya", w, { slow: true, aside: true }); }} className="mt-3" />
+          <WordChips words={used.map((w) => ({ es: w, en: glossary[w] }))} saved={saved} onSave={(w) => onSave(w.es)} onHear={(w) => { setNow(null); voice.say("maya", w.es, { slow: true, aside: true }); }} className="mt-3" />
         </section>
       </main>
       {meaning && <div className="pointer-events-none sticky bottom-0 z-10 flex justify-center px-5 pb-[max(1rem,env(safe-area-inset-bottom))] *:pointer-events-auto">{meaning}</div>}
@@ -341,21 +341,5 @@ function Meaning({ word, means, saved, onSave }: { word: string; means?: string;
         ? <span className="flex items-center gap-1.5 px-3 font-bold"><Icon name="check" size={16} strokeWidth={3} /> Saved</span>
         : <button type="button" onClick={onSave} className="flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] bg-[#7c4dff] px-3.5 font-bold hover:bg-[#8f66ff]"><Icon name="plus" size={16} /> Save</button>)}
     </p>
-  );
-}
-
-function WordChips({ words, saved, onSave, onHear, className }: { words: string[]; saved: string[]; onSave: (w: string) => void; onHear: (w: string) => void; className?: string }) {
-  const { meta, glossary } = useActiveCourse();
-  return (
-    <ul className={cx("flex flex-wrap gap-2", className)}>
-      {words.map((w) => (
-        <li key={w} className="flex items-center gap-1 rounded-full bg-surface-2 py-0.5 pr-1 pl-4">
-          <button type="button" onClick={() => onHear(w)} className="flex min-h-10 items-center gap-2 text-left"><b lang={meta.htmlLang}>{w}</b><span className="text-ink-muted">{glossary[w]}</span></button>
-          {saved.includes(w)
-            ? <span className="grid size-10 place-items-center text-success"><Icon name="check" size={18} strokeWidth={3} label="Saved" /></span>
-            : <button type="button" aria-label={`Save ${w} to review`} onClick={() => onSave(w)} className="grid size-10 place-items-center rounded-full text-accent-ink hover:bg-primary-soft"><Icon name="plus" size={18} /></button>}
-        </li>
-      ))}
-    </ul>
   );
 }

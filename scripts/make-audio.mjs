@@ -145,6 +145,11 @@ for (const u of units) for (const w of checkpointFor(u.id).words) add(w, SLOW, u
 // These screens belong to no unit, so their lines are in no unit's offline download.
 const NO_UNIT = 0;
 for (const d of drills) for (const w of [...d.items.flat(), ...d.sentences]) add(w.es, BOTH, NO_UNIT); // sound clinic
+for (const d of drills) {
+  for (const w of [...d.items.flat(), ...d.sentences]) add(w.es, BOTH, NO_UNIT, "pip"); // he leads the Sound clinic
+  // "Which word did you hear?" comes in every voice: an ear that learns a sound from one voice may miss it in the next.
+  for (const w of d.items.filter((group) => group.length > 1).flat()) for (const who of ["sunny", "momo"]) add(w.es, NORMAL, NO_UNIT, who);
+}
 for (const c of phrasebook) for (const p of c.phrases) add(p.es, BOTH, NO_UNIT);
 for (const l of taste) if (l.who === "partner") add(l.es, BOTH, NO_UNIT); // the example chat shown before free talk
 for (const s of scenarios) for (const p of s.starters) add(p.es, BOTH, NO_UNIT); // what to say in a role-play

@@ -6,11 +6,11 @@ import { Cast, type CastMood } from "@/components/buddy/Cast";
 import { cx } from "@/lib/cx";
 import type { Voice } from "@/lib/course";
 
-/** The stage itself: a wall and a darker floor, mint for stories and lilac for talks. (Clipped, not hidden: a hidden box may shrink until it cuts people off.) */
-const wall = { mint: "relative overflow-clip bg-[var(--color-pastel-mint-2)]", lilac: "relative overflow-clip bg-[var(--color-pastel-lilac)]" };
-const ground = { mint: "bg-[color-mix(in_srgb,var(--color-pastel-mint-2)_78%,#5bb5ad)]", lilac: "bg-[color-mix(in_srgb,var(--color-pastel-lilac-2)_82%,#a78bf5)]" };
+/** The stage itself: a wall and a darker floor, mint for stories, lilac for talks and peach for sounds. (Clipped, not hidden: a hidden box may shrink until it cuts people off.) */
+const wall = { mint: "relative overflow-clip bg-[var(--color-pastel-mint-2)]", lilac: "relative overflow-clip bg-[var(--color-pastel-lilac)]", peach: "relative overflow-clip bg-[var(--color-pastel-peach)]" };
+const ground = { mint: "bg-[color-mix(in_srgb,var(--color-pastel-mint-2)_78%,#5bb5ad)]", lilac: "bg-[color-mix(in_srgb,var(--color-pastel-lilac-2)_82%,#a78bf5)]", peach: "bg-[color-mix(in_srgb,var(--color-pastel-peach-2)_84%,#d99a6c)]" };
 export type Tone = keyof typeof wall;
-const Floor = ({ tone = "mint" }: { tone?: Tone }) => <div aria-hidden="true" className={cx("absolute inset-x-0 bottom-0 h-[20%]", ground[tone])} />;
+export const Floor = ({ tone = "mint" }: { tone?: Tone }) => <div aria-hidden="true" className={cx("absolute inset-x-0 bottom-0 h-[20%]", ground[tone])} />;
 
 export type Player = { name: string; voice: Voice; mood: CastMood; /** What stands under them, in place of their name. */ plate?: ReactNode };
 
@@ -96,10 +96,10 @@ export type StagePicture = { src: string; w: number; h: number };
  * A stage with one big picture standing on it, and words beside it: on a computer to the right of the picture, on a
  * phone above it. The picture takes the room the words leave.
  */
-export function Beside({ picture, talking, top, children }: { picture: StagePicture; /** Whoever is in the picture is speaking now. */ talking?: boolean; top?: ReactNode; children: ReactNode }) {
+export function Beside({ picture, talking, top, tone = "lilac", children }: { picture: StagePicture; /** Whoever is in the picture is speaking now. */ talking?: boolean; top?: ReactNode; tone?: Tone; children: ReactNode }) {
   return (
-    <section className={cx(wall.lilac, "flex flex-1 flex-col")}>
-      <Floor tone="lilac" />
+    <section className={cx(wall[tone], "flex flex-1 flex-col")}>
+      <Floor tone={tone} />
       {top}
       <div className="relative mx-auto flex w-full max-w-[1040px] flex-1 flex-col gap-4 px-4 sm:px-6 lg:flex-row lg:gap-12">
         <div className="relative z-10 flex flex-col justify-center lg:flex-1 lg:py-6">{children}</div>
@@ -118,10 +118,10 @@ export function Beside({ picture, talking, top, children }: { picture: StagePict
 }
 
 /** What is said beside the picture: the learner's words to the right, in purple, the other one's with a tail that points at the picture. */
-export function Bubble({ mine, children }: { mine?: boolean; children: ReactNode }) {
+export function Bubble({ mine, short, children }: { mine?: boolean; /** Only a word or two: on a phone it hangs right above the picture. */ short?: boolean; children: ReactNode }) {
   if (mine) return <div className="ml-auto max-w-[85%] rounded-[22px] rounded-br-[6px] bg-[#6a3fd8] px-4 py-2 text-[#ffffff] sm:px-5 sm:py-2.5">{children}</div>;
   return (
-    <div className="relative mr-auto min-w-28 max-w-full rounded-[28px] bg-surface px-5 py-3.5 text-ink sm:px-7 sm:py-5">
+    <div className={cx("relative mr-auto min-w-28 max-w-full rounded-[28px] bg-surface px-5 py-3.5 text-ink sm:px-7 sm:py-5", short && "max-lg:ml-auto max-lg:text-center")}>
       <span aria-hidden="true" className="absolute -bottom-2 left-1/2 size-5 rotate-45 rounded-[4px] bg-surface max-lg:-translate-x-1/2 lg:top-1/2 lg:bottom-auto lg:-left-2 lg:-translate-y-1/2" />
       <div className="relative">{children}</div>
     </div>

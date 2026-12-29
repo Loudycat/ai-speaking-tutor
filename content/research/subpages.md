@@ -76,7 +76,9 @@ Speech recognition can mishear a learner, so a spoken answer is never corrected 
 3. **Say it**, then compare your voice with the character's. First a word, then a sentence.
 4. **The result.** What went well and which words to repeat.
 
-The long explanation becomes a short tip, with "Read more" for learners who want it.
+The long explanation becomes a short tip, with "More about it" for learners who want it.
+
+A sound is done at 80% in one round. The next day the page brings back a sound that isn't done yet. Words that keep going wrong wait in "How you're doing", with a short round of their own. When the microphone can't be sure of an accent (esta or está), it says so and doesn't count it.
 
 ### Making them easy to find
 
@@ -88,7 +90,7 @@ Add one **Practice** tab to the phone's bottom menu, holding Stories, Free talk 
 |---|---|---|---|
 | 1 | Stories (built 28 December 2026) | The biggest change, and every picture and voice already exists | Each of the 1,691 questions now has the number of the line that answers it |
 | 2 | Free talk (built 28 December 2026) | Uses the same frame and today's pictures | Each of the 192 ready phrases now has its meaning and a recording, and most belong to a goal |
-| 3 | Sound clinic | Uses the same frame and today's words | One guided run in place of five tabs, and two kinds of opening. Hearing the words in all four voices needs 684 more short clips, well under $1 to record |
+| 3 | Sound clinic (built 28 December 2026) | Uses the same frame and today's words | One guided run in place of five tabs. Pip now says every practice word, and the listening questions come in all four voices. Each sound also has its big letters and, with twin words, a line on what to listen for |
 | 4 | Phone menu | One Practice tab only makes sense when all three are good | A small change to the menu |
 
 Free talk still uses the AI for every reply, so a second try costs as much as the first. Playing recorded story lines uses no AI.

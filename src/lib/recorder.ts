@@ -2,52 +2,63 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/**
- * Records the learner's voice in the browser so they can hear themselves next
- * to the model. Nothing is uploaded: the audio lives in memory until the page
- * closes. If the microphone or MediaRecorder isn't available, start() quietly
- * does nothing and the drill still works without playback.
+/*
+ * The learner's own voice, to hear next to the model. The recording stays in
+ * memory until the next one, or until they leave the page. Without a microphone
+ * or a recorder nothing happens, and practice goes on without it.
  */
-export function useRecorder() {
-  const rec = useRef<MediaRecorder | null>(null);
-  const stream = useRef<MediaStream | null>(null);
-  const chunks = useRef<Blob[]>([]);
-  const urls = useRef<string[]>([]);
-  const last = useRef<Blob | null>(null);
-  const [supported, setSupported] = useState(true);
+export function useOwnVoice() {
+  const rec = useRef<{ r: MediaRecorder; parts: Blob[] } | null>(null);
+  const turn = useRef(0); // only the latest recording may start: the microphone can take a moment to open
+  const player = useRef<HTMLAudioElement | null>(null);
+  const [url, setUrl] = useState<string | null>(null);
 
-  useEffect(() => () => {
-    stream.current?.getTracks().forEach((t) => t.stop());
-    urls.current.forEach((u) => URL.revokeObjectURL(u));
-  }, []);
+  // A recording that isn't needed any more gives its memory back.
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
 
-  const start = useCallback(async () => {
-    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) { setSupported(false); return; }
-    try {
-      stream.current ??= await navigator.mediaDevices.getUserMedia({ audio: true });
-      chunks.current = [];
-      const r = new MediaRecorder(stream.current);
-      r.ondataavailable = (e) => { if (e.data.size) chunks.current.push(e.data); };
-      rec.current = r;
-      r.start();
-    } catch { setSupported(false); }
-  }, []);
-
-  /** Stops and returns a playable URL for what was recorded, or null. */
-  const stop = useCallback((): Promise<string | null> => new Promise((resolve) => {
-    const r = rec.current;
-    if (!r || r.state === "inactive") { resolve(null); return; }
-    r.onstop = () => {
-      if (!chunks.current.length) { resolve(null); return; }
-      last.current = new Blob(chunks.current, { type: r.mimeType || "audio/webm" });
-      const url = URL.createObjectURL(last.current);
-      urls.current.push(url);
-      resolve(url);
-    };
+  const end = useCallback((): Promise<Blob | null> => new Promise((resolve) => {
+    turn.current++;
+    const now = rec.current;
+    rec.current = null;
+    if (!now) { resolve(null); return; }
+    const { r, parts } = now;
+    // Let go of the microphone: headphones sound poor for as long as it is open.
+    const done = () => { r.stream.getTracks().forEach((t) => t.stop()); resolve(parts.length ? new Blob(parts, { type: r.mimeType || "audio/webm" }) : null); };
+    if (r.state === "inactive") { done(); return; }
+    r.onstop = done;
     r.stop();
   }), []);
 
-  /** The most recent recording, for scoring. */
-  const blob = useCallback(() => last.current, []);
-  return { start, stop, blob, supported };
+  /** Start recording, while something else listens for the words. */
+  const start = useCallback(async () => {
+    await end();
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) return;
+    const mine = turn.current;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (turn.current !== mine) { stream.getTracks().forEach((t) => t.stop()); return; }
+      const now = { r: new MediaRecorder(stream), parts: [] as Blob[] };
+      now.r.ondataavailable = (e) => { if (e.data.size) now.parts.push(e.data); };
+      rec.current = now;
+      now.r.start();
+    } catch { /* hearing yourself is an extra */ }
+  }, [end]);
+
+  const pause = useCallback(() => { player.current?.pause(); }, []);
+  /** Stop recording and keep it to play, or keep `other`, a recording made elsewhere. */
+  const keep = useCallback(async (other?: Blob) => {
+    const own = await end(), blob = other ?? own;
+    if (blob) setUrl(URL.createObjectURL(blob));
+    return blob;
+  }, [end]);
+  const clear = useCallback(() => { player.current?.pause(); setUrl(null); }, []);
+  const play = useCallback(() => {
+    if (!url) return;
+    const a = (player.current ??= new Audio());
+    a.src = url;
+    a.play().catch(() => {});
+  }, [url]);
+
+  useEffect(() => () => { player.current?.pause(); void end(); }, [end]);
+  return { /** There is something to play. */ has: url !== null, start, keep, clear, play, pause };
 }
