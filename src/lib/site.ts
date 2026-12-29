@@ -1,4 +1,5 @@
-import { COURSES } from "@/lib/course";
+import { COURSES, getCourse, type CourseId } from "@/lib/course";
+import { COMPARISONS } from "@/lib/comparisons";
 
 /*
  * What search engines and link previews need: the app's name, the site's address
@@ -18,5 +19,17 @@ const address = process.env.NEXT_PUBLIC_APP_URL || process.env.VERCEL_PROJECT_PR
  */
 export const SITE_URL = new URL(address.includes("://") ? address : `https://${address}`).origin;
 
+/**
+ * Courses whose unit guides are public pages (/languages/pt-pt/at-the-cafe). `read`: a native speaker has read them
+ * (content/native-review). Until then the pages open, but nothing links to them and search engines are told to skip them.
+ */
+export const GUIDE_COURSES: { id: CourseId; read: boolean }[] = [{ id: "pt-pt", read: false }];
+
+/** A unit's title as it is written in an address: "At the café" is "at-the-cafe". */
+export const slug = (title: string) => title.normalize("NFD").replace(/[\u0300-\u036f’']/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** The units of a course that have a guide. */
+export const guideUnits = (id: CourseId) => { const c = getCourse(id); return c.units.filter((u) => c.guideFor(u.id)); };
+const guidePages = GUIDE_COURSES.filter((g) => g.read).flatMap((g) => guideUnits(g.id).map((u) => `/languages/${g.id}/${slug(u.title)}`));
+
 /** The pages someone might search for. Every other page is a screen of the app, kept out of search results in next.config.ts. */
-export const PUBLIC_PAGES = ["/", "/languages", ...COURSES.map((c) => `/languages/${c.meta.id}`), "/pricing", "/about", "/help", "/privacy", "/terms"];
+export const PUBLIC_PAGES = ["/", "/languages", ...COURSES.map((c) => `/languages/${c.meta.id}`), ...guidePages, ...COMPARISONS.map((c) => `/compare/${c.id}`), "/pricing", "/about", "/help", "/privacy", "/terms"];

@@ -280,7 +280,7 @@ export function Cta({ title = "Start speaking today", text = "Try 2 lessons free
 
 /* ---------- footer: one panel ---------- */
 const footerCols: [string, [string, string][]][] = [
-  ["Product", [["/#features", "Features"], ["/#practise", "Scenarios"], ["/languages", "Courses"], ["/pricing", "Pricing"]]],
+  ["Product", [["/#features", "Features"], ["/#practise", "Scenarios"], ["/languages", "Courses"], ["/pricing", "Pricing"], ["/compare/duolingo", "Loudycat or Duolingo"], ["/compare/babbel", "Loudycat or Babbel"]]],
   ["Practice", [["/onboarding", "Get started"], ["/report", "Sample report"], ["/translate", "Translator"], ["/install", "Install the app"]]],
   ["Company", [["/about", "About"], ["/help", "Help"], ["/privacy", "Privacy"], ["/terms", "Terms"]]],
 ];

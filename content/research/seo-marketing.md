@@ -97,6 +97,14 @@ More detail on our side:
 6. **Test creator videos in one country** before spending on ads. Brazil fits if the English course is ready in Portuguese.
 7. **Plan one yearly data story** once we have enough learners to have data.
 
+**Where it stands on 29 December 2026:**
+- Step 1: the name is Loudycat for now. The address still has to be bought.
+- Step 2: done.
+- Step 3: done. Every language page lets a visitor hear and say four phrases, and answers what people ask first.
+- Step 4: built for European Portuguese, hidden until a native speaker has read it. Then set `read: true` in `src/lib/site.ts`. The sound drills come after that.
+- Step 5: done for Duolingo and Babbel (`src/lib/comparisons.ts`). Busuu was left out: its page about plans couldn’t be opened, so its facts couldn’t be checked.
+- Steps 6 and 7: planned in [creator-test.md](creator-test.md). They need people, not code.
+
 **What to avoid:** mass AI articles, a page per phrase, `llms.txt`, FAQ markup for search features, and city pages.
 
 ## What I couldn't check

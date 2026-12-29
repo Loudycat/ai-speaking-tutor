@@ -5,7 +5,8 @@ import nextConfig from "../next.config";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import { COURSES } from "../src/lib/course";
-import { PUBLIC_PAGES, SITE_URL } from "../src/lib/site";
+import { COMPARISONS } from "../src/lib/comparisons";
+import { GUIDE_COURSES, guideUnits, PUBLIC_PAGES, SITE_URL, slug } from "../src/lib/site";
 
 /** Every page's address, read from the files in src/app. Folders in brackets, like "(screens)", aren't part of it. */
 const pages = readdirSync("src/app", { recursive: true, encoding: "utf8" })
@@ -16,10 +17,11 @@ const pages = readdirSync("src/app", { recursive: true, encoding: "utf8" })
 test("every page is either offered to search engines or kept out of results", async () => {
   const rule = (await nextConfig.headers!()).find((r) => r.headers.some((h) => h.key === "X-Robots-Tag" && h.value === "noindex"));
   const hidden = rule!.source.match(/^\/:screen\((.+)\)\/:path\*$/)![1].split("|");
-  const offered = PUBLIC_PAGES.map((p) => (/^\/languages\/./.test(p) ? "/languages/[id]" : p));
+  const offered = PUBLIC_PAGES.map((p) => p.replace(/^(\/languages)\/[^/]+\/[^/]+$/, "$1/[id]/[unit]").replace(/^(\/languages)\/[^/[]+$/, "$1/[id]").replace(/^(\/compare)\/.+$/, "$1/[app]"));
 
   assert.ok(pages.length > 40, `found only ${pages.length} pages`);
   for (const page of pages) {
+    if (page === "/languages/[id]/[unit]" && !offered.includes(page)) continue; // not read by a native speaker yet: see the test below
     const isHidden = hidden.includes(page.split("/")[1]);
     assert.notEqual(offered.includes(page), isHidden, `${page} must be in src/lib/site.ts (offered) or next.config.ts (kept out), and not in both`);
   }
@@ -32,6 +34,22 @@ test("the sitemap lists each public page once, with its full address", () => {
   assert.equal(new Set(urls).size, urls.length);
   for (const url of urls) assert.equal(new URL(url).origin, SITE_URL);
   for (const course of COURSES) assert.ok(urls.includes(`${SITE_URL}/languages/${course.meta.id}`), `${course.meta.id} is missing`);
+});
+
+test("a guide nobody has checked stays out of search results, and every address is used once", async () => {
+  const { generateMetadata } = await import("../src/app/(screens)/languages/[id]/[unit]/page");
+  for (const { id, read } of GUIDE_COURSES) {
+    const slugs = guideUnits(id).map((u) => slug(u.title));
+    assert.ok(slugs.length > 0 && slugs.every(Boolean));
+    assert.equal(new Set(slugs).size, slugs.length);
+    const { robots: rule } = await generateMetadata({ params: Promise.resolve({ id, unit: slugs[0] }), searchParams: Promise.resolve({}) });
+    assert.deepEqual(rule, read ? undefined : { index: false });
+    assert.equal(PUBLIC_PAGES.includes(`/languages/${id}/${slugs[0]}`), read);
+  }
+});
+
+test("a comparison names its sources", () => {
+  for (const c of COMPARISONS) assert.ok(c.sources.length > 0 && c.sources.every((s) => s.href.startsWith("https://")), c.name);
 });
 
 test("robots.txt blocks nothing, so the noindex header can be read, and points to the sitemap", () => {

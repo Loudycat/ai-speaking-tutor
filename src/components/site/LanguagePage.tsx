@@ -6,7 +6,9 @@ import { ClayIcon, type ClayIconName } from "@/components/ui/ClayIcon";
 import { FlagTile } from "@/components/learn/FlagTile";
 import { cx } from "@/lib/cx";
 import { COURSES, comingSoon, courseName, firstPhrase, firstWord, getCourse, type CourseId } from "@/lib/course";
-import { band, bandTitle, Block, card, Cta, PageHero, SectionHead, SiteShell, wrap } from "./Site";
+import { languageFaq } from "./languageFaq";
+import { band, bandTitle, Block, card, Cta, Faq, PageHero, SectionHead, SiteShell, wrap } from "./Site";
+import { TryPhrases, type SpokenPhrase } from "./TryPhrases";
 
 /*
  * What a language course holds and its units, read from the course itself, so a new language gets
@@ -23,7 +25,7 @@ const unitParts: [ClayIconName, string, string][] = [
   ["check", "A guide", "The grammar and sounds behind the phrases, explained in plain English."],
 ];
 
-export function LanguagePage({ id }: { id: CourseId }) {
+export function LanguagePage({ id, phrases }: { id: CourseId; /** The first things the course teaches, with their recordings. */ phrases: SpokenPhrase[] }) {
   const course = getCourse(id);
   const { meta, units } = course;
   const a1 = A1_UNITS[id] ?? 13;
@@ -36,6 +38,13 @@ export function LanguagePage({ id }: { id: CourseId }) {
         <Link href="/onboarding" className={cx(HERO_BUTTON, "bg-[#ffffff] text-accent-ink")}>Start free</Link>
         <a href="#units" className={cx(HERO_BUTTON, "bg-[rgb(255_255_255/0.14)] text-[#ffffff]")}>See the units</a>
       </PageHero>
+
+      <Block>
+        <section aria-labelledby="try-title" className={wrap}>
+          <SectionHead id="try-title" title={`Say something in ${courseName(meta)}`} note="From the first unit. Hear it, then say it: no account needed." />
+          <TryPhrases phrases={phrases} locale={meta.locale} lang={meta.htmlLang} />
+        </section>
+      </Block>
 
       <Block>
         <section aria-labelledby="unit-title" className={wrap}>
@@ -81,6 +90,7 @@ export function LanguagePage({ id }: { id: CourseId }) {
         </section>
       </Block>
 
+      <Block><Faq title="Before you start" items={languageFaq(course)} /></Block>
       <Block><Cta title={`Say your first “${hello}” today`} /></Block>
     </SiteShell>
   );

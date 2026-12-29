@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LanguagePage } from "@/components/site/LanguagePage";
-import { COURSES, courseName, firstWord, isOpenCourse } from "@/lib/course";
+import { COURSES, courseName, firstWord, getCourse, isOpenCourse } from "@/lib/course";
+import { recordingsOf } from "@/lib/recordings";
 
 type Props = PageProps<"/languages/[id]">;
 
@@ -29,5 +30,8 @@ export const instant = false;
 export default async function Page({ params }: Props) {
   const { id } = await params;
   if (!isOpenCourse(id)) notFound();
-  return <LanguagePage id={id} />;
+  const recording = await recordingsOf(id);
+  // One phrase from each of the first lessons: the one the learner says out loud there.
+  const phrases = getCourse(id).defs[1].slice(0, 4).flatMap(({ speak: { es, en } }) => { const src = recording(es); return src ? [{ es, en, src }] : []; });
+  return <LanguagePage id={id} phrases={phrases} />;
 }
