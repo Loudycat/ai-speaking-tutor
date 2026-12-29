@@ -6,7 +6,7 @@ import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 import { COURSES } from "../src/lib/course";
 import { COMPARISONS } from "../src/lib/comparisons";
-import { GUIDE_COURSES, guideUnits, PUBLIC_PAGES, SITE_URL, slug } from "../src/lib/site";
+import { GUIDE_COURSES, guideUnits, HOME_URL, PUBLIC_PAGES, SITE_URL, slug } from "../src/lib/site";
 
 /** Every page's address, read from the files in src/app. Folders in brackets, like "(screens)", aren't part of it. */
 const pages = readdirSync("src/app", { recursive: true, encoding: "utf8" })
@@ -32,8 +32,8 @@ test("every page is either offered to search engines or kept out of results", as
 test("the sitemap lists each public page once, with its full address", () => {
   const urls = sitemap().map((entry) => entry.url);
   assert.equal(new Set(urls).size, urls.length);
-  for (const url of urls) assert.equal(new URL(url).origin, SITE_URL);
-  for (const course of COURSES) assert.ok(urls.includes(`${SITE_URL}/languages/${course.meta.id}`), `${course.meta.id} is missing`);
+  for (const url of urls) assert.equal(new URL(url).origin, HOME_URL);
+  for (const course of COURSES) assert.ok(urls.includes(`${HOME_URL}/languages/${course.meta.id}`), `${course.meta.id} is missing`);
 });
 
 test("a guide nobody has checked stays out of search results, and every address is used once", async () => {

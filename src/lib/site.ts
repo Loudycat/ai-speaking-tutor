@@ -11,6 +11,8 @@ import { COMPARISONS } from "@/lib/comparisons";
  * pictures and recordings leave it out. The app’s own pages have it written in their text (search for it to rename them).
  */
 export const APP_NAME = "Loudycat";
+/** Our own address, which the sitemap always lists. The rest of the site uses SITE_URL below, so it works wherever it runs. */
+export const HOME_URL = "https://loudycat.com";
 
 const address = process.env.NEXT_PUBLIC_APP_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.BETTER_AUTH_URL || "http://localhost:3000";
 /**
