@@ -289,6 +289,9 @@ export function rateCard(c: Card, ok: boolean, today: string): Card {
   return { ...card, stage: 0, due: addDays(today, intervalDays[0]), misses: card.misses + 1, ...(back > 1 ? { resume: back } : {}) };
 }
 
+/** A review answer. Knowing a phrase before its day says little about remembering it, so then it stays where it is. */
+export const answered = (c: Card, ok: boolean, today: string): Card => (ok && c.due > today ? c : rateCard(c, ok, today));
+
 /** Put phrases into the review schedule after a lesson: missed ones tomorrow, the rest in 3 days. */
 function schedule(cards: Record<string, Card>, phrases: Phrase[], missed: Set<string>): Record<string, Card> {
   const today = todayStr();
@@ -339,12 +342,12 @@ export function passCheckpoint(unitId: number, minutes: number) {
   }, minutes));
 }
 
-/** Rate one review card (see rateCard). Returns the card as rescheduled. */
+/** Rate one review card (see answered). Returns the card as rescheduled. */
 export function reviewCard(es: string, ok: boolean): Card | null {
   const s = read();
   const c = s.cards[es];
   if (!c) return null;
-  const next = rateCard(c, ok, todayStr());
+  const next = answered(c, ok, todayStr());
   write({ ...s, cards: { ...s.cards, [es]: next } });
   return next;
 }

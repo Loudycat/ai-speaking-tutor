@@ -6,9 +6,9 @@ import { Cast, type CastMood } from "@/components/buddy/Cast";
 import { cx } from "@/lib/cx";
 import type { Voice } from "@/lib/course";
 
-/** The stage itself: a wall and a darker floor, mint for stories, lilac for talks and peach for sounds. (Clipped, not hidden: a hidden box may shrink until it cuts people off.) */
-const wall = { mint: "relative overflow-clip bg-[var(--color-pastel-mint-2)]", lilac: "relative overflow-clip bg-[var(--color-pastel-lilac)]", peach: "relative overflow-clip bg-[var(--color-pastel-peach)]" };
-const ground = { mint: "bg-[color-mix(in_srgb,var(--color-pastel-mint-2)_78%,#5bb5ad)]", lilac: "bg-[color-mix(in_srgb,var(--color-pastel-lilac-2)_82%,#a78bf5)]", peach: "bg-[color-mix(in_srgb,var(--color-pastel-peach-2)_84%,#d99a6c)]" };
+/** The stage itself: a wall and a darker floor, mint for stories, lilac for talks, peach for sounds and butter for the review. (Clipped, not hidden: a hidden box may shrink until it cuts people off.) */
+const wall = { mint: "relative overflow-clip bg-[var(--color-pastel-mint-2)]", lilac: "relative overflow-clip bg-[var(--color-pastel-lilac)]", peach: "relative overflow-clip bg-[var(--color-pastel-peach)]", butter: "relative overflow-clip bg-[var(--color-pastel-butter)]" };
+const ground = { mint: "bg-[color-mix(in_srgb,var(--color-pastel-mint-2)_78%,#5bb5ad)]", lilac: "bg-[color-mix(in_srgb,var(--color-pastel-lilac-2)_82%,#a78bf5)]", peach: "bg-[color-mix(in_srgb,var(--color-pastel-peach-2)_84%,#d99a6c)]", butter: "bg-[color-mix(in_srgb,var(--color-pastel-butter-2)_82%,#9db04e)]" };
 export type Tone = keyof typeof wall;
 export const Floor = ({ tone = "mint" }: { tone?: Tone }) => <div aria-hidden="true" className={cx("absolute inset-x-0 bottom-0 h-[20%]", ground[tone])} />;
 
