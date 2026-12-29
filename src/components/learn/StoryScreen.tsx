@@ -9,18 +9,40 @@ import type { PictureWord, Story } from "@/lib/course";
 import { useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { useOpenPractice } from "@/lib/practiceClock";
 import { addToReview, useCourse } from "@/lib/progressStore";
-import { norm, speak } from "@/lib/speak";
+import { listenMessage, useCanListen, useListen } from "@/lib/listen";
+import { useOnline } from "@/lib/online";
+import { saidWord, typedWord } from "@/lib/pictureRecall";
+import { speak } from "@/lib/speak";
+import { useSpeakingPause } from "@/lib/speakingPause";
 import { resetStories, understood, useStories } from "@/lib/storyStore";
+import { Mic } from "./Mic";
 import { StoryPlayer } from "./StoryPlayer";
-import { PictureButton, roundButton, spans, Stage, StagePage, StageTitle, Turn } from "./ui";
+import { CantSpeakButton, PictureButton, roundButton, spans, SpeakingPaused, Stage, StagePage, StageTitle, Turn } from "./ui";
 
 function BackButton({ onClick }: { onClick: () => void }) {
   return <Button variant="secondary" onClick={onClick}><Icon name="back" size={18} /> All stories</Button>;
 }
 
-/** See a picture, say the word. Missed ones come back, and the session ends with what was hard. */
+/** Single words are easy to mishear, so a spoken answer gets a second try. */
+const SAY_TRIES = 2;
+
+/**
+ * See a picture, say the word. Missed ones come back, and the session ends with what was hard.
+ * Typing is the backup: when the learner can't speak now, is offline, or the microphone or speech check isn't working.
+ */
 function PictureRecall({ words }: { words: PictureWord[] }) {
-  const { meta } = useActiveCourse();
+  const course = useActiveCourse();
+  const { meta } = course;
+  const canListen = useCanListen();
+  const { listen, stop, listening, checking } = useListen();
+  const { paused } = useSpeakingPause();
+  const online = useOnline();
+  const [micFailed, setMicFailed] = useState(false);
+  const [tries, setTries] = useState(0);
+  const [note, setNote] = useState<string | null>(null);
+  const typing = !canListen || paused || !online || micFailed;
+  const busy = listening || checking;
+  const mic = useRef<HTMLButtonElement>(null);
   const [queue, setQueue] = useState<PictureWord[]>(() => [...words]);
   const [i, setI] = useState(0);
   const [guess, setGuess] = useState("");
@@ -30,22 +52,34 @@ function PictureRecall({ words }: { words: PictureWord[] }) {
   const practice = useOpenPractice(!done);
   const cur = queue[i];
 
-  const strip = (s: string) => { const w = norm(s).split(" "); return (w.length > 1 && meta.teach.articleWords.includes(w[0]) ? w.slice(1) : w).join(" "); };
-  const check = () => {
-    // The picture tests the word; the article is a bonus. Accents don't matter here.
+  const settle = (ok: boolean) => {
     practice.log();
-    const ok = strip(guess) === strip(cur.es);
+    setNote(null);
     setState(ok ? "right" : "wrong");
     if (ok) return;
     speak(cur.es);
     setHard((h) => (h.some((w) => w.es === cur.es) ? h : [...h, cur]));
     setQueue((q) => [...q, cur]); // comes back at the end
   };
+  const sayIt = async () => {
+    setNote(null);
+    const r = await listen();
+    if (!r.ok) {
+      // Silence or a hiccup: just tap again. Anything that won't fix itself: type instead.
+      if (["blocked", "unsupported", "unavailable", "limit"].includes(r.reason)) setMicFailed(true);
+      setNote(r.reason === "limit" ? "You’ve used today’s speaking checks, so type your answers for now." : listenMessage[r.reason]);
+      return;
+    }
+    const ok = saidWord(r.alternatives, cur.es, course);
+    if (ok || tries + 1 >= SAY_TRIES) { settle(ok); return; }
+    setTries(tries + 1);
+    setNote(`I heard “${r.alternatives[0]}”. Try once more.`);
+  };
   const next = () => {
-    setGuess(""); setState("ask");
+    setGuess(""); setState("ask"); setTries(0); setNote(null);
     if (i + 1 >= queue.length) setDone(true); else setI(i + 1);
   };
-  const again = () => { setQueue([...words]); setI(0); setHard([]); setDone(false); setGuess(""); setState("ask"); };
+  const again = () => { setQueue([...words]); setI(0); setHard([]); setDone(false); setGuess(""); setState("ask"); setTries(0); setNote(null); };
 
   if (done) {
     return (
@@ -72,25 +106,37 @@ function PictureRecall({ words }: { words: PictureWord[] }) {
       <h2 id="pr-title" className="font-display text-2xl">What is it in {meta.language}?</h2>
       <p className="text-sm text-ink-muted">{Math.min(i + 1, queue.length)} of {queue.length}</p>
       <div className="mx-auto mt-4 grid size-40 place-items-center rounded-[28px] bg-surface-2 text-8xl" aria-label={`Picture of ${cur.en}`} role="img">{cur.picture}</div>
-      <form onSubmit={(e) => { e.preventDefault(); if (state === "ask" && guess.trim()) check(); }} className="mx-auto mt-6 max-w-sm">
-        <input
-          value={guess}
-          onChange={(e) => setGuess(e.target.value)}
-          disabled={state !== "ask"}
-          lang={meta.htmlLang}
-          autoComplete="off"
-          aria-label={`The word in ${meta.language}`}
-          placeholder={`Type it in ${meta.language}`}
-          className="h-14 w-full rounded-2xl border-2 border-control bg-surface px-4 text-center text-xl outline-none focus:border-primary disabled:opacity-70"
-        />
+      <form onSubmit={(e) => { e.preventDefault(); if (typing && state === "ask" && guess.trim()) settle(typedWord(guess, cur.es, course)); }} className="mx-auto mt-4 max-w-sm">
+        {typing ? (
+          <>
+            {(paused || !online) && <SpeakingPaused className="mb-4" note="Type the word instead." />}
+            <input
+              value={guess}
+              onChange={(e) => setGuess(e.target.value)}
+              disabled={state !== "ask"}
+              lang={meta.htmlLang}
+              autoComplete="off"
+              aria-label={`The word in ${meta.language}`}
+              placeholder={`Type it in ${meta.language}`}
+              className="h-14 w-full rounded-2xl border-2 border-control bg-surface px-4 text-center text-xl outline-none focus:border-primary disabled:opacity-70"
+            />
+          </>
+        ) : state === "ask" && (
+          <Mic ref={mic} label={`Say the word in ${meta.language}`} listening={listening} checking={checking} onStart={() => void sayIt()} onStop={stop} />
+        )}
         <div aria-live="polite" className="mt-3 min-h-8 text-lg">
+          {state === "ask" && (note && !busy ? <p className="text-warning">{note}</p> : !typing && <p className="text-ink-muted">{listening ? "Listening… say the word" : checking ? "Checking what you said…" : "Tap the mic and say the word"}</p>)}
           {state === "right" && <p className="text-success"><Icon name="check" size={18} strokeWidth={2.75} className="mr-1 inline" />Yes: <span lang={meta.htmlLang}>{cur.es}</span></p>}
           {state === "wrong" && <p className="text-warning">It is <strong lang={meta.htmlLang}>{cur.es}</strong>. It will come back.</p>}
         </div>
-        <div className="mt-2 flex justify-center gap-3">
-          {state === "ask"
-            ? <><Button type="submit" size="xl" disabled={!guess.trim()}>Check</Button><Button variant="ghost" size="xl" onClick={() => { setGuess(""); check(); }}>I don’t know</Button></>
-            : <Button size="xl" onClick={next} className="min-w-44">Continue</Button>}
+        <div className="mt-2 flex flex-wrap justify-center gap-3">
+          {state === "ask" ? (
+            <>
+              {typing && <Button type="submit" size="xl" disabled={!guess.trim()}>Check</Button>}
+              <Button variant={typing ? "ghost" : "secondary"} size={typing ? "xl" : "lg"} disabled={busy} onClick={() => settle(false)}>I don’t know</Button>
+              {!typing && <CantSpeakButton disabled={busy} onPaused={() => setNote(null)} />}
+            </>
+          ) : <Button size="xl" onClick={next} className="min-w-44">Continue</Button>}
         </div>
       </form>
     </section>

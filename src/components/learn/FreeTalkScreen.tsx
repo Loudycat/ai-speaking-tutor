@@ -10,19 +10,21 @@ import { useAccount } from "@/lib/account";
 import { usePremium } from "@/lib/premium";
 import { cx } from "@/lib/cx";
 import { forgetFact, useFacts } from "@/lib/memory";
-import { addToReview, wholeMinutes } from "@/lib/progressStore";
+import { addToReview, useCourse, wholeMinutes } from "@/lib/progressStore";
+import { rehearsalScene, rehearsalUnit } from "@/lib/rehearsal";
 import { useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { topicsWith } from "@/lib/talkScenes";
 import { clearSessions, commonFixes, useSessions, type Fix } from "@/lib/talkStore";
+import { artOf } from "./scenes";
 import { TalkLine, TalkPlayer, type Closed, type Talk } from "./TalkPlayer";
 import { panel, PictureButton, spans, Stage, StagePage, StageTitle, type StageArt } from "./ui";
 
-/** Maya at a microphone, with a few of the situations in speech bubbles. */
-const chatScene: StageArt = { src: "/talk/maya-chat.webp", w: 1000, h: 740 };
+/** Maya takes her key at a hotel desk, one of the situations. */
+const chatScene: StageArt = { src: "/talk/maya-key.webp", w: 1000, h: 526 };
 
 /**
- * Talking with an AI partner. Premium: the server decides who is allowed in. /free-talk?scene=taxi opens a role-play
- * and /free-talk?topic=travel an open chat, so the browser's back button closes them. Starts afresh when the learner
+ * Talking with an AI partner. Premium: the server decides who is allowed in. One role-play is free for everyone, because it
+ * runs from a script (/free-talk?scene=free). /free-talk?scene=taxi opens a role-play and /free-talk?topic=travel an open chat, so the browser's back button closes them. Starts afresh when the learner
  * switches course.
  */
 export function FreeTalkScreen() {
@@ -41,7 +43,9 @@ function FromAddress() {
 
 function Picker({ scene, topic }: { scene?: string | null; topic?: string | null }) {
   usePreloadCast(); // so the people are there when a talk opens
-  const { scenarios, meta, taste } = useActiveCourse();
+  const course = useActiveCourse();
+  const { scenarios, meta, taste } = course;
+  const { units } = useCourse();
   const { signedIn, pending } = useAccount();
   const premium = usePremium();
   const facts = useFacts();
@@ -59,6 +63,13 @@ function Picker({ scene, topic }: { scene?: string | null; topic?: string | null
   const locked = !pending && (guest || closed === "premium");
   const sc = scenarios.find((x) => x.id === scene), about = topics.find((x) => x.id === topic);
   const talk: Talk | null = sc ? { id: sc.id, title: sc.title, about: sc.title, scenario: sc } : about ? { id: about.id, title: about.label, about: about.about, scenario: null } : null;
+
+  const unit = rehearsalUnit(units), free = rehearsalScene(course, unit), art = artOf(meta.id, unit);
+  const picture = typeof art === "string" ? { src: `/cast/${art}.webp`, w: 512, h: 512 } : art;
+  if (scene === "free") {
+    return <TalkPlayer key="free" onExit={back} onClosed={back} talk={{ id: free.scene.id, title: free.scene.title, about: free.scene.title, scenario: free.scene, script: free.cp, scene: { picture, voice: free.cp.kind, place: free.scene.title, them: free.cp.who.charAt(0).toUpperCase() + free.cp.who.slice(1), again: "Once more?" } }} />;
+  }
+  const freeButton = <PictureButton span="col-span-5" picture={picture.src} title={free.scene.title} blurb="A short role-play, one line at a time" tag="Free" onClick={() => openAt("scene=free")} />;
   if (talk && !locked && closed !== "down") return <TalkPlayer key={talk.id} talk={talk} onExit={back} onClosed={(why) => { setClosed(why); back(); }} />;
 
   /** The most goals reached in a role-play so far, or -1. */
@@ -98,6 +109,10 @@ function Picker({ scene, topic }: { scene?: string | null; topic?: string | null
             </ul>
             <Link href={guest ? "/sign-in" : "/paywall"} className={cx(buttonClasses("primary", "lg"), "mt-6")}>{guest ? "Sign in" : "See Premium"}</Link>
           </section>
+          <section className="mt-8 border-t-2 border-line pt-6" aria-labelledby="free">
+            <h2 id="free" className="font-display text-2xl">Try a role-play for free</h2>
+            <div className="mt-3 grid grid-cols-5">{freeButton}</div>
+          </section>
           <section className="mt-8 border-t-2 border-line pt-6" aria-labelledby="taste">
             <h2 id="taste" className="mb-3 font-display text-2xl">A taste</h2>
             <ol className="grid gap-5">{taste.map((t, i) => <TalkLine key={i} line={{ who: t.who === "partner" ? "lucia" : "you", es: t.es, en: t.en }} english />)}</ol>
@@ -106,7 +121,8 @@ function Picker({ scene, topic }: { scene?: string | null; topic?: string | null
       ) : closed === "down" ? (
         <div>
           <h2 className="font-display text-3xl">{meta.partner} isn’t available right now</h2>
-          <p className="mt-1 text-ink-muted">The talk service is switched off. Your stories and lessons still work.</p>
+          <p className="mt-1 text-ink-muted">The talk service is switched off. Your stories and lessons still work, and so does this role-play:</p>
+          <div className="mt-4 grid grid-cols-5">{freeButton}</div>
           <Button size="lg" className="mt-5" onClick={() => setClosed(null)}>Try again</Button>
         </div>
       ) : (
@@ -118,6 +134,7 @@ function Picker({ scene, topic }: { scene?: string | null; topic?: string | null
           <p className="text-ink-muted">{mode === "scenarios" ? `Each one has three things to get done in ${meta.language}.` : mode === "open" ? `Just a chat with ${meta.partner}, without goals.` : sessions.length > 0 ? "How your conversations went, and what to work on." : "Your conversations show up here after your first one."}</p>
           {mode !== "past" && (
             <div className="mt-4 grid grid-cols-5 gap-3 pb-2 sm:gap-4 lg:flex-1 lg:auto-rows-fr lg:pb-3 short:lg:mt-3 short:lg:gap-3">
+              {mode === "scenarios" && !premium && freeButton}
               {mode === "scenarios"
                 ? scenarios.map((x, k) => { const n = best(x.id); return <PictureButton key={x.id} span={spans[k % spans.length]} picture={`/talk/${x.id}.webp`} title={x.title} blurb={x.blurb} tag={n >= x.goals.length ? "✓ Done" : x.id === next ? "Up next" : n > 0 ? `${n} of ${x.goals.length}` : undefined} onClick={() => openAt(`scene=${x.id}`)} />; })
                 : topics.map((t, k) => <PictureButton key={t.id} span={spans[k % spans.length]} picture={t.picture} title={t.label} blurb={t.blurb} onClick={() => openAt(`topic=${t.id}`)} />)}

@@ -1,4 +1,4 @@
-import { Baloo_2, Nunito } from "next/font/google";
+import { Baloo_2 } from "next/font/google";
 import localFont from "next/font/local";
 
 // Loudycat Play: Baloo 2, the round, playful face, for headings and body text.
@@ -24,6 +24,3 @@ export const longVowels = localFont({
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+100-101, U+112-113, U+12A-12B, U+14C-14D, U+16A-16B" }],
 });
-
-/** The left sidebar's menu: a rounded face that reads crisply in bold capitals. */
-export const sidebar = Nunito({ subsets: ["latin", "latin-ext"], weight: "800", display: "swap" });

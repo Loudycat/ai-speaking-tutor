@@ -5,25 +5,29 @@ import { usePreloadCast } from "@/components/buddy/Cast";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
-import type { Goal, Scenario, Starter } from "@/lib/course";
+import type { CheckpointDef, Goal, Scenario, Starter } from "@/lib/course";
 import { useActiveCourse } from "@/lib/courseStore";
 import { listenMessage, useCanListen, useListen } from "@/lib/listen";
 import { addFacts, getFacts } from "@/lib/memory";
 import { useOnline } from "@/lib/online";
 import { useOpenPractice } from "@/lib/practiceClock";
 import { addToReview } from "@/lib/progressStore";
+import { scriptedReply } from "@/lib/rehearsal";
 import { sfx } from "@/lib/sfx";
 import { readyToSpeak } from "@/lib/speak";
 import { useSpeakingPause } from "@/lib/speakingPause";
-import { askPartner, type TalkTrouble } from "@/lib/talkClient";
-import { helpFor, talkScenes, worthFixing } from "@/lib/talkScenes";
+import { askPartner, type TalkResult, type TalkTrouble } from "@/lib/talkClient";
+import { helpFor, talkScenes, worthFixing, type TalkScene } from "@/lib/talkScenes";
 import { saveSession, useSessions, type Fix } from "@/lib/talkStore";
 import { Foot, Frame, Go, Heard, helpName, MicButton, Said, Tool, Top, useSayLine, useVoice, type VoiceControl } from "./Player";
 import { Asks, Beside, Bubble } from "./Scene";
 import { AudioButtons, SpeakingPaused } from "./ui";
 
-/** A role-play, or an open chat about something. `about` is what the AI partner is told. */
-export type Talk = { id: string; title: string; about: string; scenario: Scenario | null };
+/**
+ * A role-play, or an open chat about something. `about` is what the AI partner is told. With a `script` (see rehearsal.ts)
+ * there is no AI: every line is written and recorded, and nothing is corrected. That one is free, and brings its own `scene`.
+ */
+export type Talk = { id: string; title: string; about: string; scenario: Scenario | null; script?: CheckpointDef; scene?: TalkScene };
 /** Why this learner can't talk at all now. */
 export type Closed = Extract<TalkTrouble, "sign-in" | "premium" | "down">;
 type Line = { who: "lucia" | "you"; es: string; en?: string; fix?: Fix | null };
@@ -46,7 +50,7 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
   const { paused, resume } = useSpeakingPause();
   const canListen = useCanListen(), canSpeak = canListen && !paused, online = useOnline();
   const sessions = useSessions();
-  const sc = talk.scenario, scene = sc ? talkScenes[sc.id] : undefined;
+  const sc = talk.scenario, script = talk.script, scene = talk.scene ?? (sc ? talkScenes[sc.id] : undefined);
   const them = scene?.them ?? meta.partner;
 
   const [phase, setPhase] = useState<Phase>({ k: "ready" });
@@ -68,17 +72,26 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
   useEffect(() => () => asking.current?.abort(), []);
 
   const answers = lines.filter((l) => l.who === "you").length;
-  const total = sc?.goals.length ?? 0, all = total > 0 && reached.length >= total;
+  const total = sc?.goals.length ?? 0, all = script ? answers >= script.turns.length : total > 0 && reached.length >= total;
 
-  /** Send what the learner said (null: the partner begins) after `before`, and show and say the answer. */
-  const ask = async (said: string | null, spoken: boolean, before: Line[], done: string[]) => {
+  /** Send what the learner said (null: the partner begins) after `before`, and show and say the answer. `guesses`: what else it may have been. */
+  const ask = async (said: string | null, spoken: boolean, before: Line[], done: string[], guesses: string[] = []) => {
     const mine = new AbortController();
     asking.current?.abort();
     asking.current = mine;
     setWaiting(true);
     setTrouble(null);
     setLive(null);
-    const r = await askPartner({ course: meta.id, history: before.map((l) => ({ who: l.who, es: l.es })), said, spoken, facts: getFacts(), topic: talk.about, scenario: sc?.id, done }, { signal: mine.signal, onWords: setLive });
+    const line = script && scriptedReply(script, before.filter((l) => l.who === "you").length, said === null ? null : [said, ...guesses]);
+    if (script && !line) {
+      // It didn't fit: the question stays, with an idea for the answer.
+      setWaiting(false);
+      setLines(before);
+      setStuck(true);
+      setTrouble({ note: `${them} didn’t quite get “${said}”. Try it another way.` });
+      return;
+    }
+    const r: TalkResult = line ? { ok: true, reply: line } : await askPartner({ course: meta.id, history: before.map((l) => ({ who: l.who, es: l.es })), said, spoken, facts: getFacts(), topic: talk.about, scenario: sc?.id, done }, { signal: mine.signal, onWords: setLive });
     if (asking.current !== mine) return;
     setWaiting(false);
     setLive(null);
@@ -97,7 +110,7 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
     setStuck(false);
     if (facts.length) addFacts(facts);
     // Saved after every answer, so leaving in any way keeps it.
-    if (said !== null) saveSession({ at: at.current, title: talk.title, scenario: sc?.id ?? null, turns: now.filter((l) => l.who === "you").length, minutes: minutes.current, goalsMet: met.length, goalsTotal: total, fixes: now.flatMap((l) => (l.fix ? [l.fix] : [])) });
+    if (said !== null) saveSession({ at: at.current, title: talk.title, scenario: script ? null : sc?.id ?? null, turns: now.filter((l) => l.who === "you").length, minutes: minutes.current, goalsMet: met.length, goalsTotal: total, fixes: now.flatMap((l) => (l.fix ? [l.fix] : [])) });
     voice.say(scene?.voice ?? "maya", reply.es);
   };
 
@@ -114,19 +127,19 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
     setPhase({ k: "talk" });
     void ask(null, false, [], []);
   };
-  const answer = (said: string, spoken: boolean) => {
+  const answer = (said: string, spoken: boolean, guesses: string[] = []) => {
     const text = said.trim();
     if (!text || waiting) return;
     minutes.current += practice.log();
     setTyped("");
     setLines([...lines, { who: "you", es: text }]);
-    void ask(text, spoken, lines, reached);
+    void ask(text, spoken, lines, reached, guesses);
   };
   const speakUp = async () => {
     voice.stop();
     setTrouble(null);
     const r = await listen();
-    if (r.ok) answer(r.alternatives[0].charAt(0).toUpperCase() + r.alternatives[0].slice(1), true);
+    if (r.ok) answer(r.alternatives[0].charAt(0).toUpperCase() + r.alternatives[0].slice(1), true, r.alternatives.slice(1));
     else setTrouble({ note: listenMessage[r.reason] });
   };
   const showFix = (list: Fix[], n: number) => {
@@ -161,7 +174,7 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
       <Frame long scene={
         <Beside picture={scene?.picture ?? maya("cheer")} top={leave}>
           <h1 className="font-display text-4xl leading-[1.08] text-balance lg:text-5xl">{fixes.length > 0 && !mastered ? scene?.again ?? "Talk about it once more?" : result}</h1>
-          <p className="mt-2 text-lg text-pretty">{mastered ? "And this time without the help." : <>{fixes.length === 0 && `Nothing to fix. ${scene?.again ?? "Talk about it once more?"} `}The second time comes easier. {sc && "This time without the help."}</>}</p>
+          <p className="mt-2 text-lg text-pretty">{mastered ? "And this time without the help." : <>{fixes.length === 0 && `${script ? "" : "Nothing to fix. "}${scene?.again ?? "Talk about it once more?"} `}The second time comes easier. {sc && "This time without the help."}</>}</p>
           {sc && <Goals goals={sc.goals} reached={reached} className="mt-4" />}
           {fixes.length > 0 && <p className="mt-4 text-ink-muted">{fixes.length === 1 ? "The corrected phrase is" : `The ${fixes.length} corrected phrases are`} in Review now.</p>}
         </Beside>
@@ -169,7 +182,7 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
         <Foot left={<Tool icon="book" label="Read your talk" onClick={() => setPhase({ k: "text" })} />}
           right={<div className="flex gap-3 max-sm:flex-col-reverse">
             <Button size="xl" variant={mastered ? "primary" : "secondary"} autoFocus={mastered} onClick={onExit}>Pick something else</Button>
-            <Button size="xl" variant={mastered ? "secondary" : "primary"} autoFocus={!mastered} disabled={!online} onClick={() => start(round + 1)}>Do it again</Button>
+            <Button size="xl" variant={mastered ? "secondary" : "primary"} autoFocus={!mastered} disabled={!online && !script} onClick={() => start(round + 1)}>Do it again</Button>
           </div>} />
       } />
     );
@@ -180,14 +193,14 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
       <Frame long scene={
         <Beside picture={scene?.picture ?? maya("happy")} talking={voice.talking} top={leave}>
           <h1 className="font-display text-4xl leading-[1.08] text-balance lg:text-5xl short:lg:text-4xl">{scene?.place ?? talk.title}</h1>
-          <p className="mt-2 text-lg text-pretty">{sc ? "Get these three things done:" : `${meta.partner} starts with an easy question. There are no goals, so talk as long as you like.`}</p>
+          <p className="mt-2 text-lg text-pretty">{sc ? `${script ? `${script.scene} ` : ""}Get these ${count(total)} things done:` : `${meta.partner} starts with an easy question. There are no goals, so talk as long as you like.`}</p>
           {sc && <Goals goals={sc.goals} reached={[]} className="mt-3" />}
         </Beside>
       } foot={
-        <Foot low left={!online ? <p role="status" className="font-bold text-warning">You’re offline. Talking needs the internet.</p> : !canSpeak ? <p className="max-w-[34rem] text-ink-muted">{paused ? "Speaking is paused, so you’ll type your answers." : "This browser can’t use the microphone, so you’ll type your answers."}</p> : undefined}
-          right={<Go autoFocus disabled={!online} onClick={() => start(1)}>Start talking</Go>} />
+        <Foot low left={!online && !script ? <p role="status" className="font-bold text-warning">You’re offline. Talking needs the internet.</p> : !canSpeak ? <p className="max-w-[34rem] text-ink-muted">{paused ? "Speaking is paused, so you’ll type your answers." : "This browser can’t use the microphone, so you’ll type your answers."}</p> : undefined}
+          right={<Go autoFocus disabled={!online && !script} onClick={() => start(1)}>Start talking</Go>} />
       }>
-        {sc && (
+        {sc && sc.starters.length > 0 && (
           <section aria-labelledby="first" className="mx-auto w-full max-w-[1040px] px-4 pt-5 sm:px-6">
             <h2 id="first" className="font-bold">Listen first. You can use these:</h2>
             <ul className="mt-2.5 grid gap-2.5 sm:grid-cols-2 short:lg:grid-cols-4">
@@ -241,8 +254,8 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
           )}
           {myTurn && all && !goOn ? (
             <div className="flex min-h-28 flex-col justify-center gap-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-display text-2xl max-sm:text-center sm:text-3xl">That’s all three done</p>
-              <div className="flex gap-3 max-sm:flex-col-reverse"><Button variant="ghost" size="xl" onClick={() => setGoOn(true)}>Keep talking</Button><Go autoFocus onClick={finish}>See how you did</Go></div>
+              <p className="font-display text-2xl max-sm:text-center sm:text-3xl">That’s all {count(total)} done</p>
+              <div className="flex gap-3 max-sm:flex-col-reverse">{!script && <Button variant="ghost" size="xl" onClick={() => setGoOn(true)}>Keep talking</Button>}<Go autoFocus onClick={finish}>See how you did</Go></div>
             </div>
           ) : (
             <div className={cx("grid min-h-28 items-center gap-x-3 gap-y-3", byKeys ? "grid-cols-1 content-center" : "grid-cols-[1fr_auto_1fr]")}>
@@ -356,6 +369,8 @@ export function TalkLine({ line, english }: { line: Line; english: boolean }) {
 
 /* ---------- small parts ---------- */
 
+const count = (n: number) => ["no", "one", "two", "three", "four", "five", "six"][n] ?? String(n);
+
 const Mark = ({ ok }: { ok: boolean }) => <span aria-hidden="true" className={cx("grid size-6 shrink-0 place-items-center rounded-full", ok ? "bg-success text-surface" : "border-[2.5px] border-[color-mix(in_srgb,var(--color-accent-ink)_35%,transparent)]")}>{ok && <Icon name="check" size={15} strokeWidth={3.5} />}</span>;
 const Reached = ({ ok }: { ok: boolean }) => (ok ? <span className="sr-only"> (done)</span> : null);
 
@@ -383,7 +398,7 @@ function Phrase({ say, meaning, small, onHear }: { say: Pick<Starter, "es" | "en
   return (
     <button type="button" onClick={onHear} className={cx("flex items-center text-left transition-colors", small ? "min-h-11 gap-2 rounded-[22px] bg-primary-soft py-1.5 pr-4 pl-3 hover:bg-surface-2" : "w-full gap-3.5 rounded-[18px] bg-surface-2 px-3.5 py-2.5 hover:bg-primary-soft")}>
       <Icon name="play" size={small ? 16 : 20} className="shrink-0 text-accent-ink" />
-      <span className={cx("min-w-0", !small && "leading-snug")}><span className="sr-only">Hear: </span><b lang={lang} className={cx("block", !small && "text-lg")}>{say.es}</b>{meaning && <span className={cx("block text-ink-muted", small && "text-sm")}>{say.en}</span>}</span>
+      <span className={cx("min-w-0", !small && "leading-snug")}><span className="sr-only">Hear: </span><b lang={lang} className={cx("block", !small && "text-lg")}>{say.es}</b>{meaning && say.en && <span className={cx("block text-ink-muted", small && "text-sm")}>{say.en}</span>}</span>
     </button>
   );
 }

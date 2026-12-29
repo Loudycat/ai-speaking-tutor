@@ -17,7 +17,7 @@
  * public/audio/<course>/ and the list the app plays from to
  * src/lib/audio/clips.json (Spanish) or clips.<course>.json.
  * Anything without a recording (translator results, the learner's own name)
- * is still read by the browser's voice.
+ * is spoken live by Gemini in the same voices (src/lib/geminiVoice.ts).
  */
 
 import { createHash } from "node:crypto";
@@ -29,10 +29,10 @@ import { Mp3Encoder } from "@breezystack/lamejs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const load = (p) => import(pathToFileURL(join(root, p)).href);
 // Run with tsx (npm run audio), which reads the TypeScript course files and their @/ imports.
-const { getDraftCourse, getCourseWithDrafts, isCourseId, DEFAULT_COURSE, speakerOf } = await load("src/lib/course/index.ts");
+const { getDraftCourse, getCourseWithDrafts, isCourseId, DEFAULT_COURSE, speakersOf } = await load("src/lib/course/index.ts");
 const { clipKey } = await load("src/lib/audioKey.ts");
-const { spokenText } = await load("src/lib/textNorm.ts");
 const { kanaSteps, soundOf } = await load("src/lib/courses/ja/kana.ts");
+const { CAST, VOICE_MODEL: MODEL, nativeStyle, styleOf: castStyle, voiceRequest } = await load("src/lib/voices.ts"); // the voices, shared with the live ones
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -49,33 +49,10 @@ const draftUnits = [];
 }
 const { meta, units, lessonContent, lessonPractice, guideFor, checkpointFor, stories, storyVoices, pictureWords, drills, phrasebook, scenarios, taste } = getCourseWithDrafts(courseId, draftUnits);
 
-const MODEL = "gemini-3.8-flash-tts";
 const KBPS = 48;
 const OUT_DIR = join(root, "public", "audio", courseId);
 const MANIFEST = join(root, "src", "lib", "audio", courseId === DEFAULT_COURSE ? "clips.json" : `clips.${courseId}.json`);
-// How to say it. Sent beside the text, never in it: this model reads everything in the text aloud.
-const styled = (how, slowly) => ({
-  normal: `${how}, clear, at a relaxed natural pace`,
-  slow: `${slowly}slow and very clear, like a teacher helping a beginner repeat it`,
-});
-const CAST = {
-  maya: { voice: "Sulafat", style: styled("warm and friendly", "") },
-  pip: { voice: "Charon", style: styled("deep, calm and good-natured", "calm, ") },
-  sunny: { voice: "Puck", style: styled("bright, bubbly and playful", "cheerful, ") },
-  momo: { voice: "Aoede", style: styled("light, confident and friendly", "friendly, ") },
-};
-// A single word gives the voice too little to say: asked to be "playful", it can fill the gap with a laugh. So words are read plainly.
-const PLAIN = "neutral and even, like a dictionary recording: only the word itself, no laughing, breathing or other sounds";
-const WORD_STYLE = { normal: `${PLAIN}, at a natural pace`, slow: `${PLAIN}, slow and very clear` };
-const isWord = (text) => !/\s/.test(text);
-// One word doesn't tell the voice its language either: Italian "chi" came out as English "chee". Naming the language puts that right.
-// The other courses were checked and don't need it (Japanese is sent in kana).
-const native = (how) => `${meta.language}, spoken by a native speaker from ${meta.variety}: ${how}`;
-const NATIVE_WORD_STYLE = ["it", "de", "fr"].includes(courseId) ? { normal: native(WORD_STYLE.normal), slow: native(WORD_STYLE.slow) } : WORD_STYLE;
-// Phrases the voice acts out (a sigh on "I am tired") are read plainly too.
-const ACTED_OUT = new Set(["Estoy cansado", "Estoy cansada"]);
-const PHRASE_STYLE = { normal: "neutral and even, only the words given, no sighing, laughing or other sounds, at a natural pace", slow: "neutral and even, only the words given, no sighing, laughing or other sounds, slow and very clear" };
-const styleOf = (who, text) => (isWord(text) ? NATIVE_WORD_STYLE : ACTED_OUT.has(text) ? PHRASE_STYLE : CAST[who].style);
+const styleOf = (who, text) => castStyle(who, text, meta.locale);
 // Changing the model, or a voice or style, gives the clips that use it new file names, so those are recorded again.
 const voiceId = (who, style) => `${MODEL}/${CAST[who].voice}/${createHash("sha1").update(JSON.stringify(style)).digest("hex").slice(0, 6)}`;
 
@@ -106,14 +83,15 @@ for (const u of units) {
     add(c.speak.es, BOTH, u.id, "pip"); // he leads the "say it" step
     add(c.ask.q, BOTH, u.id);
     add(c.ask.reply, SLOW, u.id);
-    for (const [n, ex] of lessonPractice(u.id, i).entries()) {
+    const practice = lessonPractice(u.id, i), speakers = speakersOf(practice);
+    for (const [n, ex] of practice.entries()) {
       // Maya's voice has every line as well: it stands in if another recording is missing.
-      for (const who of new Set(["maya", speakerOf(n)])) {
+      for (const who of new Set(["maya", speakers[n]])) {
         if (ex.t === "listen") add(ex.audio, BOTH, u.id, who);
         if (ex.t === "build" && ex.heard) add(ex.es, BOTH, u.id, who);
         if (ex.t === "choose") add(ex.prompt, BOTH, u.id, who);
       }
-      const who = speakerOf(n);
+      const who = speakers[n];
       if (ex.t === "build") for (const es of [ex.es, ...ex.tiles]) add(es, NORMAL, u.id, who);
       if (ex.t === "gap") for (const es of [ex.before + ex.answer + ex.after, ...ex.options]) add(es, NORMAL, u.id, who);
       if (ex.t === "pick") for (const o of ex.options) add(o.es, NORMAL, u.id, who);
@@ -215,23 +193,17 @@ function samples(bytes, mimeType = "") {
 /** How to say a clip. One recorded again gets stricter orders, as the voice added words or lost the language the first time. */
 function orders({ who, text, speed }) {
   const how = styleOf(who, text)[speed];
-  return again ? `${how.startsWith(meta.language) ? how : native(how)}; only the words given, said once` : how;
+  return again ? `${how.startsWith(meta.language) ? how : nativeStyle(meta.language, meta.variety, how)}; only the words given, said once` : how;
 }
 
 /** One clip from Gemini: 16-bit PCM samples and their rate. */
 async function tts(key, j) {
-  const { who, text } = j;
+  const { who, text, speed } = j;
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
       headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: spokenText(text, meta.locale), speech_metadata: { style: orders(j) } }] }],
-        generationConfig: {
-          responseModalities: ["AUDIO"],
-          speechConfig: { languageCode: meta.locale, voiceConfig: { prebuiltVoiceConfig: { voiceName: CAST[who].voice } } },
-        },
-      }),
+      body: JSON.stringify(voiceRequest(who, text, speed, meta.locale, orders(j))),
     }).catch(() => null);
     const body = res ? await res.json().catch(() => ({})) : {};
     if (res?.ok) {
@@ -352,4 +324,4 @@ if (only) {
 }
 const count = writeManifest();
 console.log(`Recorded ${done} new clip${done === 1 ? "" : "s"}${failed ? `, ${failed} failed (run again to retry)` : ""}. The app now has recordings for ${count} of ${liveLines} lines${draftUnits.length ? ` (draft Units ${liveUnits + 1}–${liveUnits + draftUnits.length} are recorded with --drafts and join the app's list when they go live)` : ""}.`);
-if (flag("sample") && done) console.log("Listen to the files above. Happy with the voices? Run `npm run audio` for the rest, or change one in CAST above.");
+if (flag("sample") && done) console.log("Listen to the files above. Happy with the voices? Run `npm run audio` for the rest, or change one in src/lib/voices.ts.");
