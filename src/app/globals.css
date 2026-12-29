@@ -237,6 +237,25 @@
   clip-path: inset(0 0 var(--cut) 0);
   @variant lg { --cut: 14px; }
 }
+/* The four characters together on onboarding's first screen, as large as the space allows: two in front of two in a tall
+   space, side by side in a wide one. */
+.cast-group {
+  container-type: size;
+  position: relative;
+  & > div { position: absolute; bottom: 0; left: 50%; translate: -50% 0; width: min(100cqw - 1.5rem, 98cqh, 38rem); aspect-ratio: 1 / 0.9; }
+  & [data-cast] { position: absolute; }
+  & [data-cast="sunny"] { left: 0; bottom: 42%; width: 50%; }
+  & [data-cast="momo"] { right: 0; bottom: 27%; width: 56%; }
+  & [data-cast="maya"] { left: 0; bottom: 0; width: 58%; z-index: 1; }
+  & [data-cast="pip"] { right: 0; bottom: 0; width: 52%; z-index: 1; }
+}
+@container (min-aspect-ratio: 3 / 2) {
+  .cast-group > div { width: min(100cqw - 2.5rem, 300cqh, 84rem); aspect-ratio: 3.05; }
+  .cast-group [data-cast="sunny"] { left: 0; bottom: 0; width: 27%; }
+  .cast-group [data-cast="maya"] { left: 22.5%; width: 32.5%; }
+  .cast-group [data-cast="pip"] { right: auto; left: 51%; width: 28%; }
+  .cast-group [data-cast="momo"] { right: 0; bottom: 0; width: 31%; }
+}
 /* Blue sunshine: rays fanning out from the bottom center, brightest where they start. They shine out once. */
 @utility sun-rays {
   background:

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Confetti } from "@/components/ui/Confetti";
@@ -40,21 +41,54 @@ const Choice = ({ on, onClick, title, sub, icon }: { on: boolean; onClick: () =>
   </button>
 );
 
-const perks: { icon: ClayIconName; title: string; sub: string }[] = [
-  { icon: "mic", title: "Speak from day one", sub: "Real phrases you can use today, out loud" },
-  { icon: "headphones", title: "Hear it, say it, fix it", sub: "Kind feedback after every try" },
-  { icon: "flame", title: "A few minutes a day", sub: "Build a streak and watch it grow" },
-];
-
 /** The side panel at each step: the question, and Maya with something to say about it. `language` is the course's: "Spanish". */
-const stageFor = (language: string): Record<Step, { mood: CastMood; title: string; say: string }> => ({
-  welcome: { mood: "talk", title: "Learn to speak, out loud.", say: "Hi, I’m Maya! I’ll be your speaking buddy. Ready to talk?" },
+const stageFor = (language: string): Record<Exclude<Step, "welcome">, { mood: CastMood; title: string; say: string }> => ({
   language: { mood: "happy", title: "Which language do you want to learn?", say: "You can switch later from the course page." },
   goal: { mood: "think", title: `What do you want ${language} for?`, say: "Tell me and I’ll pick the best situations for you." },
   mic: { mood: "listen", title: "Check your microphone", say: `Say hello in ${language}, so I know I can hear you.` },
   habit: { mood: "happy", title: "Set a daily habit", say: "Tiny steps win. A few minutes a day adds up fast." },
   install: { mood: "cheer", title: "Add the app to your home screen", say: "You’re all set! Keep me there and your daily lesson is one tap away." },
 });
+
+/** The round X that leaves set-up. */
+const Leave = ({ to }: { to: string }) => (
+  <Link href={to} aria-label="Leave set-up" className="absolute top-4 left-4 grid size-11 place-items-center rounded-full bg-surface-2 text-ink-muted transition-colors duration-fast hover:text-ink lg:top-8 lg:left-12 short:lg:top-6">
+    <Icon name="close" size={20} />
+  </Link>
+);
+
+/** Everyone on the first screen, left to right: pictures without medals or objects. The two on the right are turned to face the middle. */
+const welcomeCast = [
+  { kind: "sunny", picture: "happy", flip: false },
+  { kind: "maya", picture: "excited", flip: false },
+  { kind: "pip", picture: "talk", flip: true },
+  { kind: "momo", picture: "happy", flip: true },
+];
+
+/** The first screen: just the hello, the four characters standing on the bar's edge, and one button. */
+function Welcome({ leaveTo, onStart }: { leaveTo: string; onStart: () => void }) {
+  return (
+    <main className="relative flex h-dvh flex-col overflow-hidden bg-bg">
+      <Leave to={leaveTo} />
+      <div className="shrink-0 px-5 pt-20 text-center lg:pt-24 short:lg:pt-12">
+        <h1 className="font-display text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl short:lg:text-6xl">Learn to speak, out loud.</h1>
+        <p className="mx-auto mt-4 max-w-[34ch] text-xl text-balance text-ink-muted sm:max-w-none lg:text-2xl">We’re Sunny, Maya, Pip and Momo, your speaking buddies. Ready to talk?</p>
+      </div>
+      <div className="cast-group mt-6 min-h-0 flex-1">
+        <div className="cut-feet">
+          {welcomeCast.map((c, n) => (
+            <span key={c.kind} data-cast={c.kind} className="animate-rise" style={{ animationDelay: `${n * 0.08}s` }}>
+              <Image src={`/cast/${c.kind}-${c.picture}.webp`} alt="" aria-hidden="true" width={512} height={512} unoptimized loading="eager" draggable={false} className={cx("h-auto w-full select-none", c.flip && "-scale-x-100")} />
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="z-10 flex shrink-0 justify-center border-t-2 border-line bg-bg px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <Button size="xl" onClick={onStart} className="w-full max-w-[360px]">Let’s go!</Button>
+      </div>
+    </main>
+  );
+}
 
 /** About 2 minutes: language, goal, mic check, daily habit, install. Everyone starts at Unit 1 in V1. */
 export function OnboardingFlow() {
@@ -67,7 +101,6 @@ export function OnboardingFlow() {
   const order: Step[] = ["welcome", "language", "goal", "mic", "habit", "install"];
   const step = order[i];
   const go = (d: number) => { setI(Math.max(0, Math.min(order.length - 1, i + d))); window.scrollTo({ top: 0 }); };
-  const st = stageFor(meta.language)[step];
   usePreloadCast(); // Maya's picture changes at every step
   const goalLabel = goals.find((g) => g.id === goal)?.label ?? "";
   // Opened from inside the app (signed in, or a course already started): leaving goes back to it, not to the landing page.
@@ -75,18 +108,21 @@ export function OnboardingFlow() {
   const { onboarded, lessonsFinished } = useCourse();
   const hasCourse = signedIn || onboarded || lessonsFinished > 0;
 
+  const leaveTo = hasCourse ? "/course" : "/";
+
+  if (step === "welcome") return <Welcome leaveTo={leaveTo} onStart={() => go(1)} />;
+  const st = stageFor(meta.language)[step];
+
   return (
     <div className="flex h-dvh flex-col overflow-hidden lg:flex-row">
       <aside className="relative flex shrink-0 items-end gap-3 border-b-2 border-line bg-bg px-5 pt-16 lg:border-b-0 lg:h-full lg:w-[42%] lg:flex-col lg:items-stretch lg:justify-between lg:gap-5 lg:px-12 lg:pt-24 short:lg:pt-20">
-        <Link href={hasCourse ? "/course" : "/"} aria-label="Leave set-up" className="absolute top-4 left-4 grid size-11 place-items-center rounded-full bg-surface-2 text-ink-muted transition-colors duration-fast hover:text-ink lg:top-8 lg:left-12 short:lg:top-6">
-          <Icon name="close" size={20} />
-        </Link>
+        <Leave to={leaveTo} />
         <div className="min-w-0 flex-1 self-center pb-4 lg:flex-none lg:self-auto lg:pb-0" aria-live="polite"><StageTitle title={st.title} note={st.say} /></div>
         <Cast key={step} kind="maya" mood={st.mood} className="cut-feet animate-rise w-24 shrink-0 sm:w-32 lg:max-h-[460px] lg:min-h-0 lg:w-full lg:flex-1 lg:object-contain lg:object-bottom" />
       </aside>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className={cx("flex items-center gap-4 px-5 pt-6 sm:px-10 lg:pt-8", step === "welcome" && "invisible")}>
+        <div className="flex items-center gap-4 px-5 pt-6 sm:px-10 lg:pt-8">
           <div role="progressbar" aria-label="Set-up progress" aria-valuemin={0} aria-valuemax={order.length - 1} aria-valuenow={i} className="h-5 flex-1 overflow-hidden rounded-full border-2 border-line bg-surface-2">
             <div className="relative h-full rounded-full bg-primary transition-[width] duration-slow" style={{ width: `${Math.max(4, (i / (order.length - 1)) * 100)}%` }}>
               <span aria-hidden="true" className="absolute top-1 right-2 left-2 h-1 rounded-full" style={{ background: "rgb(255 255 255 / 0.35)" }} />
@@ -96,18 +132,6 @@ export function OnboardingFlow() {
         </div>
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6 [scrollbar-width:none] sm:px-10 lg:py-6 [&::-webkit-scrollbar]:hidden">
         <div className="m-auto w-full max-w-[600px]">
-          {step === "welcome" && (
-            <section>
-              <ul className="grid gap-3">
-                {perks.map((p, n) => (
-                  <li key={p.title} className="animate-rise flex items-center gap-5 py-3" style={{ animationDelay: `${0.1 + n * 0.1}s` }}>
-                    <ClayIcon name={p.icon} size={56} />
-                    <span><span className="block font-display text-2xl leading-tight">{p.title}</span><span className="text-ink-muted">{p.sub}</span></span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
           {step === "language" && (
             <section>
               <div role="radiogroup" aria-label="Language to learn" className="grid gap-1">
@@ -160,14 +184,14 @@ export function OnboardingFlow() {
 
         <div className="z-10 shrink-0 border-t-2 border-line bg-bg/95 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur sm:px-10">
           <div className="mx-auto flex max-w-[600px] items-center justify-between gap-3">
-            <Button variant="ghost" size="xl" onClick={() => go(-1)} disabled={i === 0}><Icon name="back" size={20} /> Back</Button>
+            <Button variant="ghost" size="xl" onClick={() => go(-1)}><Icon name="back" size={20} /> Back</Button>
             {step === "install" ? (
               <div className="flex gap-3">
                 <Link href="/course" onClick={() => setPrefs({ goal, dailyGoal: mins, onboarded: true })} className={buttonClasses("secondary", "xl")}>Maybe later</Link>
                 <Link href="/lesson" onClick={() => setPrefs({ goal, dailyGoal: mins, onboarded: true })} className={buttonClasses("primary", "xl")}>Start lesson 1</Link>
               </div>
             ) : step === "mic" && !micOk ? null : (
-              <Button size="xl" onClick={() => go(1)} className="min-w-40">{step === "welcome" ? "Let’s go!" : "Continue"}</Button>
+              <Button size="xl" onClick={() => go(1)} className="min-w-40">Continue</Button>
             )}
           </div>
         </div>
