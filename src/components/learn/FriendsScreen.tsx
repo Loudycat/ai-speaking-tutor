@@ -81,8 +81,8 @@ export function FriendsScreen() {
   const clearNudges = async () => { await fetch("/api/friends", { method: "PATCH" }); void load(); };
   const remove = async (id: string) => { await fetch(`/api/friends?id=${encodeURIComponent(id)}`, { method: "DELETE" }); void load(); };
 
-  const invite = `Learn ${meta.language} with me on Loudycat. Add my friend code: ${data?.code ?? ""}`;
   const share = async () => {
+    const invite = `Learn ${meta.language} with me on Loudycat: ${location.origin}/?from=friend Add my friend code: ${data?.code ?? ""}`;
     try {
       if (navigator.share) { await navigator.share({ text: invite }); return; }
       await navigator.clipboard.writeText(invite);

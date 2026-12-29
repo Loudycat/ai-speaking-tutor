@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy", description: "What 
 // Keep this in step with the code: each claim below matches what the app does (see the file named in comments).
 export default function Page() {
   return (
-    <LegalPage title="Privacy policy" updated="25 December 2026">
+    <LegalPage title="Privacy policy" updated="29 December 2026">
       <section>
         <h2>The short version</h2>
         <ul>
@@ -25,6 +25,7 @@ export default function Page() {
           <li><strong>Learning progress:</strong> lessons, streak, review phrases, checkpoint results, stories, sounds you practised, and free-talk summaries.</li>
           <li><strong>What Maya remembers:</strong> a few short facts you mention (like “has a dog”), so she can ask about them. You can delete them in Settings.</li>
           <li><strong>Friends and reminders</strong> if you use them, including your device’s push address for reminders.</li>
+          <li><strong>Where you found us:</strong> when you make an account, one word for the place you first came from, like “Google”, “TikTok” or “a friend”. Not the page you were on.</li>
           <li><strong>Usage counts:</strong> how many AI and speaking checks you used each day, to keep the service fair. For guests this is tied to a one-way code made from the internet address, not the address itself.</li>
         </ul>
         <p className="mt-2">As a guest, your progress stays on your device only.</p>
@@ -54,7 +55,7 @@ export default function Page() {
 
       <section>
         <h2>Cookies and storage</h2>
-        <p>We use one sign-in cookie to keep you signed in, and your device’s local storage for your settings and progress. No advertising or tracking cookies.</p>
+        <p>We use one sign-in cookie to keep you signed in, and your device’s local storage for your settings, your progress and where you found us. No advertising or tracking cookies.</p>
       </section>
 
       <section>

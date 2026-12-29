@@ -9,6 +9,7 @@ import { clearDevice, getSaved, onSavedChange, replaceSaved, useCourse, type Sav
 import { COURSES } from "@/lib/course";
 import { CourseReady, onCourseChange, useCourseId } from "@/lib/courseStore";
 import { checkReminder, reportActivity, showDueBadge, turnOffReminders } from "@/lib/reminders";
+import { rememberSource, sendSource } from "@/lib/source";
 import { unitAudio } from "@/lib/speak";
 
 const OWNER_KEY = "loudycat-progress-owner";
@@ -21,7 +22,7 @@ const OWNER_KEY = "loudycat-progress-owner";
  * - Offline: progress is saved on this device and sent when the connection returns.
  * - The other practice areas (sounds, stories, talk, checkpoints...) sync the same
  *   way through learnerSync, and new review cards are suggested (useAutoReview).
- * Also keeps the app ready offline (useOfflineReady) and the daily reminder
+ * Also keeps where a first visit came from (src/lib/source.ts), the app ready offline (useOfflineReady) and the daily reminder
  * up to date (useReminderUpkeep). Renders nothing.
  */
 export function AppServices() {
@@ -31,6 +32,9 @@ export function AppServices() {
   /** The running learner-data sync and whose it is (outlives effect re-runs for the same account). */
   const learner = useRef<{ uid: string; off: () => void } | null>(null);
   useAutoReview();
+
+  useEffect(rememberSource, []);
+  useEffect(() => { if (uid) void sendSource(); }, [uid]);
 
   useEffect(() => {
     if (pending) return;

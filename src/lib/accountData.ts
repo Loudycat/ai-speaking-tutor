@@ -7,7 +7,7 @@ import { pool } from "@/lib/db";
  *
  * Deleting the "user" row removes, by foreign key: logins, sessions, progress,
  * synced practice data (incl. what Maya remembers), Premium, friends, friend
- * code, nudges and reminders. Usage counts and pending sign-in codes have no
+ * code, nudges, reminders and where they came from. Usage counts and pending sign-in codes have no
  * foreign key, so they are deleted here explicitly.
  */
 
@@ -17,7 +17,7 @@ export async function exportAccount(userId: string) {
   const one = async (sql: string) => (await pool.query(sql, [userId])).rows;
   const [user] = await one(`select "id","name","email","emailVerified","image","createdAt","updatedAt" from "user" where "id" = $1`);
   if (!user) return null;
-  const [progress, learnerData, entitlement, friends, friendCode, nudges, aiUsage, reminders, logins, sessions] = await Promise.all([
+  const [progress, learnerData, entitlement, friends, friendCode, nudges, aiUsage, reminders, logins, sessions, source] = await Promise.all([
     one(`select "data","updatedAt" from "progress" where "userId" = $1`),
     one(`select "namespace","data","updatedAt" from "learnerData" where "userId" = $1`),
     one(`select "plan","until","createdAt" from "entitlement" where "userId" = $1`),
@@ -28,11 +28,12 @@ export async function exportAccount(userId: string) {
     one(`select "hour","timeZone","createdAt" from "reminder" where "userId" = $1`),
     one(`select "providerId","createdAt" from "account" where "userId" = $1`),
     one(`select "createdAt","expiresAt","userAgent" from "session" where "userId" = $1 order by "createdAt" desc`),
+    one(`select "source","createdAt" from "signupSource" where "userId" = $1`),
   ]);
   return {
     exportedAt: new Date().toISOString(),
     user, progress: progress[0] ?? null, learnerData, entitlement: entitlement[0] ?? null,
-    friends, friendCode: friendCode[0] ?? null, nudges, aiUsage, reminders, logins, sessions,
+    friends, friendCode: friendCode[0] ?? null, nudges, aiUsage, reminders, logins, sessions, cameFrom: source[0] ?? null,
   };
 }
 
