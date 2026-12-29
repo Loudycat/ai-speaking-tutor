@@ -11,7 +11,7 @@ import { useSyncExternalStore } from "react";
 
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
-const DISMISS_KEY = "talkly-install-dismissed";
+const DISMISS_KEY = "loudycat-install-dismissed";
 let deferred: PromptEvent | null = null;
 let installed = false;
 const listeners = new Set<() => void>();

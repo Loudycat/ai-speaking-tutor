@@ -2,6 +2,7 @@ import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { geminiSay } from "../src/lib/geminiVoice";
 import { PCM_RATE, sampleReader, wavOf } from "../src/lib/pcm";
+import { COURSES } from "../src/lib/course";
 import { styleOf } from "../src/lib/voices";
 
 /* Gemini is played by a stand-in here: no key, no cost. */
@@ -69,6 +70,13 @@ test("an error, an answer without audio or no answer gives null, so the browser'
 });
 
 test("single words are read plainly, whoever says them", () => {
-  assert.match(styleOf("sunny", "gato").normal, /dictionary/);
-  assert.match(styleOf("sunny", "un gato").normal, /playful/);
+  assert.match(styleOf("sunny", "gato", "es-ES").normal, /dictionary/);
+  assert.match(styleOf("sunny", "un gato", "es-ES").normal, /playful/);
+});
+
+test("a single Italian, German or French word names its language, as the recordings do", () => {
+  for (const { meta } of COURSES) {
+    const named = styleOf("maya", "chi", meta.locale).normal.startsWith(`${meta.language}, spoken by a native speaker from ${meta.variety}: `);
+    assert.equal(named, ["it", "de", "fr"].includes(meta.id), meta.id);
+  }
 });

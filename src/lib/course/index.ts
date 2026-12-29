@@ -8,7 +8,7 @@ import { english } from "@/lib/courses/en";
 import { portuguesePt } from "@/lib/courses/pt-pt";
 import { makeLessons } from "./practice";
 import { addDrafts, type DraftUnit } from "./withDrafts";
-import type { Course, CourseData, CourseId, Drill } from "./types";
+import type { Course, CourseData, CourseId, CourseMeta, Drill } from "./types";
 
 /*
  * Every course the app teaches, and the one way to read them: getCourse(id).
@@ -20,7 +20,7 @@ import type { Course, CourseData, CourseId, Drill } from "./types";
 export const DEFAULT_COURSE: CourseId = "es";
 
 /** Where this device remembers the learner's course (read by courseStore and the pre-paint script in layout.tsx). */
-export const COURSE_STORAGE_KEY = "talkly-course";
+export const COURSE_STORAGE_KEY = "loudycat-course";
 
 function makeCourse(data: CourseData): Course {
   const first = Number(Object.keys(data.checkpoints)[0] ?? 1);
@@ -72,6 +72,15 @@ export type { PlannedCourse } from "./planned";
 
 /** Every word or pair a sound drill practises. */
 export const wordsOf = (d: Drill) => d.items.flat();
+
+/** What people call a course's language: "Spanish", "Brazilian Portuguese". */
+export const courseName = (m: CourseMeta) => m.fullName ?? m.language;
+
+/** The start of a unit's example: "Hola, me llamo Ana" from "Hola, me llamo Ana. Soy de Inglaterra." */
+export const firstPhrase = (example: string) => example.split(/[.!?]\s/)[0].replace(/[.!?]$/, "");
+
+/** The first word a course teaches: "Hola". */
+export const firstWord = (c: Course) => firstPhrase(c.units[0].example).split(",")[0];
 
 /** Days until a phrase comes back, by stage. A mistake drops it to stage 0 (tomorrow); see `rateCard` in progressStore.ts. */
 export const intervalDays = [1, 3, 7, 21, 60, 180];

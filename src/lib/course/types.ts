@@ -15,6 +15,8 @@ export type CourseMeta = {
   id: CourseId;
   /** "Spanish" */
   language: string;
+  /** What people call it, and search for, when `language` is a label: "Brazilian Portuguese" for "Portuguese (Brazil)". */
+  fullName?: string;
   /** The language's own name: "Español" */
   ownName: string;
   /** Who the course is for: "English" (speakers). */
@@ -168,7 +170,8 @@ export type Guide = { intro: string; notes: GuideNote[]; sounds: GuideSound[]; r
 /** The four recorded voices (one per tutor character). */
 export type Voice = "maya" | "pip" | "sunny" | "momo";
 export type StoryLine = { who: string; es: string; en: string };
-export type Question = { q: string; options: string[]; answer: number };
+/** `answer` is the right option, counted from 0. `line` is the line that settles it, counted from 1: the learner sees it again after a wrong answer. */
+export type Question = { q: string; options: string[]; answer: number; line: number };
 export type Story = { id: string; unit: number; level: 1 | 2; minutes: number; title: string; intro: string; hero: string; lines: StoryLine[]; questions: Question[] };
 export type PictureWord = { es: string; en: string; picture: string };
 
@@ -178,12 +181,16 @@ export type Word = { es: string; en: string };
 export type Drill = {
   id: string;
   title: string;
-  /** One line for the sound map. */
+  /** The letters of the sound, shown big: "rr". At most five characters. */
+  sign: string;
+  /** One line for the list of sounds. */
   short: string;
   /** Plain-English tip, written for an English speaker. */
   tip: string;
   /** How to make the sound, step by step. */
   steps: string[];
+  /** For a sound with twin words (pero, perro): what tells them apart to the ear. */
+  listenFor?: string;
   /** What English speakers usually do instead. */
   mistake: string;
   /** Essential sounds come first; the rest sharpen your accent. */
@@ -201,9 +208,11 @@ export type PhraseEntry = { es: string; en: string; note?: string };
 export type Category = { id: string; title: string; phrases: PhraseEntry[] };
 
 export type Goal = { id: string; label: string };
+/** Something a learner can say in a role-play, and the goal it reaches. One that ends in "…" is for them to finish. */
+export type Starter = { es: string; en: string; goal?: string };
 /** A line of the example chat shown before free talk opens: the partner or the learner. */
 export type TasteLine = { who: "partner" | "you"; es: string; en?: string };
-export type Scenario = { id: string; title: string; blurb: string; icon: "plane" | "coffee" | "key" | "briefcase" | "chat" | "target"; tint: string; role: string; setting: string; goals: Goal[]; starters: string[] };
+export type Scenario = { id: string; title: string; blurb: string; icon: "plane" | "coffee" | "key" | "briefcase" | "chat" | "target"; tint: string; role: string; setting: string; goals: Goal[]; /** Phrases to hear before the talk, and to try when stuck. */ starters: Starter[] };
 
 /* ---------- A whole course ---------- */
 

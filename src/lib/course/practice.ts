@@ -28,11 +28,21 @@ import type { Ask, BuddyKind, Ex, LangRules, LessonContent, LessonDef, Pair, Phr
 type Lesson = { idx: number; ph: Phrase[]; speak: Phrase; before: Phrase[]; later?: Phrase[]; words?: Phrase[] };
 
 const bare = (s: string) => s.replace(/[¿?¡!,.]/g, "");
-const lower = (s: string) => bare(s).toLowerCase();
+/** Worked out once for each word or phrase, like the tiles below: every exercise compares its phrase with all the earlier ones. */
+const lowered = new Map<string, string>();
+function lower(s: string): string {
+  let x = lowered.get(s);
+  if (x === undefined) lowered.set(s, (x = bare(s).toLowerCase()));
+  return x;
+}
 
 /** A phrase as word tiles: no punctuation, and no capital letter to give the first word away. Names keep theirs. */
-const tilesOf = (es: string) =>
-  es.split(" ").map((w, i, all) => (i === 0 || /[.?!]$/.test(all[i - 1]) || /^[¿¡]/.test(w) ? lower(w) : bare(w)));
+function tilesOf(es: string): readonly string[] {
+  let t = tiles.get(es);
+  if (!t) tiles.set(es, (t = es.split(" ").map((w, i, all) => (i === 0 || /[.?!]$/.test(all[i - 1]) || /^[¿¡]/.test(w) ? lower(w) : bare(w)))));
+  return t;
+}
+const tiles = new Map<string, readonly string[]>();
 
 const isName = (tile: string) => /^\p{Lu}/u.test(tile);
 const isQuestion = (p: Phrase) => p.es.includes("?");
@@ -95,9 +105,12 @@ export function makeLessons({ defs, asks, rules }: { defs: Record<number, Lesson
     const mine = tilesOf(p.es);
     const like = (x: Phrase) => tilesOf(x.es).filter((w) => mine.includes(w)).join("").length + (isQuestion(x) === isQuestion(p) ? 4 : 0) + (l.later?.includes(x) ? 0 : 3);
     const pool = [...l.ph, ...l.before.filter((x) => isQuestion(x) === isQuestion(p))];
+    const seen = new Set([p.es, ...twinsOf(p.es)]);
     return pool
-      .filter((x, i) => x.es !== p.es && !twinsOf(p.es).includes(x.es) && pool.findIndex((y) => y.es === x.es) === i)
-      .sort((x, y) => like(y) - like(x));
+      .filter((x) => !seen.has(x.es) && seen.add(x.es))
+      .map((x) => ({ x, score: like(x) }))
+      .sort((a, b) => b.score - a.score)
+      .map(({ x }) => x);
   }
 
   /** How alike two neighboring words are. Both missing means both at the edge of their phrase. */
@@ -113,15 +126,17 @@ export function makeLessons({ defs, asks, rules }: { defs: Record<number, Lesson
     const t = tilesOf(es);
     const slots = at === undefined ? t.map((_, k) => k) : [at];
     const met = [...l.ph, ...l.before];
-    const parts = met.map((p) => p.es).filter((x) => inside(x, es));
+    const whole = ` ${lower(es)} `;
+    const parts = met.map((p) => p.es).filter((x) => whole.includes(` ${lower(x)} `));
     const banned = [...t, ...parts.flatMap((x) => [...twinsOf(x).flatMap(tilesOf), ...(alsoRight[x] ?? [])])].map(lower);
+    const out = new Set(banned);
     const scores = new Map<string, number>();
     met.forEach((p, k) => {
       const q = tilesOf(p.es);
       const english = lower(p.en).split(" ");
       const similar = q.some((w) => w.length > 3 && t.includes(w));
       q.forEach((w, j) => {
-        if (banned.includes(lower(w))) return;
+        if (out.has(lower(w))) return;
         const fit = Math.max(...slots.map((m) => near(q[j - 1], t[m - 1]) + near(q[j + 1], t[m + 1])));
         // Nobody falls for a word they can read in the English ("taxi"), a stray name or a tiny word in a big gap.
         const silly = (english.includes(lower(w)) ? 3 : 0) + (isName(w) && !slots.some((m) => isName(t[m])) ? 3 : 0) + (w.length > 2 ? 0 : at === undefined ? 1 : 3);

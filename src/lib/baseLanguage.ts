@@ -23,7 +23,7 @@ export const BASE_NAMES: Record<BaseLang, { name: string; own: string }> = {
 export const DEFAULT_BASE: BaseLang = "es";
 
 /** Where this device remembers the learner's base language. */
-export const BASE_STORAGE_KEY = "talkly-base";
+export const BASE_STORAGE_KEY = "loudycat-base";
 
 export const isBaseLang = (v: unknown): v is BaseLang => typeof v === "string" && (BASE_LANGS as readonly string[]).includes(v);
 

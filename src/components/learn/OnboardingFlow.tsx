@@ -246,12 +246,12 @@ function MicCheck({ onReady }: { onReady: () => void }) {
 /** The real install prompt where the browser offers one; the iPhone steps otherwise. */
 function InstallStep() {
   const { state, install } = useInstall();
-  if (state === "installed") return <p className={cx(panel, "p-5")}>Voquilo is already on your home screen.</p>;
+  if (state === "installed") return <p className={cx(panel, "p-5")}>Loudycat is already on your home screen.</p>;
   if (state === "ready") {
     return (
       <div className={cx(panel, "flex flex-wrap items-center justify-between gap-4 p-5")}>
-        <p>Your browser can add Voquilo in one tap.</p>
-        <Button size="xl" onClick={() => { void install(); }}>Install Voquilo</Button>
+        <p>Your browser can add Loudycat in one tap.</p>
+        <Button size="xl" onClick={() => { void install(); }}>Install Loudycat</Button>
       </div>
     );
   }
@@ -264,5 +264,5 @@ function InstallStep() {
       </ol>
     );
   }
-  return <p className={cx(panel, "p-5 text-ink-muted")}>You can install Voquilo later from your browser’s menu (look for “Install app” or “Add to Home screen”).</p>;
+  return <p className={cx(panel, "p-5 text-ink-muted")}>You can install Loudycat later from your browser’s menu (look for “Install app” or “Add to Home screen”).</p>;
 }

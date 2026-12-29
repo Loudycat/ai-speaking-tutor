@@ -187,7 +187,7 @@ const Review = z.object({
 });
 
 async function review(d: Draft, id: number, known: string[]) {
-  const system = `You review new units of Talkly, a ${profile.language} course for ${audience} at level A1. It teaches ${profile.variety}. The learners are nervous adults in ${learnersIn}, so the English must be simple and not British-only.
+  const system = `You review new units of Loudycat, a ${profile.language} course for ${audience} at level A1. It teaches ${profile.variety}. The learners are nervous adults in ${learnersIn}, so the English must be simple and not British-only.
 You are a careful native speaker and language teacher. Check every line of the unit for:
 1. Errors: spelling, accents, grammar, agreement, wrong translations, wrong grammar explanations in the guide.
 2. Region: words or forms that aren't ${profile.variety} (outside the guide's \`latam\` column, which is for the other variety on purpose).
@@ -247,7 +247,7 @@ function pendingDrafts(before: number): (Draft & { id: number })[] {
   return out;
 }
 
-const SYSTEM = `You write lessons for Talkly, a ${profile.language} course for ${audience} at level A1. It teaches ${profile.variety}.
+const SYSTEM = `You write lessons for Loudycat, a ${profile.language} course for ${audience} at level A1. It teaches ${profile.variety}.
 Write a new unit in exactly the course's format. Rules:
 - Each lesson teaches 6 short, useful phrases, a learner can say them in a real situation. Build on phrases already taught; never assume grammar the course has not shown.
 - The last lesson is a review: it reuses this unit's phrases (it may add one or two).
@@ -328,7 +328,7 @@ async function translateBase(id: number, base: string) {
   if (!existsSync(src)) throw new Error(`Draft the unit first: no ${src}.`);
   const draftJson = JSON.parse(readFileSync(src, "utf8"));
   const todo = strings(draftJson).filter(([, field, text]) => ENGLISH.has(field) && text.trim() !== "");
-  const system = `You translate the explanation text of Talkly, an English course for ${lang.name} speakers at level A1 to A2, into ${lang.name}. The text is a lesson title, a short gloss of an English phrase, a pronunciation tip, a grammar note or a scene description. Rules:
+  const system = `You translate the explanation text of Loudycat, an English course for ${lang.name} speakers at level A1 to A2, into ${lang.name}. The text is a lesson title, a short gloss of an English phrase, a pronunciation tip, a grammar note or a scene description. Rules:
 - Translate the meaning into natural, simple ${lang.name} for a nervous adult beginner. Keep each item as short as the original. Warm, plain, never technical.
 - For a gloss of an English phrase (a field called "en"), give what a ${lang.name} speaker would say for the same thing; keep a bracketed note such as "(polite)", in ${lang.name}.
 - English words the learner is being taught (inside quotes) stay in English exactly. Do not translate them.

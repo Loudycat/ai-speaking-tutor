@@ -34,7 +34,7 @@ export function HomeHero({ mood }: { mood?: Mood }) {
           <span className="block text-[var(--color-hero-to)]">Without the fear.</span>
         </h1>
         <p className="mt-4 max-w-[30rem] text-pretty font-medium text-[var(--color-hero-from)] sm:text-md md:text-lg">
-          A course crafted by language experts and personalized by AI to fit how you learn. Build your confidence with us, one conversation at a time.
+          Short lessons you say out loud. AI listens, shows what it heard and helps you fix one thing at a time. Build your confidence with us, one conversation at a time.
         </p>
 
         <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:mt-8">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HelpPage } from "@/components/site/HelpPage";
 
 export const metadata: Metadata = {
-  title: "Help",
+  title: "Help and common questions",
   description: "Answers to common questions about lessons, speaking, plans and your account.",
 };
 

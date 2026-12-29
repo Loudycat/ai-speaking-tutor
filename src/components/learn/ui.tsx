@@ -10,7 +10,7 @@ import { TabBar, pageClass, type NavKey } from "@/components/layout/AppNav";
 import type { BuddyKind } from "@/components/buddy/Buddy";
 import { LiveCast, castRoles, type CastMood } from "@/components/buddy/Cast";
 import { useCourse } from "@/lib/progressStore";
-import { useActiveCourse } from "@/lib/courseStore";
+import { useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { ClayIcon } from "@/components/ui/ClayIcon";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
@@ -26,6 +26,7 @@ const sideItems: { key?: NavKey; href: string; clay: keyof typeof tones; label: 
   { key: "learn", href: "/course", clay: "target", label: "Learn" },
   { key: "talk", href: "/free-talk", clay: "mic", label: "Free talk" },
   { key: "stories", href: "/story", clay: "stories", label: "Stories" },
+  { key: "sounds", href: "/sound-clinic", clay: "headphones", label: "Sound clinic" },
   { key: "review", href: "/review", clay: "book", label: "Review" },
   { key: "translate", href: "/translate", clay: "chat", label: "Translate" },
   { key: "progress", href: "/progress", clay: "chart", label: "Progress" },
@@ -50,7 +51,7 @@ export function SideIcon({ name }: { name: keyof typeof tones }) {
 export const sideFocus = "focus-visible:outline-[#ffffff]";
 const sideOn = "bg-[#ffffff] text-[#4a24a6] shadow-[3px_3px_0_var(--color-side-deep)]";
 /** A row in a sidebar that never minimizes. */
-export const sideRow = (on: boolean) => cx("relative flex h-[50px] w-full items-center gap-3 rounded-[16px] pr-3 pl-2 text-left text-lg font-bold transition-colors [@media(max-height:640px)]:h-11", sideFocus, on ? sideOn : "text-[#ffffff] hover:bg-side-deep");
+export const sideRow = (on: boolean) => cx("relative flex h-[50px] w-full items-center gap-3 rounded-[16px] pr-3 pl-2 text-left text-lg font-bold whitespace-nowrap transition-colors short:h-11", sideFocus, on ? sideOn : "text-[#ffffff] hover:bg-side-deep");
 const itemClass = (on: boolean) => cx(sideRow(on), "mini:justify-center mini:px-0");
 
 /** Opens and closes a sidebar menu. A click outside or Escape closes it. */
@@ -75,6 +76,7 @@ const menuRow = "flex h-12 items-center gap-3 rounded-sm px-3 font-bold text-ink
 function MoreMenu({ current }: { current: NavKey }) {
   const { open, setOpen, ref } = useMenu();
   const { signedIn } = useAccount();
+  const course = useCourseId();
   const { mini } = useSidebar();
   const router = useRouter();
   return (
@@ -85,7 +87,7 @@ function MoreMenu({ current }: { current: NavKey }) {
       {open && (
         <div role="menu" className={menuPanel}>
           <Link role="menuitem" href="/friends" className={menuRow}><ClayIcon name="profile" size={32} tone={tones.profile} /> Friends</Link>
-          <Link role="menuitem" href="/sound-clinic" className={menuRow}><ClayIcon name="headphones" size={32} tone={tones.headphones} /> Sound clinic</Link>
+          {course === "ja" && <Link role="menuitem" href="/kana" className={menuRow}><ClayIcon name="book" size={32} tone={tones.book} /> Kana</Link>}
           <Link role="menuitem" href="/settings" className={menuRow}><ClayIcon name="settings" size={32} tone={tones.settings} /> Settings</Link>
           <Link role="menuitem" href="/install" className={menuRow}><ClayIcon name="install" size={32} tone={tones.install} /> Install the app</Link>
           {signedIn ? (
@@ -118,7 +120,7 @@ function Sidebar({ current }: { current: NavKey }) {
     <SidePanel label="Main" className="mini:w-20">
       <div className="flex items-center justify-between mini:justify-center">
         <Link href="/course" className={cx("flex h-[46px] items-center rounded-[16px] px-3 whitespace-nowrap mini:hidden", sideFocus)}>
-          <span className="font-display text-2xl text-[#ffffff]">Voquilo</span>
+          <span className="font-display text-2xl text-[#ffffff]">Loudycat</span>
         </Link>
         <button type="button" aria-label={toggleLabel} title={toggleLabel} onClick={toggle} className={cx("grid size-[46px] shrink-0 place-items-center rounded-[16px] text-[#ffffff] transition-colors hover:bg-side-deep", sideFocus)}>
           <Icon name="sidebar" size={24} strokeWidth={2.25} />
@@ -188,7 +190,7 @@ function PhoneTop() {
   return (
     <header className={cx(pageClass, "flex items-center justify-between gap-2 pt-[calc(var(--safe-top)+0.75rem)]")}>
       <Link href="/course" className="flex min-h-11 items-center whitespace-nowrap">
-        <span className="font-display text-xl text-accent-ink min-[430px]:text-2xl">Voquilo</span>
+        <span className="font-display text-xl text-accent-ink min-[430px]:text-2xl">Loudycat</span>
       </Link>
       <div className="flex min-w-0 items-center gap-2">
         {today.showStreak && <p className={pill} aria-label={`${today.streak} day streak`}><ClayIcon name="flame" size={30} className={today.practisedToday ? "animate-flicker" : undefined} /><span style={{ color: "#c2410c" }}>{today.streak}</span></p>}
@@ -247,10 +249,12 @@ export const roundButton = "grid size-12 shrink-0 place-items-center rounded-ful
 export const spans = ["col-span-3", "col-span-2", "col-span-2", "col-span-3"];
 
 /** A purple box to press, in a grid of five columns. Its picture runs off the bottom right corner. */
-export function PictureButton({ span, picture, title, blurb, tag, disabled, onClick }: { /** One of `spans`, or "col-span-5". */ span: string; picture: string; title: string; blurb: string; /** A few words at the bottom left, on a wide box's free side. */ tag?: ReactNode; disabled?: boolean; onClick: () => void }) {
+export function PictureButton({ span, picture, title, blurb, tag, disabled, onClick }: { /** One of `spans`, or "col-span-5". */ span: string; /** One picture, or two people who face each other, for a box as wide as the row. */ picture: string | [string, string]; title: string; blurb: string; /** A few words at the bottom left, on a wide box's free side. */ tag?: ReactNode; disabled?: boolean; onClick: () => void }) {
   return (
     <button type="button" disabled={disabled} onClick={onClick} className={cx("relative flex min-h-44 flex-col items-start overflow-hidden rounded-[20px] bg-[#6a3fd8] p-3.5 text-left text-[#ffffff] [--ledge:#4a24a6] transition-[translate,box-shadow] duration-fast active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-x-0 disabled:active:translate-y-0 sm:p-4 lg:min-h-0", span, ledge)}>
-      <Image src={picture} alt="" width={480} height={400} unoptimized loading="eager" draggable={false} className="pointer-events-none absolute -right-2 -bottom-4 h-[66%] w-auto max-w-none select-none" />
+      {typeof picture === "string"
+        ? <Image src={picture} alt="" width={480} height={400} unoptimized loading="eager" draggable={false} className="pointer-events-none absolute -right-2 -bottom-4 h-[66%] w-auto max-w-none select-none" />
+        : <span className="pointer-events-none absolute right-3 -bottom-3 flex h-[68%] gap-1 sm:right-8">{picture.map((src, i) => <Image key={src} src={src} alt="" width={512} height={512} unoptimized loading="eager" draggable={false} className={cx("h-full w-auto select-none", i === 1 && "-scale-x-100")} />)}</span>}
       <span className="relative block font-display text-lg leading-tight sm:text-xl">{title}</span>
       {/* A narrow box in a narrow window has no room for this above the picture. */}
       <span className={cx("relative mt-0.5 block text-[15px] leading-snug", span === "col-span-2" && "max-sm:sr-only lg:max-xl:sr-only max-w-full short:truncate")}>{blurb}</span>

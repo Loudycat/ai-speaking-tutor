@@ -1,5 +1,5 @@
 /*
- * DESIGN TOKENS: Voquilo Play (2026-12-10). A learning app, not a dashboard:
+ * DESIGN TOKENS: Loudycat Play (2026-12-10). A learning app, not a dashboard:
  * big rounded type (Baloo 2 throughout), a warm cream page, navy ink, one bright
  * blue for actions, chunky 2px outlines with a "ledge" under every card and
  * button, and bold colour for each unit.
@@ -9,7 +9,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* ENQOR: warm off-white page, black-ish ink, one blue for actions. */
+  /* Warm off-white page, black-ish ink, one blue for actions. */
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-2: #f5f3fb;     /* paper: tracks, hover, chips, footers */
@@ -54,7 +54,7 @@
   --color-dock: #ffffff;
   --color-on-dock: #23193f;
 
-  /* Category tints (ENQOR): peach=enquiry, mint=visit, butter=quote, lilac=auto */
+  /* Category tints: peach=enquiry, mint=visit, butter=quote, lilac=auto */
   --color-pastel-peach: #fbeedd;
   --color-pastel-peach-2: #f9e2d2;
   --color-pastel-mint: #d9f1ef;
@@ -88,11 +88,11 @@
   --glass-border: var(--color-line);
   --glass-highlight: transparent;
 
-  --font-sans: var(--font-display-face), ui-sans-serif, system-ui, sans-serif; /* one playful face everywhere */
-  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif; /* one playful face everywhere */
+  --font-display: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale (ENQOR): body 15/24, page title 32, big numbers up to 34. */
+  /* Type scale: body 15/24, page title 32, big numbers up to 34. */
   --text-xs: 0.8125rem;     --leading-xs: 1.15rem;
   --text-sm: 0.9375rem;   --leading-sm: 1.4rem;
   --text-md: 1.0625rem;   --leading-md: 1.6rem;
@@ -141,6 +141,12 @@
   --shadow-glow: 0 6px 0 #4a24a6;
   --shadow-glass: 0 0 0 1px var(--color-line);
   --grain-opacity: 0;
+
+  /* Room for the notch and the home indicator, in the installed app. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
 }
 
 /* Reduced motion: collapse all durations so every transition is instant. */

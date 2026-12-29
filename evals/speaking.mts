@@ -15,7 +15,7 @@ import { fitsPattern, scoreSpeech } from "@/lib/speechMatch";
 
 const BASE = process.env.E2E_BASE ?? "http://localhost:3001";
 const KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
-const CACHE = join(tmpdir(), "talkly-speaking-audio");
+const CACHE = join(tmpdir(), "loudycat-speaking-audio");
 mkdirSync(CACHE, { recursive: true });
 const useJudge = process.argv.includes("--judge");
 

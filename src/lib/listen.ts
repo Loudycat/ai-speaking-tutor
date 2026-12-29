@@ -39,7 +39,7 @@ function ctor(): RecCtor | null {
 export type SpeechEngine = "browser" | "server";
 
 /** Set on this device after the browser's recogniser fails (then it is never the backup), or from the dev menu for testing. */
-const ENGINE_KEY = "talkly-speech-engine";
+const ENGINE_KEY = "loudycat-speech-engine";
 const engineListeners = new Set<() => void>();
 
 function chosen(): SpeechEngine | null {
@@ -130,7 +130,7 @@ export const listenMessage: Record<Reason, string> = {
   blocked: "The microphone is blocked. Allow it in your browser’s site settings, then try again.",
   silence: "I didn’t hear anything. Tap the mic and speak a little louder.",
   network: typeof navigator !== "undefined" && "brave" in navigator
-    ? "Brave blocks the speech service this app uses. Open Voquilo in Chrome or Edge to practise speaking."
+    ? "Brave blocks the speech service this app uses. Open Loudycat in Chrome or Edge to practise speaking."
     : "Checking your speech needs an internet connection. Check it and try again.",
   retry: "Let’s try that once more. Tap the mic and say it again.",
   unavailable: "Speech checking isn’t available right now. Try again in a minute, or skip this one.",

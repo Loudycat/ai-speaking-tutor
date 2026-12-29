@@ -34,7 +34,7 @@ export function ForgotPasswordScreen({ delivery }: { delivery: Delivery }) {
   if (delivery === "off") return <AuthCard title="Forgot your password?" note="Password reset by email isn’t available yet.">{back}</AuthCard>;
   // The same answer whether or not the address has an account, so nobody can use this page to find out.
   if (sent) return (
-    <AuthCard title="Check your email" note={<>If <strong className="text-ink">{email.trim()}</strong> has a Voquilo account, we’ve sent it a link to choose a new password. The link works for one hour.</>}>
+    <AuthCard title="Check your email" note={<>If <strong className="text-ink">{email.trim()}</strong> has a Loudycat account, we’ve sent it a link to choose a new password. The link works for one hour.</>}>
       {delivery === "terminal" && <p className="mt-4 rounded-xl bg-warning-soft px-4 py-2.5 text-warning">Development: no email is sent. The link is in the dev server’s terminal.</p>}
       {back}
     </AuthCard>

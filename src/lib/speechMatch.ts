@@ -42,6 +42,22 @@ export function scoreSpeech(target: string, alternatives: string[]): Score {
   return alternatives.map((a) => compare(target, a)).sort((a, b) => b.score - a.score)[0] ?? compare(target, "");
 }
 
+/** Letters a listener can't tell apart, for each language that has some. Only sure ones: when in doubt, two spellings sound different. */
+const SAME_SOUND: Record<string, [RegExp, string][]> = {
+  es: [[/(?<!c)h/g, ""], [/v/g, "b"], [/ll/g, "y"]],
+  fr: [[/(?<![cp])h/g, ""], [/eau|au/g, "o"]],
+  it: [[/(?<![cg])h/g, ""]],
+  pt: [[/(?<![cln])h/g, ""]],
+};
+/**
+ * True when two spellings are the same out loud ("otel" and "hotel" in Spanish), so a difference between them
+ * comes from the speech recognition and not from the learner. `lang` is a course id or a language tag.
+ */
+export function soundsSame(a: string, b: string, lang: string) {
+  const key = (s: string) => (SAME_SOUND[lang.slice(0, 2)] ?? []).reduce((t, [from, to]) => t.replace(from, to), norm(s)).replace(/ /g, "");
+  return key(a) === key(b);
+}
+
 /**
  * True when what was heard fits any of the answer patterns: whole words,
  * accents and case ignored, where "_" stands for any one word the learner

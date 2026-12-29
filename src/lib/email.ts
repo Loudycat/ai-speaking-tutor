@@ -17,10 +17,10 @@ async function sendEmail(to: string, subject: string, text: string) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.EMAIL_FROM || "Voquilo <onboarding@resend.dev>", to: [to], subject, text }),
+    body: JSON.stringify({ from: process.env.EMAIL_FROM || "Loudycat <onboarding@resend.dev>", to: [to], subject, text }),
   }).catch(() => null);
   if (!res?.ok) console.error(`Email "${subject}" wasn’t sent: ${res ? `Resend answered ${res.status}` : "couldn’t reach Resend"}`);
 }
 
 export const sendPasswordReset = (to: string, url: string) =>
-  sendEmail(to, "Reset your Voquilo password", `Someone asked to reset the password for your Voquilo account.\n\nChoose a new password here. The link works for one hour:\n${url}\n\nIf this wasn’t you, ignore this email. Your password stays the same.`);
+  sendEmail(to, "Reset your Loudycat password", `Someone asked to reset the password for your Loudycat account.\n\nChoose a new password here. The link works for one hour:\n${url}\n\nIf this wasn’t you, ignore this email. Your password stays the same.`);

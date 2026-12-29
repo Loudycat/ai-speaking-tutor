@@ -13,13 +13,13 @@ import { activityOf } from "@/lib/reminderRules";
  * reminderRules.ts; the server side is /api/reminders). Guests can have it.
  *
  * Push works in Chrome, Edge, Firefox and Safari on a Mac. On iPhone and iPad
- * it works only once Voquilo is on the Home Screen: Safari tabs have no push.
+ * it works only once Loudycat is on the Home Screen: Safari tabs have no push.
  * The service worker (public/sw.js) shows the notification.
  */
 
-const KEY = "talkly-reminder"; // { hour, endpoint } while reminders are on
-const OFFER_KEY = "talkly-reminder-offer"; // "dismissed" once the learner says Not now at the end of a lesson
-const REPORTED_KEY = "talkly-reminder-reported"; // the last activity the server confirmed, so it isn't sent again
+const KEY = "loudycat-reminder"; // { hour, endpoint } while reminders are on
+const OFFER_KEY = "loudycat-reminder-offer"; // "dismissed" once the learner says Not now at the end of a lesson
+const REPORTED_KEY = "loudycat-reminder-reported"; // the last activity the server confirmed, so it isn't sent again
 const VAPID_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
 type Local = { hour: number; endpoint: string };
@@ -27,7 +27,7 @@ type Local = { hour: number; endpoint: string };
 export type ReminderState =
   | { status: "on"; hour: number }
   | { status: "off" }
-  /** iPhone or iPad in a browser tab: Voquilo has to be on the Home Screen first. */
+  /** iPhone or iPad in a browser tab: Loudycat has to be on the Home Screen first. */
   | { status: "install" }
   /** Notifications are blocked for this site. */
   | { status: "blocked" }

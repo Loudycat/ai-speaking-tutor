@@ -455,8 +455,8 @@
       }
     ],
     "closing": {
-      "waiter": "Meu e-mail é maya@talkly.com. Até amanhã!",
-      "en": "My email is maya@talkly.com. See you tomorrow!"
+      "waiter": "Meu e-mail é maya@exemplo.com. Até amanhã!",
+      "en": "My email is maya@exemplo.com. See you tomorrow!"
     },
     "words": [
       "professora",

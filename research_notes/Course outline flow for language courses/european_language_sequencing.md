@@ -1,11 +1,11 @@
 # How a speaking-first A1–A2 outline must differ from Spanish: French, Italian, German and Portuguese (Brazil and Portugal)
 
-Research date: 2026-12-21. Talkly context: the Spanish outline is in `content/syllabus.md` (Units 1–25; the perfect at Unit 17, ir a + infinitive at 18, preterite at 19–20, imperfect at 21, imperative at 23). The French drafts in `content/drafts/fr/unit-1.json` to `unit-6.json` say they are "the same situation as the Spanish course's Unit N, made natural for the French of France". Claims marked "search-result summary" come from the search tool's summary of a page I could not open in full. Treat those as weaker than claims from documents I read.
+Research date: 2026-12-21. Loudycat context: the Spanish outline is in `content/syllabus.md` (Units 1–25; the perfect at Unit 17, ir a + infinitive at 18, preterite at 19–20, imperfect at 21, imperative at 23). The French drafts in `content/drafts/fr/unit-1.json` to `unit-6.json` say they are "the same situation as the Spanish course's Unit N, made natural for the French of France". Claims marked "search-result summary" come from the search tool's summary of a page I could not open in full. Treat those as weaker than claims from documents I read.
 
 ## 1. French: where A1–A2 coursebooks and Beacco place the core grammar, sounds and politeness points, and what replaces Spanish-only grammar
 
 ### Takeaway
-French keeps most of Talkly's situations but not the Spanish grammar order. Coursebooks teach numbers up to 100 (including 70–99) in Unit 1, partitives with food in Unit 3, and the futur proche in Unit 5 of A1. The passé composé (with avoir, then être) comes in Units 7–9 of a 10-unit A1, because French has a single spoken past where Spanish has a perfect and a preterite. The imparfait is A2, and only partial even there. Ser/estar, gustar and doler have no French counterpart, so the guides for Spanish Units 9, 12, 16, 17 and 19–21 must be rewritten, not translated.
+French keeps most of Loudycat's situations but not the Spanish grammar order. Coursebooks teach numbers up to 100 (including 70–99) in Unit 1, partitives with food in Unit 3, and the futur proche in Unit 5 of A1. The passé composé (with avoir, then être) comes in Units 7–9 of a 10-unit A1, because French has a single spoken past where Spanish has a perfect and a preterite. The imparfait is A2, and only partial even there. Ser/estar, gustar and doler have no French counterpart, so the guides for Spanish Units 9, 12, 16, 17 and 19–21 must be rewritten, not translated.
 
 ### Cited Findings
 
@@ -47,7 +47,7 @@ French keeps most of Talkly's situations but not the Spanish grammar order. Cour
 - Spoken and written forms differ, and liaison carries the plural: "il arrive/ils arrivent [ilariv]/[ilzariv]". — [same](https://bop.fipf.org/wp-content/uploads/2017/03/refa343342.pdf)
 - A Clermont-Ferrand education-authority sheet on A2 benchmarks (CASNAV, written for newly arrived school pupils, not adults) lists "Passé composé : verbes courants et certains verbes pronominaux" and "Imparfait (initiation, pour descriptions ou habitudes)" (search-result summary). — [Académie de Clermont-Ferrand, Repères A2](https://pedagogie.ac-clermont.fr/ecole-inclusive/casnav/wp-content/uploads/sites/2/2025/12/CECRL-reperes-pour-le-A2.pdf)
 
-**Talkly's French drafts (local files)**
+**Loudycat's French drafts (local files)**
 - Unit 2 (café) uses count nouns and chunks: "Un café, s'il vous plaît", "Je voudrais un croissant", "Je vais prendre une salade", "S'il te plaît". Prices stay small ("six euros", "deux euros"). — [content/drafts/fr/unit-2.json](C:\Users\fitsu\Desktop\ai-speaking-tutor\content\drafts\fr\unit-2.json)
 - Unit 4 (market) already teaches partitives and quantities: "Du pain", "Vous avez du fromage?", "Des fraises", "Un kilo de pommes". Its guide says "Use du before a masculine word… des before a plural word… de la". — [content/drafts/fr/unit-4.json](C:\Users\fitsu\Desktop\ai-speaking-tutor\content\drafts\fr\unit-4.json)
 - Unit 6 (hotel) uses "Il n'y a pas de serviettes" and "Le petit-déjeuner est à quelle heure?". — [content/drafts/fr/unit-6.json](C:\Users\fitsu\Desktop\ai-speaking-tutor\content\drafts\fr\unit-6.json)
@@ -58,7 +58,7 @@ French keeps most of Talkly's situations but not the Spanish grammar order. Cour
 - **Numbers 70–99 need to come earlier.** The Spanish plan puts "numbers 10–100" in Unit 7. Édito teaches 32–100 in Unit 1, and French prices, times and ages hit soixante-dix, quatre-vingts and quatre-vingt-dix early. Add a 70–99 lesson by Unit 4 or 5, before larger market and hotel prices, and keep Unit 7's age lesson as practice.
 - **Tu and vous belong in Unit 1.** Beacco gives je/tu/vous and the tu/vous imperatives priority, so the Spanish habit of explaining usted only at Units 22–23 does not transfer. Service role-plays (café, market, hotel, doctor, phone) use vous; friend role-plays use tu.
 - **The futur proche moves from Unit 18 to Unit 5** (plans), following Édito Unit 5. Unit 18 can then cover the futur proche in depth plus recognition of the futur simple, which Édito teaches in A2 Unit 5 and Beacco lists only partially at A2.
-- **One past track replaces Units 17, 19 and 20, and starts earlier.** Édito starts the passé composé in A1 Unit 7 of 10, roughly Talkly Unit 10 of the 13 A1 units. Introduce the passé composé with avoir by the end of A1 (around Units 11–13). Then use the A2 slots to consolidate:
+- **One past track replaces Units 17, 19 and 20, and starts earlier.** Édito starts the passé composé in A1 Unit 7 of 10, roughly Loudycat Unit 10 of the 13 A1 units. Introduce the passé composé with avoir by the end of A1 (around Units 11–13). Then use the A2 slots to consolidate:
   - Unit 17: avoir participles (j'ai fait, j'ai pris, j'ai vu), déjà, pas encore and jamais for experiences.
   - Unit 19: être verbs of motion (je suis allé(e), arrivé(e), resté(e)) and pronominal verbs in the past (je me suis levé(e)).
   - Unit 20: holiday narration with the chunks c'était, il faisait and il y avait.
@@ -77,7 +77,7 @@ French keeps most of Talkly's situations but not the Spanish grammar order. Cour
 ### Gaps
 - Beacco's *Niveau A1 pour le français* grammar inventory was not found online, so it is unconfirmed whether the A1 referential lists the passé composé. Only the A2 chapter was read.
 - I did not obtain the Cosmopolite tables of contents, Alter Ego+ grammar by dossier (only the level mapping), Édito's Unit 0, or Édito's phonetics columns (nasal vowels, liaison, elision). So where coursebooks first teach tu/vous, liaison and question inversion is unverified.
-- Belgian and Swiss septante/huitante/nonante, and the claim that Talkly should mention them, were not researched.
+- Belgian and Swiss septante/huitante/nonante, and the claim that Loudycat should mention them, were not researched.
 - Duolingo and Babbel French course structures were not researched within the call budget.
 
 ## 2. Italian: passato prossimo vs the Spanish split, articles and articulated prepositions, piacere, the formal Lei, double consonants, and the usual A1–A2 order
@@ -133,8 +133,8 @@ Piacere maps one-to-one onto gustar. Essere/stare does not map onto ser/estar.
 - **Market (Unit 4)** stays, but limit it to chunks: vorrei un chilo di…, un etto di…, quant'è?, nient'altro, "ne vorrei due". Nuovo Espresso puts the partitive, lo/la/li/le and ne with food shopping only in L8.
 - **Family (Unit 7)** stays, but the guide's main point is the article rule with possessives (mia madre vs la mia casa), which Nuovo Espresso keeps for L10.
 - **Describing people (Unit 9):** the ser/estar guide disappears. Italian uses essere for both character and current state ("è simpatica", "è stanca"), with stare only in "come stai? / sto bene" and later in stare + gerundio. This is standard Italian, inferred from the "essere, avere, fare und stare" placement but not separately sourced.
-- **Free time and likes (Unit 12):** piacere carries over unchanged (Nuovo Espresso L4, which is earlier than Talkly's Unit 12). "Anche a me / neanche a me" replaces "a mí también / tampoco" (standard; not separately sourced).
-- **One past track replaces Units 17, 19 and 20, and starts earlier.** Nuovo Espresso starts the passato prossimo at L7 of 10, roughly Talkly Unit 10–11, together with the holiday and weather topic. This order also matches the Pavia sequence. Split the track by auxiliary:
+- **Free time and likes (Unit 12):** piacere carries over unchanged (Nuovo Espresso L4, which is earlier than Loudycat's Unit 12). "Anche a me / neanche a me" replaces "a mí también / tampoco" (standard; not separately sourced).
+- **One past track replaces Units 17, 19 and 20, and starts earlier.** Nuovo Espresso starts the passato prossimo at L7 of 10, roughly Loudycat Unit 10–11, together with the holiday and weather topic. This order also matches the Pavia sequence. Split the track by auxiliary:
   - first avere (ho mangiato);
   - then essere with agreement (sono andato/andata);
   - già / non… ancora at A2, as in Plus 2 L4.
@@ -142,7 +142,7 @@ Piacere maps one-to-one onto gustar. Essere/stare does not map onto ser/estar.
   Don't teach the passato remoto for speaking; it is regional and formal.
 - **Imperfetto (Unit 21)** stays at A2 (Plus 2 L2 and L5), limited to descriptions and habits. The research puts full control of the contrast at B1.
 - **Plans and the future (Unit 18)** needs replacing. Neither Italian table of contents shows an "andare a + infinitive" future. At A1, plans use the present ("sabato vado al mare"); at A2, the futuro semplice and "mi piacerebbe" (Plus 2 L8).
-- **Imperative (Unit 23):** Italian splits it. The tu imperative comes in Plus 2 L1 and L6; the Lei and voi imperative comes in L7, which is also the health unit. For Italian, Talkly's Units 16 (health) and 23 (instructions) could share the Lei imperative (si accomodi, prenda…).
+- **Imperative (Unit 23):** Italian splits it. The tu imperative comes in Plus 2 L1 and L6; the Lei and voi imperative comes in L7, which is also the health unit. For Italian, Loudycat's Units 16 (health) and 23 (instructions) could share the Lei imperative (si accomodi, prenda…).
 - **Opinions (Unit 24):** Italian A2 books add "credo che + congiuntivo" (Plus 2 L10). For an A2 speaking course, "secondo me / per me + indicativo" (also in L10) is the simpler first form to teach.
 - **Pronunciation:** both A2 books train contrasting sound pairs (b/p, b/v, o/u, d/t) and raddoppiamento sintattico. For a speaking-first course, double consonants (caro/carro, sete/sette, nono/nonno) should be Unit 1–2 tips. That is a recommendation: no A1 source was found.
 
@@ -222,7 +222,7 @@ Verb-final subordinate clauses wait for A2; A1 books use denn for "because". Acq
   — [Montclair, developmental sequences](https://msuweb.montclair.edu/~sotillos/stages-sequences.htm)
 - Jansen (2008) tested Processability Theory on 21 classroom learners of German who were English speakers. The order and cumulative nature of the stages were strongly supported; that they are passed through strictly one at a time was less clearly supported (search-result summary). — [ANU research portal, Jansen 2008](https://researchportalplus.anu.edu.au/en/publications/acquisition-of-german-word-order-in-tutored-learners-a-cross-sect/)
 - Pienemann reports that classroom learners' word-order development matched natural development "despite the progression intended in the teaching" (search-result summary; article not read). — [Benjamins, ARAL 10:2](https://www.benjamins.com/catalog/aral.10.2.07pie)
-- A 2024 LREC paper argues the stages lack a fully specified linguistic definition and proposes one for computational use. This matters if Talkly scores word order automatically. — [Ruppenhofer et al., LREC-COLING 2024](https://aclanthology.org/2024.lrec-main.589.pdf)
+- A 2024 LREC paper argues the stages lack a fully specified linguistic definition and proposes one for computational use. This matters if Loudycat scores word order automatically. — [Ruppenhofer et al., LREC-COLING 2024](https://aclanthology.org/2024.lrec-main.589.pdf)
 
 ### Inferences
 - **Unit 1:** teach du and Sie (Sie shares its verb forms with sie, "they") and every noun with der/die/das.
@@ -232,7 +232,7 @@ Verb-final subordinate clauses wait for A2; A1 books use denn for "because". Acq
   - Present time-first sentences as chunks.
   - Teach separable verbs as the main grammar of the daily-routine unit (Menschen L10) instead of the Spanish reflexive verbs.
   - Don't fail learners on inversion before it is taught. Expect "Am Samstag ich habe Zeit" for a while.
-- **One past track replaces Units 17, 19 and 20, and starts in A1.** Menschen puts the Perfekt at L11–12 and Netzwerk at Kapitel 9 of 12, so German needs it by about Talkly Unit 10–12. Teach haben first, then sein with verbs of motion, plus the Präteritum forms war and hatte.
+- **One past track replaces Units 17, 19 and 20, and starts in A1.** Menschen puts the Perfekt at L11–12 and Netzwerk at Kapitel 9 of 12, so German needs it by about Loudycat Unit 10–12. Teach haben first, then sein with verbs of motion, plus the Präteritum forms war and hatte.
 - **Childhood (Unit 21):** German has no imperfective tense like the Spanish imperfect. "Used to" becomes früher with war/hatte and modal Präteritum forms (musste, konnte). This is standard German, not separately sourced; the modal Präteritum is A2.
 - **The dative reaches several Spanish units at once:**
   - home (Unit 10): auf dem Tisch, neben dem Fenster, with two-way prepositions for "Wo?" (Netzwerk A1.2 Kapitel 8);
@@ -325,7 +325,7 @@ A Brazilian A1 coursebook teaches no past tense at all in A1. Providers split by
   - *Oi, Brasil!*'s model (a Brazilian course with a European contrast page per lesson) suits classroom reading. A speaking-first app needs separate audio, separate accepted answers for speech recognition and separate role-play scripts.
   - A "Brazil/Portugal note" can still sit in each guide.
 - **Shared phrasing reduces the split.** Portuguese drops subject pronouns, so many service phrases can be identical in both variants ("Quanto custa?", "Queria um café", "Tem…?"). Write phrases without pronouns where natural.
-- **Unit 17 must be rewritten.** Use the perfeito simples with já, ainda não and nunca ("Já comi", "Ainda não jantei", "Já esteve no México?"), never tenho + participle for "have done". Units 17 and 19 can merge, freeing a slot. The imperfeito (Unit 21) carries over; the Brazilian book holds both past tenses for A2, which matches Talkly's Spanish placement.
+- **Unit 17 must be rewritten.** Use the perfeito simples with já, ainda não and nunca ("Já comi", "Ainda não jantei", "Já esteve no México?"), never tenho + participle for "have done". Units 17 and 19 can merge, freeing a slot. The imperfeito (Unit 21) carries over; the Brazilian book holds both past tenses for A2, which matches Loudycat's Spanish placement.
 - **Unit 18 moves up.** Ir + infinitivo can move to Unit 5 (plans), as in *Oi, Brasil!* L4.
 - **Unit 12 needs a new guide.** Gostar de + noun or infinitive (eu gosto de café; L5) replaces gustar: the verb agrees with the person who likes, and de contracts (do, da).
 - **Unit 25 differs by variety.** Brazil keeps estar + gerúndio (taught at A1, L6, so it can come much earlier than Unit 25). Portugal uses estar a + infinitivo.
@@ -365,7 +365,7 @@ Two languages need structural changes:
   - Menschen A1: 12 lessons in A1.1, with A1.2 continuing to at least Lektion 21 ([Hueber](https://shop.hueber.de/media/hueber_dateien/Internet_Inhaltsverz/Red1/9783193119018_Inhalt.pdf); [search summary](https://exercises.hueber.de/media/36/978-3-19-111901-0_Inhalt.pdf));
   - Netzwerk A1: 12 chapters ([Klett, search summary](https://www.klett-sprachen.de/netzwerk-a1/t-15/9783126061292)).
 
-  Unit sizes differ between books, so these counts don't translate directly into Talkly units.
+  Unit sizes differ between books, so these counts don't translate directly into Loudycat units.
 
 ### Inferences
 

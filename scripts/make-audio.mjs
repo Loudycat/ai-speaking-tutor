@@ -7,6 +7,8 @@
  *   npm run audio -- --sample    record a handful of clips to listen to first
  *   npm run audio -- --only=maya:y,sunny:está
  *                                record just these lines at normal speed, to listen to; the app's list stays as it is
+ *   npm run audio -- --again=5f0c2b9a77de,01ab…
+ *                                record these files again (their names without .mp3), for ones that came out wrong
  *   npm run audio                record everything that is missing (safe to re-run)
  *   npm run audio -- --course fr --dry    the same for another course (Spanish by default)
  *   npm run audio -- --drafts    also record the draft units in content/drafts/<course>/ (they join the app's list when applied)
@@ -29,7 +31,8 @@ const load = (p) => import(pathToFileURL(join(root, p)).href);
 // Run with tsx (npm run audio), which reads the TypeScript course files and their @/ imports.
 const { getDraftCourse, getCourseWithDrafts, isCourseId, DEFAULT_COURSE, speakersOf } = await load("src/lib/course/index.ts");
 const { clipKey } = await load("src/lib/audioKey.ts");
-const { CAST, VOICE_MODEL: MODEL, styleOf, voiceRequest } = await load("src/lib/voices.ts"); // the voices, shared with the live ones
+const { kanaSteps, soundOf } = await load("src/lib/courses/ja/kana.ts");
+const { CAST, VOICE_MODEL: MODEL, nativeStyle, styleOf: castStyle, voiceRequest } = await load("src/lib/voices.ts"); // the voices, shared with the live ones
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -44,11 +47,12 @@ const draftUnits = [];
     draftUnits.push(JSON.parse(readFileSync(join(root, "content", "drafts", courseId, `unit-${id}.json`), "utf8")));
   }
 }
-const { meta, units, lessonContent, lessonPractice, guideFor, checkpointFor, stories, storyVoices, pictureWords } = getCourseWithDrafts(courseId, draftUnits);
+const { meta, units, lessonContent, lessonPractice, guideFor, checkpointFor, stories, storyVoices, pictureWords, drills, phrasebook, scenarios, taste } = getCourseWithDrafts(courseId, draftUnits);
 
 const KBPS = 48;
 const OUT_DIR = join(root, "public", "audio", courseId);
 const MANIFEST = join(root, "src", "lib", "audio", courseId === DEFAULT_COURSE ? "clips.json" : `clips.${courseId}.json`);
+const styleOf = (who, text) => castStyle(who, text, meta.locale);
 // Changing the model, or a voice or style, gives the clips that use it new file names, so those are recorded again.
 const voiceId = (who, style) => `${MODEL}/${CAST[who].voice}/${createHash("sha1").update(JSON.stringify(style)).digest("hex").slice(0, 6)}`;
 
@@ -113,6 +117,21 @@ for (const s of stories) {
 // Picture recall: the word is spoken when a learner misses it, and after a right answer.
 for (const [unit, words] of Object.entries(pictureWords)) for (const w of words) add(w.es, BOTH, Number(unit));
 
+// The rest of what learners can tap to hear. It comes last, so lines met above keep their wording, and so their recordings.
+for (const u of units) for (const w of checkpointFor(u.id).words) add(w, SLOW, u.id); // the words that help, on a checkpoint's first page
+// These screens belong to no unit, so their lines are in no unit's offline download.
+const NO_UNIT = 0;
+for (const d of drills) for (const w of [...d.items.flat(), ...d.sentences]) add(w.es, BOTH, NO_UNIT); // sound clinic
+for (const d of drills) {
+  for (const w of [...d.items.flat(), ...d.sentences]) add(w.es, BOTH, NO_UNIT, "pip"); // he leads the Sound clinic
+  // "Which word did you hear?" comes in every voice: an ear that learns a sound from one voice may miss it in the next.
+  for (const w of d.items.filter((group) => group.length > 1).flat()) for (const who of ["sunny", "momo"]) add(w.es, NORMAL, NO_UNIT, who);
+}
+for (const c of phrasebook) for (const p of c.phrases) add(p.es, BOTH, NO_UNIT);
+for (const l of taste) if (l.who === "partner") add(l.es, BOTH, NO_UNIT); // the example chat shown before free talk
+for (const s of scenarios) for (const p of s.starters) add(p.es, BOTH, NO_UNIT); // what to say in a role-play
+if (courseId === "ja") for (const s of kanaSteps) for (const k of s.kana) add(soundOf(k), SLOW, NO_UNIT); // at a natural pace, one kana is over before you hear it
+
 const fileOf = (who, text, speed) => createHash("sha1").update(`${voiceId(who, styleOf(who, text))}|${speed}|${text}`).digest("hex").slice(0, 12);
 const allJobs = [...want.values()].flatMap((w) =>
   ["normal", "slow"].filter((s) => w[s]).map((speed) => ({ ...w, need: w.at[speed], speed, file: fileOf(w.who, w.text, speed) })),
@@ -134,6 +153,7 @@ console.log(`Missing: ${missing.length} clips, at most about ${usd(missing.reduc
 if (flag("dry")) {
   for (const [who, c] of Object.entries(CAST)) console.log(`  ${who} (${c.voice}): ${jobs.filter((j) => j.who === who).length} clips`);
   for (const u of units) console.log(`  Unit ${u.id}: ${jobs.filter((j) => j.need.has(u.id)).length} clips`);
+  console.log(`  Sound clinic, phrasebook and other screens: ${jobs.filter((j) => j.need.has(NO_UNIT)).length} clips`);
   process.exit(0);
 }
 
@@ -170,13 +190,20 @@ function samples(bytes, mimeType = "") {
   return { pcm, rate };
 }
 
+/** How to say a clip. One recorded again gets stricter orders, as the voice added words or lost the language the first time. */
+function orders({ who, text, speed }) {
+  const how = styleOf(who, text)[speed];
+  return again ? `${how.startsWith(meta.language) ? how : nativeStyle(meta.language, meta.variety, how)}; only the words given, said once` : how;
+}
+
 /** One clip from Gemini: 16-bit PCM samples and their rate. */
-async function tts(key, { who, text, speed }) {
+async function tts(key, j) {
+  const { who, text, speed } = j;
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
       headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-      body: JSON.stringify(voiceRequest(who, text, speed, meta.locale)),
+      body: JSON.stringify(voiceRequest(who, text, speed, meta.locale, orders(j))),
     }).catch(() => null);
     const body = res ? await res.json().catch(() => ({})) : {};
     if (res?.ok) {
@@ -223,7 +250,7 @@ function writeManifest() {
   for (const j of allJobs) {
     if (!isLive(j) || !existsSync(pathOf(j.file))) continue;
     (lines[j.who][j.key] ??= [null, null])[j.speed === "slow" ? 1 : 0] = j.file;
-    for (const u of j.units) if (u <= liveUnits) (byUnit[u] ??= []).push(j.file);
+    for (const u of j.units) if (u !== NO_UNIT && u <= liveUnits) (byUnit[u] ??= []).push(j.file);
   }
   const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
   const { maya, ...cast } = lines;
@@ -246,7 +273,10 @@ const perVoice = Object.keys(CAST).filter((who) => who !== "maya").flatMap((who)
   return [own.find((j) => j.speed === "normal"), own.find((j) => j.speed === "slow")];
 });
 const only = args.find((a) => a.startsWith("--only="))?.slice("--only=".length).split(",").map((x) => x.split(":"));
-const todo = only
+const again = args.find((a) => a.startsWith("--again="))?.slice("--again=".length).split(",");
+const todo = again
+  ? jobs.filter((j) => again.includes(j.file))
+  : only
   ? missing.filter((j) => j.speed === "normal" && only.some(([who, text]) => j.who === who && j.key === clipKey(text ?? "")))
   : flag("sample")
   ? missing.filter((j) => (j.who === "maya" ? SAMPLE.includes(j.text) : perVoice.includes(j)))
@@ -264,7 +294,7 @@ async function worker() {
       if (seconds > secondsOf(j) * 3 + 1.5) throw new Stop(`The ${j.speed} clip of “${j.text}” is ${seconds.toFixed(1)} seconds long, so it must say more than that.`);
       writeFileSync(pathOf(j.file), mp3(clip, rate));
       done++;
-      if (only || flag("sample")) console.log(`  ${j.who.padEnd(5)} ${j.speed.padEnd(6)} ${j.text}  →  public/audio/${courseId}/${j.file}.mp3`);
+      if (only || again || flag("sample")) console.log(`  ${j.who.padEnd(5)} ${j.speed.padEnd(6)} ${j.text}  →  public/audio/${courseId}/${j.file}.mp3`);
       else if (done % 25 === 0) console.log(`  ${done} of ${todo.length} recorded…`);
     } catch (e) {
       if (e instanceof Stop) { stopped = e; return; }
@@ -281,7 +311,7 @@ if (stopped) {
     ? "Top up the AI Studio project's credits, then run this again: it continues where it stopped."
     : "Fix the problem above and run this again: it continues where it stopped.");
   process.exitCode = 1;
-} else if (!only && !flag("sample") && !failed) {
+} else if (!only && !again && !flag("sample") && !failed) {
   // A full, clean run: remove recordings of text the course no longer has (or of an older voice).
   const keep = new Set(allJobs.map((j) => `${j.file}.mp3`));
   const stale = readdirSync(OUT_DIR).filter((f) => f.endsWith(".mp3") && !keep.has(f));

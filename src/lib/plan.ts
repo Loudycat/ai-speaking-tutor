@@ -6,7 +6,7 @@
  * paying learner stays on Premium offline. usePremium (premium.ts) keeps it current.
  */
 
-const KEY = "talkly-plan";
+const KEY = "loudycat-plan";
 const listeners = new Set<() => void>();
 
 type Plan = { for: string; premium: boolean };

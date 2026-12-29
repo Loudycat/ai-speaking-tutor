@@ -169,7 +169,7 @@ export function PageHero({ title, accent, text, kind, mood, children }: {
         <div aria-hidden="true" className="absolute inset-0 hidden md:block"><FadedWords words={PAGE_HERO_WORDS} /></div>
         <div className="relative px-6 py-10 md:px-10 lg:py-16 lg:pl-14">
           <h1 id="page-title" className="font-display text-[clamp(2.25rem,5.5vw,3.75rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance text-[#ffffff]">
-            {title}
+            {title}{" "}
             {accent && <span className="block text-[var(--color-hero-to)]">{accent}</span>}
           </h1>
           <p className="mt-4 max-w-[34rem] text-[17px] font-medium text-pretty text-[var(--color-hero-from)] md:text-lg">{text}</p>
@@ -280,7 +280,7 @@ export function Cta({ title = "Start speaking today", text = "Your first lesson 
 
 /* ---------- footer: one panel ---------- */
 const footerCols: [string, [string, string][]][] = [
-  ["Product", [["/#features", "Features"], ["/#practise", "Scenarios"], ["/languages", "Courses"], ["/pricing", "Pricing"]]],
+  ["Product", [["/#features", "Features"], ["/#practise", "Scenarios"], ["/languages", "Courses"], ["/pricing", "Pricing"], ["/compare/duolingo", "Loudycat or Duolingo"], ["/compare/babbel", "Loudycat or Babbel"]]],
   ["Practice", [["/onboarding", "Get started"], ["/report", "Sample report"], ["/translate", "Translator"], ["/install", "Install the app"]]],
   ["Company", [["/about", "About"], ["/help", "Help"], ["/privacy", "Privacy"], ["/terms", "Terms"]]],
 ];

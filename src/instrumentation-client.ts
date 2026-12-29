@@ -1,6 +1,6 @@
 /*
  * Browser errors go to the error log (admin console → Errors). Only errors from
- * Voquilo's own scripts, at most 5 per page load, each different one once.
+ * Loudycat's own scripts, at most 5 per page load, each different one once.
  * Never sends query strings, form contents or anything the learner typed.
  */
 const sent = new Set<string>();

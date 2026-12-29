@@ -426,7 +426,7 @@
   transform-origin: 20% 90%;
 }
 
-/* ENQOR signature: halftone dot texture in a corner. Parent: relative + overflow-hidden. */
+/* Halftone dot texture in a corner. Parent: relative + overflow-hidden. */
 @utility halftone-corner {
   position: absolute;
   inset: 0;
@@ -436,14 +436,14 @@
   -webkit-mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 55%);
   mask-image: radial-gradient(120% 90% at 100% 0%, #000 0%, transparent 55%);
 }
-/* ENQOR stat tiles: tinted, colour = meaning. */
+/* Stat tiles: tinted, colour = meaning. */
 @utility tile-new { background: linear-gradient(135deg, #eaf0fd, #dbe6fb); }
 @utility tile-money { background: linear-gradient(135deg, #e4f4ea, #d6eedf); }
 @utility tile-repeat { background: linear-gradient(135deg, #f1ecfc, #e6dcfa); }
 @utility tile-wait { background: linear-gradient(135deg, #fbeedd, #f9e2d2); }
 @utility tile-late { background: linear-gradient(135deg, #fdecee, #f8dcdf); }
 @utility tile-calm { background: linear-gradient(135deg, #f5f2ea, #efebe3); }
-/* ENQOR pill button edges (glassy top sheen + dark top edge). */
+/* Pill button edges (glassy top sheen + dark top edge). */
 @utility btn-sheen {
   background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 65%);
 }
@@ -472,7 +472,7 @@
 }
 
 @layer base {
-  /* talkly-play headings */
+  /* loudycat-play headings */
   h1, h2, h3, .font-display { font-weight: 700; letter-spacing: -0.005em; }
 
   html {

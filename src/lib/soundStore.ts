@@ -19,29 +19,28 @@ type Store = {
 
 const fresh = (): Store => ({ words: {}, sessions: 0, ear: {}, passed: {}, daily: {}, diagnosed: false });
 const EMPTY: Store = fresh();
-const doc = courseDoc<Store>("talkly-sounds-v1", "sounds", fresh, (v) => (v && typeof v === "object" && (v as Store).words ? { ...fresh(), ...(v as Store) } : fresh()));
+const doc = courseDoc<Store>("loudycat-sounds-v1", "sounds", fresh, (v) => (v && typeof v === "object" && (v as Store).words ? { ...fresh(), ...(v as Store) } : fresh()));
 const read = () => doc.read();
 const write = (next: Store) => doc.write(next);
 
-const dayKey = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+/** A moment's date where the learner is: "2026-12-28". */
+export const dayOf = (at: number) => new Date(at - new Date(at).getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const bump = (t: Tally | undefined, ok: boolean): Tally => ({ tries: (t?.tries ?? 0) + 1, right: (t?.right ?? 0) + (ok ? 1 : 0) });
 
 export function recordWord(word: string, ok: boolean) {
   const s = read();
   const w = s.words[word] ?? { tries: 0, right: 0, last: "" };
-  const d = dayKey();
+  const d = dayOf(Date.now());
   write({ ...s, words: { ...s.words, [word]: { tries: w.tries + 1, right: w.right + (ok ? 1 : 0), last: d } }, daily: { ...s.daily, [d]: bump(s.daily[d], ok) } });
 }
 export function recordEar(word: string, ok: boolean) { const s = read(); write({ ...s, ear: { ...s.ear, [word]: bump(s.ear[word], ok) } }); }
 export function recordCheck(drillId: string, score: number) { const s = read(); write({ ...s, passed: { ...s.passed, [drillId]: Math.max(s.passed[drillId] ?? 0, score) } }); }
 export const markDiagnosed = () => write({ ...read(), diagnosed: true });
-export const PASS = 80;
 export const recordSession = () => write({ ...read(), sessions: read().sessions + 1 });
 export const resetSounds = () => write(fresh());
 
-/** A word counts as mastered after it has been heard right twice. */
+/** A word counts as learned after it came through twice. */
 export const mastered = (w?: WordStat) => !!w && w.right >= 2;
-export const weak = (w?: WordStat) => !!w && w.tries > w.right;
 
 export function useSounds(): Store {
   return useSyncExternalStore(doc.subscribe, () => doc.read(), () => EMPTY);

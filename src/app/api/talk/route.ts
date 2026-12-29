@@ -7,6 +7,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { pool } from "@/lib/db";
 import { getCourse } from "@/lib/course";
+import { soundsSame } from "@/lib/speechMatch";
 
 /*
  * Premium free talk with the course's partner (Maya in Spanish): open conversation at A1 level.
@@ -14,9 +15,9 @@ import { getCourse } from "@/lib/course";
  * "entitlement" (db/premium.sql, written by billing later).
  * With { stream: true } the answer comes back as NDJSON while it is written:
  *   {"t":"es","es":"¡Hola! ¿Cómo"}   (the reply so far, repeated as it grows)
- *   {"t":"done", reply, correction, goalsMet, facts}   or   {"t":"error","error":"busy"}
+ *   {"t":"done", reply, hint, correction, goalsMet, facts}   or   {"t":"error","error":"busy"}
  */
-type TalkOut = { es?: string; en?: string; correction?: { youSaid?: string; tryInstead?: string; en?: string; why?: string } | null; goalsMet?: string[]; facts?: string[] };
+type TalkOut = { es?: string; en?: string; hint?: { es?: string; en?: string }; correction?: { youSaid?: string; tryInstead?: string; en?: string; why?: string } | null; goalsMet?: string[]; facts?: string[] };
 
 type Line = { who: "lucia" | "you"; es: string };
 
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
   if (ok === null) return Response.json({ error: "not-configured" }, { status: 503 });
   if (!ok) return Response.json({ error: "premium" }, { status: 402 });
 
-  let b: { course?: unknown; history?: unknown; said?: unknown; facts?: unknown; topic?: unknown; scenario?: unknown; done?: unknown; stream?: unknown } = {};
+  let b: { course?: unknown; history?: unknown; said?: unknown; facts?: unknown; topic?: unknown; scenario?: unknown; done?: unknown; spoken?: unknown; stream?: unknown } = {};
   try { b = await request.json(); } catch { /* below */ }
   const history: Line[] = (Array.isArray(b.history) ? b.history : []).slice(-20).flatMap((m) => {
     const o = m as { who?: unknown; es?: unknown }; const es = str(o?.es, 300);
@@ -56,7 +57,7 @@ export async function POST(request: Request) {
   const sc = course.scenarios.find((x) => x.id === b.scenario);
   const doneGoals = (Array.isArray(b.done) ? b.done : []).filter((x): x is string => typeof x === "string" && !!sc?.goals.some((g) => g.id === x));
   const { TalkTurn } = schemasFor(course.meta);
-  const system = freeTalk(course.meta, { scenario: sc ?? null, doneGoals, topic: topic ?? null, facts });
+  const system = freeTalk(course.meta, { scenario: sc ?? null, doneGoals, topic: topic ?? null, facts, spoken: b.spoken === true });
   const user = `Conversation so far:\n${history.map((l) => `${l.who === "you" ? "Learner" : course.meta.partner}: ${l.es}`).join("\n") || "(not started)"}\n\n${said ? `<said>${said}</said>` : "Greet the learner and ask one easy question."}`;
   const opts = { name: "free_talk", maxTokens: 1200 };
 
@@ -65,10 +66,14 @@ export async function POST(request: Request) {
     const es = str(o?.es, 300);
     if (!es) return null;
     const c = o.correction;
+    const hint = { es: str(o.hint?.es, 80), en: str(o.hint?.en, 120) };
     const youSaid = str(c?.youSaid, 200), tryInstead = str(c?.tryInstead, 200), en = str(c?.en, 200), why = str(c?.why, 220);
+    // Something they said aloud can't be a spelling mistake.
+    const fair = youSaid && tryInstead && (b.spoken === true ? !soundsSame(youSaid, tryInstead, course.meta.id) : youSaid.toLowerCase() !== tryInstead.toLowerCase());
     return {
       reply: { es, en: str(o?.en, 300) ?? "" },
-      correction: youSaid && tryInstead && en && why && youSaid.toLowerCase() !== tryInstead.toLowerCase() ? { youSaid, tryInstead, en, why } : null,
+      hint: hint.es && hint.en ? hint : null,
+      correction: fair && en && why ? { youSaid, tryInstead, en, why } : null,
       goalsMet: sc ? [...new Set([...doneGoals, ...(o.goalsMet ?? []).filter((x) => sc.goals.some((g) => g.id === x))])] : [],
       facts: (o.facts ?? []).flatMap((f) => { const x = str(f, 100); return x ? [x] : []; }).slice(0, 2),
     };

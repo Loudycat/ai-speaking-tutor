@@ -24,10 +24,10 @@ export const stories: Story[] = [
       { who: "Tom", es: "Tschüss, Anna!", en: "Bye, Anna!" },
     ],
     questions: [
-      { q: "Where is Tom from?", options: ["England", "Mexico", "Berlin"], answer: 0 },
-      { q: "Where is Anna from?", options: ["England", "Mexico", "Berlin"], answer: 1 },
-      { q: "Where do Anna and Tom live?", options: ["In England", "In Mexico", "In Berlin"], answer: 2 },
-      { q: "What time of day is it?", options: ["Morning", "Evening", "Night"], answer: 0 },
+      { q: "Where is Tom from?", options: ["England", "Mexico", "Berlin"], answer: 0, line: 5 },
+      { q: "Where is Anna from?", options: ["England", "Mexico", "Berlin"], answer: 1, line: 6 },
+      { q: "Where do Anna and Tom live?", options: ["In England", "In Mexico", "In Berlin"], answer: 2, line: 9 },
+      { q: "What time of day is it?", options: ["Morning", "Evening", "Night"], answer: 0, line: 1 },
     ],
   },
   {
@@ -52,10 +52,10 @@ export const stories: Story[] = [
       { who: "Greta", es: "Auf Wiedersehen, Anna! Auf Wiedersehen, Paul!", en: "Goodbye, Anna! Goodbye, Paul!" },
     ],
     questions: [
-      { q: "Where is Greta from?", options: ["Mexico", "Berlin", "England"], answer: 1 },
-      { q: "How is Anna?", options: ["Not well", "Fine", "Very well"], answer: 2 },
-      { q: "Where is Paul from?", options: ["England", "Mexico", "Berlin"], answer: 0 },
-      { q: "What does Greta say at the end?", options: ["Good morning", "Goodbye", "Nice to meet you"], answer: 1 },
+      { q: "Where is Greta from?", options: ["Mexico", "Berlin", "England"], answer: 1, line: 5 },
+      { q: "How is Anna?", options: ["Not well", "Fine", "Very well"], answer: 2, line: 7 },
+      { q: "Where is Paul from?", options: ["England", "Mexico", "Berlin"], answer: 0, line: 14 },
+      { q: "What does Greta say at the end?", options: ["Good morning", "Goodbye", "Nice to meet you"], answer: 1, line: 15 },
     ],
   },
   {
@@ -76,10 +76,10 @@ export const stories: Story[] = [
       { who: "Kellner", es: "Auf Wiedersehen!", en: "Goodbye!" },
     ],
     questions: [
-      { q: "What time of day is it?", options: ["Morning", "Evening", "Night"], answer: 0 },
-      { q: "How much is a coffee?", options: ["Seven euros", "Four euros", "One euro"], answer: 1 },
-      { q: "What does Anna order?", options: ["A tea and a cake", "A cola", "A coffee and a roll"], answer: 2 },
-      { q: "How does Anna pay?", options: ["By card", "With cash", "Her friend pays"], answer: 0 },
+      { q: "What time of day is it?", options: ["Morning", "Evening", "Night"], answer: 0, line: 1 },
+      { q: "How much is a coffee?", options: ["Seven euros", "Four euros", "One euro"], answer: 1, line: 5 },
+      { q: "What does Anna order?", options: ["A tea and a cake", "A cola", "A coffee and a roll"], answer: 2, line: 6 },
+      { q: "How does Anna pay?", options: ["By card", "With cash", "Her friend pays"], answer: 0, line: 9 },
     ],
   },
   {
@@ -104,10 +104,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Danke schön, Paul!", en: "Thank you very much, Paul!" },
     ],
     questions: [
-      { q: "What does Anna drink?", options: ["Coffee", "Tea", "Water"], answer: 1 },
-      { q: "What does Paul order?", options: ["A coffee", "A pretzel", "A cola"], answer: 2 },
-      { q: "Who pays the check?", options: ["Paul", "Anna", "They pay separately"], answer: 0 },
-      { q: "How much is the check?", options: ["Four euros", "Seven euros", "Ten euros"], answer: 1 },
+      { q: "What does Anna drink?", options: ["Coffee", "Tea", "Water"], answer: 1, line: 5 },
+      { q: "What does Paul order?", options: ["A coffee", "A pretzel", "A cola"], answer: 2, line: 7 },
+      { q: "Who pays the check?", options: ["Paul", "Anna", "They pay separately"], answer: 0, line: 14 },
+      { q: "How much is the check?", options: ["Four euros", "Seven euros", "Ten euros"], answer: 1, line: 13 },
     ],
   },
   {
@@ -126,10 +126,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Auf Wiedersehen!", en: "Goodbye!" },
     ],
     questions: [
-      { q: "What does Anna ask about first?", options: ["The train station", "The bank", "The hotel"], answer: 0 },
-      { q: "Is the train station far?", options: ["Yes, very far", "No, it's not far", "The man doesn't know"], answer: 1 },
-      { q: "Where is the post office?", options: ["Straight ahead", "On the right", "The first street on the left"], answer: 2 },
-      { q: "What does Anna say at the end?", options: ["Goodbye", "Good morning", "Excuse me"], answer: 0 },
+      { q: "What does Anna ask about first?", options: ["The train station", "The bank", "The hotel"], answer: 0, line: 1 },
+      { q: "Is the train station far?", options: ["Yes, very far", "No, it's not far", "The man doesn't know"], answer: 1, line: 4 },
+      { q: "Where is the post office?", options: ["Straight ahead", "On the right", "The first street on the left"], answer: 2, line: 6 },
+      { q: "What does Anna say at the end?", options: ["Goodbye", "Good morning", "Excuse me"], answer: 0, line: 9 },
     ],
   },
   {
@@ -154,10 +154,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Vielen Dank! Auf Wiedersehen!", en: "Thank you very much! Goodbye!" },
     ],
     questions: [
-      { q: "Where does Paul want to go by train?", options: ["Berlin", "Hamburg", "The airport"], answer: 1 },
-      { q: "How does Paul pay?", options: ["In cash", "He doesn't pay", "By card"], answer: 2 },
-      { q: "Which platform does the train leave from?", options: ["Platform three", "Platform four", "Platform seven"], answer: 0 },
-      { q: "Why does Paul ask about the café?", options: ["He wants a cake", "He would like a coffee", "He wants to meet a friend"], answer: 1 },
+      { q: "Where does Paul want to go by train?", options: ["Berlin", "Hamburg", "The airport"], answer: 1, line: 3 },
+      { q: "How does Paul pay?", options: ["In cash", "He doesn't pay", "By card"], answer: 2, line: 6 },
+      { q: "Which platform does the train leave from?", options: ["Platform three", "Platform four", "Platform seven"], answer: 0, line: 8 },
+      { q: "Why does Paul ask about the café?", options: ["He wants a cake", "He would like a coffee", "He wants to meet a friend"], answer: 1, line: 13 },
     ],
   },
   {
@@ -178,10 +178,10 @@ export const stories: Story[] = [
       { who: "Verkäuferin", es: "Danke schön! Auf Wiedersehen!", en: "Thank you! Goodbye!" },
     ],
     questions: [
-      { q: "How much are the apples?", options: ["Two euros a kilo", "Four euros a kilo", "Twelve euros a kilo"], answer: 0 },
-      { q: "What else does Anna ask for?", options: ["Strawberries", "Cheese", "Bananas"], answer: 1 },
-      { q: "How much does Anna pay in total?", options: ["Twelve euros", "Seven euros", "Five euros fifty"], answer: 2 },
-      { q: "What does Anna say about the apple price?", options: ["It is expensive", "It is cheap", "It is far too much"], answer: 1 },
+      { q: "How much are the apples?", options: ["Two euros a kilo", "Four euros a kilo", "Twelve euros a kilo"], answer: 0, line: 3 },
+      { q: "What else does Anna ask for?", options: ["Strawberries", "Cheese", "Bananas"], answer: 1, line: 6 },
+      { q: "How much does Anna pay in total?", options: ["Twelve euros", "Seven euros", "Five euros fifty"], answer: 2, line: 9 },
+      { q: "What does Anna say about the apple price?", options: ["It is expensive", "It is cheap", "It is far too much"], answer: 1, line: 4 },
     ],
   },
   {
@@ -206,10 +206,10 @@ export const stories: Story[] = [
       { who: "Verkäufer", es: "Mit Karte, bitte. Danke schön! Auf Wiedersehen!", en: "By card, please. Thank you! Goodbye!" },
     ],
     questions: [
-      { q: "How many kilos of potatoes does Anna want?", options: ["One", "Two", "Five"], answer: 1 },
-      { q: "Where is the cheese from?", options: ["From the region", "From England", "From Mexico"], answer: 0 },
-      { q: "How much is everything together?", options: ["Seven euros", "Four euros", "Twelve euros"], answer: 2 },
-      { q: "How does Anna want to pay?", options: ["In cash", "Separately", "By card"], answer: 2 },
+      { q: "How many kilos of potatoes does Anna want?", options: ["One", "Two", "Five"], answer: 1, line: 2 },
+      { q: "Where is the cheese from?", options: ["From the region", "From England", "From Mexico"], answer: 0, line: 9 },
+      { q: "How much is everything together?", options: ["Seven euros", "Four euros", "Twelve euros"], answer: 2, line: 13 },
+      { q: "How does Anna want to pay?", options: ["In cash", "Separately", "By card"], answer: 2, line: 14 },
     ],
   },
   {
@@ -230,10 +230,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Und ich trinke ein Bier.", en: "And I'll drink a beer." },
     ],
     questions: [
-      { q: "What does Anna ask the waitress first?", options: ["If they have a free table", "Where the restroom is", "How much the fish costs"], answer: 0 },
-      { q: "What does the waitress recommend?", options: ["The soup", "The fish", "The salad"], answer: 1 },
-      { q: "What does Anna order to eat?", options: ["The schnitzel", "The fish", "The soup"], answer: 2 },
-      { q: "What does Paul drink?", options: ["A beer", "A water", "A coffee"], answer: 0 },
+      { q: "What does Anna ask the waitress first?", options: ["If they have a free table", "Where the restroom is", "How much the fish costs"], answer: 0, line: 2 },
+      { q: "What does the waitress recommend?", options: ["The soup", "The fish", "The salad"], answer: 1, line: 5 },
+      { q: "What does Anna order to eat?", options: ["The schnitzel", "The fish", "The soup"], answer: 2, line: 8 },
+      { q: "What does Paul drink?", options: ["A beer", "A water", "A coffee"], answer: 0, line: 11 },
     ],
   },
   {
@@ -258,10 +258,10 @@ export const stories: Story[] = [
       { who: "Kellner", es: "Danke schön! Auf Wiedersehen!", en: "Thank you very much! Goodbye!" },
     ],
     questions: [
-      { q: "Whose name is the reservation under?", options: ["Anna", "Paul", "Tom"], answer: 1 },
-      { q: "What does Anna eat?", options: ["The salad", "The fish", "The schnitzel"], answer: 2 },
-      { q: "How do they pay?", options: ["Together", "Separately", "Anna pays for herself"], answer: 0 },
-      { q: "How much is the bill?", options: ["Twelve euros", "Thirty euros", "Seven euros"], answer: 1 },
+      { q: "Whose name is the reservation under?", options: ["Anna", "Paul", "Tom"], answer: 1, line: 2 },
+      { q: "What does Anna eat?", options: ["The salad", "The fish", "The schnitzel"], answer: 2, line: 4 },
+      { q: "How do they pay?", options: ["Together", "Separately", "Anna pays for herself"], answer: 0, line: 12 },
+      { q: "How much is the bill?", options: ["Twelve euros", "Thirty euros", "Seven euros"], answer: 1, line: 13 },
     ],
   },
   {
@@ -282,10 +282,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Gut, um sieben Uhr. Bis dann!", en: "Good, at seven o'clock. See you then!" },
     ],
     questions: [
-      { q: "What day is it today?", options: ["Monday", "Friday", "Sunday"], answer: 0 },
-      { q: "When does Anna have time?", options: ["Tomorrow", "On Friday", "On Sunday"], answer: 1 },
-      { q: "What does Paul suggest?", options: ["Going to the train station", "Having a coffee", "Going to the movies"], answer: 2 },
-      { q: "At what time do they want to meet?", options: ["At three o'clock", "At seven o'clock", "At eight o'clock"], answer: 1 },
+      { q: "What day is it today?", options: ["Monday", "Friday", "Sunday"], answer: 0, line: 5 },
+      { q: "When does Anna have time?", options: ["Tomorrow", "On Friday", "On Sunday"], answer: 1, line: 8 },
+      { q: "What does Paul suggest?", options: ["Going to the train station", "Having a coffee", "Going to the movies"], answer: 2, line: 9 },
+      { q: "At what time do they want to meet?", options: ["At three o'clock", "At seven o'clock", "At eight o'clock"], answer: 1, line: 11 },
     ],
   },
   {
@@ -310,10 +310,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Bis dann! Tschüss!", en: "See you then! Bye!" },
     ],
     questions: [
-      { q: "What time is it at the start?", options: ["Half past four", "Half past three", "Eight o'clock"], answer: 1 },
-      { q: "Who can't go tonight?", options: ["Lena", "Anna", "Paul"], answer: 0 },
-      { q: "When will they go to the café?", options: ["Tonight at seven", "On Sunday at three", "On Saturday at eight"], answer: 2 },
-      { q: "Where will they meet?", options: ["At the train station", "At the post office", "At the hotel"], answer: 0 },
+      { q: "What time is it at the start?", options: ["Half past four", "Half past three", "Eight o'clock"], answer: 1, line: 2 },
+      { q: "Who can't go tonight?", options: ["Lena", "Anna", "Paul"], answer: 0, line: 6 },
+      { q: "When will they go to the café?", options: ["Tonight at seven", "On Sunday at three", "On Saturday at eight"], answer: 2, line: 10 },
+      { q: "Where will they meet?", options: ["At the train station", "At the post office", "At the hotel"], answer: 0, line: 11 },
     ],
   },
   {
@@ -334,10 +334,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Vielen Dank!", en: "Thanks a lot!" },
     ],
     questions: [
-      { q: "How many nights is Anna staying?", options: ["One night", "Two nights", "Three nights"], answer: 1 },
-      { q: "From what time is breakfast served?", options: ["From seven o'clock", "From eight o'clock", "There is no breakfast"], answer: 0 },
-      { q: "Where is the elevator?", options: ["On the left", "Straight ahead", "On the right"], answer: 2 },
-      { q: "What does Anna show Lena?", options: ["Her ticket", "Her passport", "Her card"], answer: 1 },
+      { q: "How many nights is Anna staying?", options: ["One night", "Two nights", "Three nights"], answer: 1, line: 5 },
+      { q: "From what time is breakfast served?", options: ["From seven o'clock", "From eight o'clock", "There is no breakfast"], answer: 0, line: 7 },
+      { q: "Where is the elevator?", options: ["On the left", "Straight ahead", "On the right"], answer: 2, line: 10 },
+      { q: "What does Anna show Lena?", options: ["Her ticket", "Her passport", "Her card"], answer: 1, line: 4 },
     ],
   },
   {
@@ -361,10 +361,10 @@ export const stories: Story[] = [
       { who: "Max", es: "Bitte schön! Guten Abend!", en: "You're welcome! Have a good evening!" },
     ],
     questions: [
-      { q: "What is wrong with room five?", options: ["It is very cold", "It is too small", "It is very loud"], answer: 0 },
-      { q: "Who says there is no hot water?", options: ["Max", "Paul", "Anna"], answer: 2 },
-      { q: "What does room eight have?", options: ["A kitchen", "A balcony", "Two bathrooms"], answer: 1 },
-      { q: "Which room do Paul and Anna get now?", options: ["Room five", "Room twelve", "Room eight"], answer: 2 },
+      { q: "What is wrong with room five?", options: ["It is very cold", "It is too small", "It is very loud"], answer: 0, line: 3 },
+      { q: "Who says there is no hot water?", options: ["Max", "Paul", "Anna"], answer: 2, line: 6 },
+      { q: "What does room eight have?", options: ["A kitchen", "A balcony", "Two bathrooms"], answer: 1, line: 10 },
+      { q: "Which room do Paul and Anna get now?", options: ["Room five", "Room twelve", "Room eight"], answer: 2, line: 10 },
     ],
   },
   {
@@ -385,10 +385,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja, um sieben Uhr. Bis dann!", en: "Yes, at seven o'clock. See you then!" },
     ],
     questions: [
-      { q: "Who is Lena?", options: ["Anna's friend", "Anna's sister", "Paul's mother"], answer: 0 },
-      { q: "Where is Lena from?", options: ["England", "Hamburg", "Mexico"], answer: 1 },
-      { q: "Where is Paul from?", options: ["Hamburg", "England", "Mexico"], answer: 2 },
-      { q: "What do they plan to do?", options: ["Eat at a restaurant", "Go to the movies", "Take a train to Hamburg"], answer: 1 },
+      { q: "Who is Lena?", options: ["Anna's friend", "Anna's sister", "Paul's mother"], answer: 0, line: 4 },
+      { q: "Where is Lena from?", options: ["England", "Hamburg", "Mexico"], answer: 1, line: 7 },
+      { q: "Where is Paul from?", options: ["Hamburg", "England", "Mexico"], answer: 2, line: 8 },
+      { q: "What do they plan to do?", options: ["Eat at a restaurant", "Go to the movies", "Take a train to Hamburg"], answer: 1, line: 10 },
     ],
   },
   {
@@ -412,10 +412,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Ja, gern! Danke schön.", en: "Yes, please! Thank you very much." },
     ],
     questions: [
-      { q: "Who is Frau Müller?", options: ["Anna's sister", "Paul's friend", "Paul's mother"], answer: 2 },
-      { q: "How old is Anna's sister?", options: ["Twelve", "Twenty", "Thirty"], answer: 0 },
-      { q: "Does Anna have children?", options: ["Yes, two children", "No, she has no children", "Yes, one child"], answer: 1 },
-      { q: "What does Paul's mother offer Anna?", options: ["A beer", "Soup", "Apple cake"], answer: 2 },
+      { q: "Who is Frau Müller?", options: ["Anna's sister", "Paul's friend", "Paul's mother"], answer: 2, line: 3 },
+      { q: "How old is Anna's sister?", options: ["Twelve", "Twenty", "Thirty"], answer: 0, line: 8 },
+      { q: "Does Anna have children?", options: ["Yes, two children", "No, she has no children", "Yes, one child"], answer: 1, line: 10 },
+      { q: "What does Paul's mother offer Anna?", options: ["A beer", "Soup", "Apple cake"], answer: 2, line: 13 },
     ],
   },
   {
@@ -436,10 +436,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Danke! Bis dann!", en: "Thanks! See you then!" },
     ],
     questions: [
-      { q: "What is Anna's job?", options: ["She is a teacher.", "She is an engineer.", "She is a student."], answer: 0 },
-      { q: "Where does Paul work?", options: ["From home", "At Siemens", "At a school"], answer: 1 },
-      { q: "When does Anna work?", options: ["Only on the weekend", "On Saturday and Sunday", "From Monday to Friday"], answer: 2 },
-      { q: "What does Paul ask for at the end?", options: ["Anna's address", "Anna's phone number", "Anna's name"], answer: 1 },
+      { q: "What is Anna's job?", options: ["She is a teacher.", "She is an engineer.", "She is a student."], answer: 0, line: 4 },
+      { q: "Where does Paul work?", options: ["From home", "At Siemens", "At a school"], answer: 1, line: 5 },
+      { q: "When does Anna work?", options: ["Only on the weekend", "On Saturday and Sunday", "From Monday to Friday"], answer: 2, line: 6 },
+      { q: "What does Paul ask Anna for?", options: ["Anna's address", "Anna's phone number", "Anna's name"], answer: 1, line: 7 },
     ],
   },
   {
@@ -464,10 +464,10 @@ export const stories: Story[] = [
       { who: "Lena", es: "Danke! Bis dann!", en: "Thanks! See you then!" },
     ],
     questions: [
-      { q: "Who is Lena?", options: ["Anna's sister", "Paul's friend", "Anna's teacher"], answer: 1 },
-      { q: "What does Lena study?", options: ["Medicine", "Engineering", "English"], answer: 0 },
-      { q: "When is Anna's lunch break?", options: ["At nine", "At five", "At one"], answer: 2 },
-      { q: "Where will they meet tomorrow?", options: ["At the station", "At the office", "At Anna's home"], answer: 0 },
+      { q: "Who is Lena?", options: ["Anna's sister", "Paul's friend", "Anna's teacher"], answer: 1, line: 1 },
+      { q: "What does Lena study?", options: ["Medicine", "Engineering", "English"], answer: 0, line: 5 },
+      { q: "When is Anna's lunch break?", options: ["At nine", "At five", "At one"], answer: 2, line: 8 },
+      { q: "Where will they meet tomorrow?", options: ["At the station", "At the office", "At Anna's home"], answer: 0, line: 11 },
     ],
   },
   {
@@ -488,10 +488,10 @@ export const stories: Story[] = [
       { who: "Lena", es: "Hallo, Anna! Wie geht's?", en: "Hi, Anna! How are you?" },
     ],
     questions: [
-      { q: "Where do they meet Lena?", options: ["At the train station", "At the hotel", "At the movie theater"], answer: 0 },
-      { q: "What does Lena look like?", options: ["She is tall with short hair", "She is short with long hair", "She is tall with blue eyes"], answer: 1 },
-      { q: "Who is the woman on the left?", options: ["Lena", "Anna's mother", "A tall woman who is not Lena"], answer: 2 },
-      { q: "What is Lena like, according to Anna?", options: ["Very friendly and funny", "Shy and quiet", "Sad and tired"], answer: 0 },
+      { q: "Where do they meet Lena?", options: ["At the train station", "At the hotel", "At the movie theater"], answer: 0, line: 10 },
+      { q: "What does Lena look like?", options: ["She is tall with short hair", "She is short with long hair", "She is tall with blue eyes"], answer: 1, line: 7 },
+      { q: "Who is the woman on the left?", options: ["Lena", "Anna's mother", "A tall woman who is not Lena"], answer: 2, line: 8 },
+      { q: "What is Lena like, according to Anna?", options: ["Very friendly and funny", "Shy and quiet", "Sad and tired"], answer: 0, line: 7 },
     ],
   },
   {
@@ -513,10 +513,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Bis dann, Anna!", en: "See you then, Anna!" },
     ],
     questions: [
-      { q: "How does Paul feel?", options: ["Very happy", "Tired and a little stressed", "Cold"], answer: 1 },
-      { q: "What is Paul's boss like?", options: ["Funny and shy", "Sad", "Pretty nice and calm"], answer: 2 },
-      { q: "What does Paul's boss look like?", options: ["Tall, with short hair and blue eyes", "Short, with long hair", "Short, with blue eyes and long hair"], answer: 0 },
-      { q: "When are they going to the movies?", options: ["On Friday at seven", "On Saturday at eight", "On Sunday at eight"], answer: 1 },
+      { q: "How does Paul feel?", options: ["Very happy", "Tired and a little stressed", "Cold"], answer: 1, line: 2 },
+      { q: "What is Paul's boss like?", options: ["Funny and shy", "Sad", "Pretty nice and calm"], answer: 2, line: 4 },
+      { q: "What does Paul's boss look like?", options: ["Tall, with short hair and blue eyes", "Short, with long hair", "Short, with blue eyes and long hair"], answer: 0, line: 6 },
+      { q: "When are they going to the movies?", options: ["On Friday at seven", "On Saturday at eight", "On Sunday at eight"], answer: 1, line: 11 },
     ],
   },
   {
@@ -537,10 +537,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Gut! Wir gehen ins Kino.", en: "Good! Let's go to the movies." },
     ],
     questions: [
-      { q: "What does Paul say about the apartment at the start?", options: ["It is bright.", "It is cold.", "It is small."], answer: 0 },
-      { q: "Which room is small?", options: ["The kitchen", "The bathroom", "The living room"], answer: 1 },
-      { q: "Where is the key?", options: ["In the hallway", "In the kitchen", "On the table next to the sofa"], answer: 2 },
-      { q: "What do Anna and Paul want to do?", options: ["Eat at a restaurant", "Go to the movies", "Go to the train station"], answer: 1 },
+      { q: "What does Paul say about the apartment at the start?", options: ["It is bright.", "It is cold.", "It is small."], answer: 0, line: 1 },
+      { q: "Which room is small?", options: ["The kitchen", "The bathroom", "The living room"], answer: 1, line: 3 },
+      { q: "Where is the key?", options: ["In the hallway", "In the kitchen", "On the table next to the sofa"], answer: 2, line: 8 },
+      { q: "What do Anna and Paul want to do?", options: ["Eat at a restaurant", "Go to the movies", "Go to the train station"], answer: 1, line: 7 },
     ],
   },
   {
@@ -565,10 +565,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Vielen Dank! Ich bin glücklich.", en: "Thank you so much! I'm happy." },
     ],
     questions: [
-      { q: "What does Anna ask first?", options: ["If there is a balcony", "How much the rent is", "If the apartment is still available"], answer: 2 },
-      { q: "Where is the elevator?", options: ["On the left", "On the right", "There is no elevator"], answer: 0 },
-      { q: "What does Anna say about the bedroom?", options: ["It is very big.", "It is a little dark.", "It is warm."], answer: 1 },
-      { q: "When can Anna move in?", options: ["On Monday", "On Friday", "On Saturday"], answer: 2 },
+      { q: "What does Anna ask first?", options: ["If there is a balcony", "How much the rent is", "If the apartment is still available"], answer: 2, line: 1 },
+      { q: "Where is the elevator?", options: ["On the left", "On the right", "There is no elevator"], answer: 0, line: 5 },
+      { q: "What does Anna say about the bedroom?", options: ["It is very big.", "It is a little dark.", "It is warm."], answer: 1, line: 7 },
+      { q: "When can Anna move in?", options: ["On Monday", "On Friday", "On Saturday"], answer: 2, line: 14 },
     ],
   },
   {
@@ -588,10 +588,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Bitte. Und der Schlüssel ist auf dem Tisch.", en: "You're welcome. And the key is on the table." },
     ],
     questions: [
-      { q: "What is Anna looking for?", options: ["Her phone", "Her book", "Her car"], answer: 0 },
-      { q: "Where is Anna's bag?", options: ["In the car", "In the hallway", "On the sofa"], answer: 1 },
-      { q: "Where is the phone in the end?", options: ["On the sofa", "In the kitchen", "Next to the computer"], answer: 2 },
-      { q: "Where is the key?", options: ["On the table", "In the bag", "In the kitchen"], answer: 0 },
+      { q: "What is Anna looking for?", options: ["Her phone", "Her book", "Her car"], answer: 0, line: 1 },
+      { q: "Where is Anna's bag?", options: ["In the car", "In the hallway", "On the sofa"], answer: 1, line: 6 },
+      { q: "Where is the phone in the end?", options: ["On the sofa", "In the kitchen", "Next to the computer"], answer: 2, line: 8 },
+      { q: "Where is the key?", options: ["On the table", "In the bag", "In the kitchen"], answer: 0, line: 10 },
     ],
   },
   {
@@ -616,10 +616,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja, gern! Ich habe Zeit.", en: "Yes, I'd love to! I have time." },
     ],
     questions: [
-      { q: "What time is it at the start?", options: ["Seven o'clock", "Half past six", "Eight o'clock"], answer: 1 },
-      { q: "Where is Paul when Anna calls him?", options: ["At the movies", "In the office", "At the supermarket"], answer: 2 },
-      { q: "Where are Anna and Lena?", options: ["At the train station", "At the supermarket", "At home"], answer: 0 },
-      { q: "What do they want to do at the end?", options: ["Eat in a restaurant", "Go to the movies", "Go home"], answer: 1 },
+      { q: "What time is it at the start?", options: ["Seven o'clock", "Half past six", "Eight o'clock"], answer: 1, line: 2 },
+      { q: "Where is Paul when Anna calls him?", options: ["At the movies", "In the office", "At the supermarket"], answer: 2, line: 5 },
+      { q: "Where are Anna and Lena?", options: ["At the train station", "At the supermarket", "At home"], answer: 0, line: 6 },
+      { q: "What do they want to do at the end?", options: ["Eat in a restaurant", "Go to the movies", "Go home"], answer: 1, line: 15 },
     ],
   },
   {
@@ -640,10 +640,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja, gern! Um acht Uhr?", en: "Yes, I'd love to! At eight o'clock?" },
     ],
     questions: [
-      { q: "How does Paul feel?", options: ["Tired", "Happy", "Cold"], answer: 0 },
-      { q: "When does Paul get up?", options: ["At eight", "At six", "At eleven"], answer: 1 },
-      { q: "Where does Anna work?", options: ["In an office", "In a supermarket", "From home"], answer: 2 },
-      { q: "What does Anna suggest for Saturday?", options: ["Going to the gym", "Going to the movies", "Cooking together"], answer: 1 },
+      { q: "How does Paul feel?", options: ["Tired", "Happy", "Cold"], answer: 0, line: 2 },
+      { q: "When does Paul get up?", options: ["At eight", "At six", "At eleven"], answer: 1, line: 4 },
+      { q: "Where does Anna work?", options: ["In an office", "In a supermarket", "From home"], answer: 2, line: 8 },
+      { q: "What does Anna suggest for Saturday?", options: ["Going to the gym", "Going to the movies", "Cooking together"], answer: 1, line: 10 },
     ],
   },
   {
@@ -668,10 +668,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Bis dann, Anna! Tschüss!", en: "See you then, Anna! Bye!" },
     ],
     questions: [
-      { q: "How often does Anna cook?", options: ["Every day", "Never", "Only on the weekend"], answer: 0 },
-      { q: "What does Paul often do in the evening?", options: ["He cooks", "He goes to the movies", "He watches TV"], answer: 2 },
-      { q: "Why can't Paul come tomorrow?", options: ["He visits his mother", "He goes to the gym", "He is at the train station"], answer: 1 },
-      { q: "What will Anna cook on Friday?", options: ["Soup", "Schnitzel", "Fish"], answer: 2 },
+      { q: "How often does Anna cook?", options: ["Every day", "Never", "Only on the weekend"], answer: 0, line: 3 },
+      { q: "What does Paul often do in the evening?", options: ["He cooks", "He goes to the movies", "He watches TV"], answer: 2, line: 6 },
+      { q: "Why can't Paul come tomorrow?", options: ["He visits his mother", "He goes to the gym", "He is at the train station"], answer: 1, line: 9 },
+      { q: "What will Anna cook on Friday?", options: ["Soup", "Schnitzel", "Fish"], answer: 2, line: 12 },
     ],
   },
   {
@@ -692,10 +692,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Gute Idee! Bis dann!", en: "Good idea! See you then!" },
     ],
     questions: [
-      { q: "What does Anna like to do on the weekend?", options: ["Ride her bike", "Play soccer", "Watch TV"], answer: 0 },
-      { q: "What do Anna and Paul both play?", options: ["Soccer", "The guitar", "Tennis"], answer: 1 },
-      { q: "How do they feel about watching TV?", options: ["They both love it", "Only Paul likes it", "Neither of them likes it"], answer: 2 },
-      { q: "What time do they agree on for Saturday?", options: ["Eight o'clock", "Eleven o'clock", "Seven o'clock"], answer: 2 },
+      { q: "What does Anna like to do on the weekend?", options: ["Ride her bike", "Play soccer", "Watch TV"], answer: 0, line: 2 },
+      { q: "What do Anna and Paul both play?", options: ["Soccer", "The guitar", "Tennis"], answer: 1, line: 7 },
+      { q: "How do they feel about watching TV?", options: ["They both love it", "Only Paul likes it", "Neither of them likes it"], answer: 2, line: 9 },
+      { q: "What time do they agree on for Saturday?", options: ["Eight o'clock", "Eleven o'clock", "Seven o'clock"], answer: 2, line: 11 },
     ],
   },
   {
@@ -718,10 +718,10 @@ export const stories: Story[] = [
       { who: "Lena", es: "Ich auch! Bis dann!", en: "Me too! See you then!" },
     ],
     questions: [
-      { q: "Why can't Lena go tonight?", options: ["She is tired", "She has no money", "She is at the hotel"], answer: 0 },
-      { q: "When does Lena have time?", options: ["Tomorrow", "On Saturday", "Tonight"], answer: 1 },
-      { q: "What time do they choose for the movie?", options: ["Eight o'clock", "Six o'clock", "Seven o'clock"], answer: 2 },
-      { q: "Where do they meet?", options: ["At the café", "At the train station", "At the hotel"], answer: 1 },
+      { q: "Why can't Lena go tonight?", options: ["She is tired", "She has no money", "She is at the hotel"], answer: 0, line: 2 },
+      { q: "When does Lena have time?", options: ["Tomorrow", "On Saturday", "Tonight"], answer: 1, line: 6 },
+      { q: "What time do they choose for the movie?", options: ["Eight o'clock", "Six o'clock", "Seven o'clock"], answer: 2, line: 10 },
+      { q: "Where do they meet?", options: ["At the café", "At the train station", "At the hotel"], answer: 1, line: 11 },
     ],
   },
   {
@@ -740,10 +740,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Gut. Bis dann!", en: "Good. See you then!" },
     ],
     questions: [
-      { q: "What is the weather like?", options: ["Rainy and windy", "Sunny and warm", "It is snowing"], answer: 0 },
-      { q: "How does Anna feel?", options: ["Warm", "Cold", "Tired"], answer: 1 },
-      { q: "What do Anna and Paul decide to do?", options: ["Go swimming", "Ride bikes", "Go to the movies"], answer: 2 },
-      { q: "Where do they meet?", options: ["At the café", "At the train station", "At the hotel"], answer: 1 },
+      { q: "What is the weather like?", options: ["Rainy and windy", "Sunny and warm", "It is snowing"], answer: 0, line: 2 },
+      { q: "How does Anna feel?", options: ["Warm", "Cold", "Tired"], answer: 1, line: 3 },
+      { q: "What do Anna and Paul decide to do?", options: ["Go swimming", "Ride bikes", "Go to the movies"], answer: 2, line: 6 },
+      { q: "Where do they meet?", options: ["At the café", "At the train station", "At the hotel"], answer: 1, line: 8 },
     ],
   },
   {
@@ -766,10 +766,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Ein Stück Apfelkuchen für Lena!", en: "A piece of apple cake for Lena!" },
     ],
     questions: [
-      { q: "What is the date today?", options: ["May fifth", "June third", "July first"], answer: 0 },
-      { q: "Why is today special for Lena?", options: ["She starts a new job", "It is her birthday", "She moves to Berlin"], answer: 1 },
-      { q: "How old is Lena?", options: ["Twelve", "Twenty", "Thirty"], answer: 2 },
-      { q: "When is Anna's birthday?", options: ["On June third", "On May fifth", "In October"], answer: 0 },
+      { q: "What is the date today?", options: ["May fifth", "June third", "July first"], answer: 0, line: 5 },
+      { q: "Why is today special for Lena?", options: ["She starts a new job", "It is her birthday", "She moves to Berlin"], answer: 1, line: 6 },
+      { q: "How old is Lena?", options: ["Twelve", "Twenty", "Thirty"], answer: 2, line: 9 },
+      { q: "When is Anna's birthday?", options: ["On June third", "On May fifth", "In October"], answer: 0, line: 10 },
     ],
   },
   {
@@ -790,10 +790,10 @@ export const stories: Story[] = [
       { who: "Verkäuferin", es: "Gut. Das macht dreißig Euro.", en: "Good. That's thirty euros." },
     ],
     questions: [
-      { q: "What is Anna looking for?", options: ["A jacket", "Shoes", "A shirt"], answer: 0 },
-      { q: "Which color does Anna ask for?", options: ["Black", "Blue", "Red"], answer: 1 },
-      { q: "Where is the fitting room?", options: ["On the right", "Next to the door", "On the left"], answer: 2 },
-      { q: "Why does Anna need a bigger size?", options: ["The first jacket is too tight", "The first jacket is too long", "The first jacket is the wrong color"], answer: 0 },
+      { q: "What is Anna looking for?", options: ["A jacket", "Shoes", "A shirt"], answer: 0, line: 2 },
+      { q: "Which color does Anna ask for?", options: ["Black", "Blue", "Red"], answer: 1, line: 4 },
+      { q: "Where is the fitting room?", options: ["On the right", "Next to the door", "On the left"], answer: 2, line: 7 },
+      { q: "Why does Anna need a bigger size?", options: ["The first jacket is too tight", "The first jacket is too long", "The first jacket is the wrong color"], answer: 0, line: 8 },
     ],
   },
   {
@@ -818,10 +818,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Hier, bitte. Auf Wiedersehen!", en: "Here you go. Goodbye!" },
     ],
     questions: [
-      { q: "What does Anna first say to the sales assistant?", options: ["She needs a new jacket", "She is just looking", "She wants to pay"], answer: 1 },
-      { q: "What size does Anna wear?", options: ["Small", "Large", "Medium"], answer: 2 },
-      { q: "What is the problem with the black pants?", options: ["They are too tight", "They are too expensive", "They are the wrong color"], answer: 0 },
-      { q: "How does Anna pay?", options: ["In cash", "By card", "Paul pays"], answer: 1 },
+      { q: "What does Anna first say to the sales assistant?", options: ["She needs a new jacket", "She is just looking", "She wants to pay"], answer: 1, line: 2 },
+      { q: "What size does Anna wear?", options: ["Small", "Large", "Medium"], answer: 2, line: 7 },
+      { q: "What is the problem with the black pants?", options: ["They are too tight", "They are too expensive", "They are the wrong color"], answer: 0, line: 9 },
+      { q: "How does Anna pay?", options: ["In cash", "By card", "Paul pays"], answer: 1, line: 14 },
     ],
   },
   {
@@ -842,10 +842,10 @@ export const stories: Story[] = [
       { who: "Kellnerin", es: "Auf Wiedersehen!", en: "Goodbye!" },
     ],
     questions: [
-      { q: "At what time is the table for?", options: ["Eight o'clock", "Seven o'clock", "Three o'clock"], answer: 0 },
-      { q: "How many people is the table for?", options: ["Two", "Six", "Four"], answer: 2 },
-      { q: "When is the reservation?", options: ["This evening", "Tomorrow evening", "On the weekend"], answer: 1 },
-      { q: "Where does Anna want to sit?", options: ["By the window", "Next to the door", "On the balcony"], answer: 0 },
+      { q: "At what time is the table for?", options: ["Eight o'clock", "Seven o'clock", "Three o'clock"], answer: 0, line: 5 },
+      { q: "How many people is the table for?", options: ["Two", "Six", "Four"], answer: 2, line: 5 },
+      { q: "When is the reservation?", options: ["This evening", "Tomorrow evening", "On the weekend"], answer: 1, line: 4 },
+      { q: "Where does Anna want to sit?", options: ["By the window", "Next to the door", "On the balcony"], answer: 0, line: 8 },
     ],
   },
   {
@@ -869,10 +869,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Für mich auch, bitte.", en: "The same for me, please." },
     ],
     questions: [
-      { q: "What does Paul order to eat?", options: ["Fish", "The schnitzel", "A salad"], answer: 1 },
-      { q: "Why does Anna ask about the soup?", options: ["She is a vegetarian", "The soup is cold", "Paul wants soup too"], answer: 0 },
-      { q: "What does Anna ask the waiter to bring?", options: ["Salt", "A fork", "Bread"], answer: 2 },
-      { q: "What do Anna and Paul have for dessert?", options: ["Cake", "Ice cream", "Coffee"], answer: 1 },
+      { q: "What does Paul order to eat?", options: ["Fish", "The schnitzel", "A salad"], answer: 1, line: 2 },
+      { q: "Why does Anna ask about the soup?", options: ["She is a vegetarian", "The soup is cold", "Paul wants soup too"], answer: 0, line: 3 },
+      { q: "What does Anna ask the waiter to bring?", options: ["Salt", "A fork", "Bread"], answer: 2, line: 9 },
+      { q: "What do Anna and Paul have for dessert?", options: ["Cake", "Ice cream", "Coffee"], answer: 1, line: 14 },
     ],
   },
   {
@@ -893,10 +893,10 @@ export const stories: Story[] = [
       { who: "Apothekerin", es: "Ja, gern. Gute Besserung!", en: "Yes, of course. Get well soon!" },
     ],
     questions: [
-      { q: "What is wrong with Anna?", options: ["She has a headache and a cough", "She has a stomachache", "Her feet hurt"], answer: 0 },
-      { q: "Does Anna have a fever?", options: ["Yes, a high one", "No", "She doesn't know"], answer: 1 },
-      { q: "How often should Anna take the medicine?", options: ["Once a day", "Every hour", "Three times a day"], answer: 2 },
-      { q: "How much does it cost?", options: ["Four euros", "Seven euros", "Twelve euros"], answer: 1 },
+      { q: "What is wrong with Anna?", options: ["She has a headache and a cough", "She has a stomachache", "Her feet hurt"], answer: 0, line: 4 },
+      { q: "Does Anna have a fever?", options: ["Yes, a high one", "No", "She doesn't know"], answer: 1, line: 4 },
+      { q: "How often should Anna take the medicine?", options: ["Once a day", "Every hour", "Three times a day"], answer: 2, line: 7 },
+      { q: "How much does it cost?", options: ["Four euros", "Seven euros", "Twelve euros"], answer: 1, line: 9 },
     ],
   },
   {
@@ -921,10 +921,10 @@ export const stories: Story[] = [
       { who: "Arzt", es: "Gute Besserung!", en: "Get well soon!" },
     ],
     questions: [
-      { q: "When is Anna's appointment?", options: ["At ten", "At eight", "At three"], answer: 0 },
-      { q: "What does the doctor say Anna has?", options: ["Back pain", "A cold", "A stomachache"], answer: 1 },
-      { q: "What should Anna do tomorrow?", options: ["Go to work", "Go to the gym", "Stay home"], answer: 2 },
-      { q: "Where is the pharmacy?", options: ["Straight ahead, not far", "Next to the train station", "Far away"], answer: 0 },
+      { q: "When is Anna's appointment?", options: ["At ten", "At eight", "At three"], answer: 0, line: 2 },
+      { q: "What does the doctor say Anna has?", options: ["Back pain", "A cold", "A stomachache"], answer: 1, line: 7 },
+      { q: "What should Anna do tomorrow?", options: ["Go to work", "Go to the gym", "Stay home"], answer: 2, line: 11 },
+      { q: "Where is the pharmacy?", options: ["Straight ahead, not far", "Next to the train station", "Far away"], answer: 0, line: 13 },
     ],
   },
   {
@@ -945,10 +945,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Wie schön! Vielen Dank, Paul!", en: "How nice! Thanks a lot, Paul!" },
     ],
     questions: [
-      { q: "How does Anna feel?", options: ["Tired", "Happy", "Sick"], answer: 0 },
-      { q: "What did Anna do this morning?", options: ["She bought rolls", "She worked out", "She watched a movie"], answer: 1 },
-      { q: "Has Anna eaten yet?", options: ["Yes, at a café", "Yes, some sushi", "No, not yet"], answer: 2 },
-      { q: "Where are the rolls?", options: ["On the sofa", "In the kitchen", "In the bag"], answer: 1 },
+      { q: "How does Anna feel?", options: ["Tired", "Happy", "Sick"], answer: 0, line: 3 },
+      { q: "What did Anna do this morning?", options: ["She bought rolls", "She worked out", "She watched a movie"], answer: 1, line: 5 },
+      { q: "Has Anna eaten yet?", options: ["Yes, at a café", "Yes, some sushi", "No, not yet"], answer: 2, line: 9 },
+      { q: "Where are the rolls?", options: ["On the sofa", "In the kitchen", "In the bag"], answer: 1, line: 10 },
     ],
   },
   {
@@ -973,10 +973,10 @@ export const stories: Story[] = [
       { who: "Lena", es: "Und ein Stück für das Auto!", en: "And a piece for the car!" },
     ],
     questions: [
-      { q: "What is Lena's news?", options: ["She found a new job", "She found a new apartment", "She bought a new car"], answer: 0 },
-      { q: "Where does Lena work now?", options: ["From home", "At Siemens", "At a hotel"], answer: 1 },
-      { q: "What did Anna and Paul buy?", options: ["A house", "A dog", "A car"], answer: 2 },
-      { q: "What do Anna and Lena decide to do at the end?", options: ["Go to the movies", "Go to the café", "Go home"], answer: 1 },
+      { q: "What is Lena's news?", options: ["She found a new job", "She found a new apartment", "She bought a new car"], answer: 0, line: 3 },
+      { q: "Where does Lena work now?", options: ["From home", "At Siemens", "At a hotel"], answer: 1, line: 5 },
+      { q: "What did Anna and Paul buy?", options: ["A house", "A dog", "A car"], answer: 2, line: 8 },
+      { q: "What do Anna and Lena decide to do at the end?", options: ["Go to the movies", "Go to the café", "Go home"], answer: 1, line: 14 },
     ],
   },
   {
@@ -997,10 +997,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ich auch! Bis dann!", en: "Me too! See you then!" },
     ],
     questions: [
-      { q: "Where is Paul going this weekend?", options: ["To Hamburg", "To Vienna", "To Italy"], answer: 0 },
-      { q: "When is Paul leaving?", options: ["On Friday at seven", "On Saturday at eight", "On Sunday at noon"], answer: 1 },
-      { q: "How are they traveling?", options: ["By car", "By bus", "By train"], answer: 2 },
-      { q: "What does Anna book?", options: ["A hotel for one night", "A table at a restaurant", "Movie tickets"], answer: 0 },
+      { q: "Where is Paul going this weekend?", options: ["To Hamburg", "To Vienna", "To Italy"], answer: 0, line: 3 },
+      { q: "When is Paul leaving?", options: ["On Friday at seven", "On Saturday at eight", "On Sunday at noon"], answer: 1, line: 5 },
+      { q: "How are they traveling?", options: ["By car", "By bus", "By train"], answer: 2, line: 7 },
+      { q: "What does Anna book?", options: ["A hotel for one night", "A table at a restaurant", "Movie tickets"], answer: 0, line: 8 },
     ],
   },
   {
@@ -1024,10 +1024,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Gute Idee! Ich freue mich schon darauf!", en: "Good idea! I'm already looking forward to it!" },
     ],
     questions: [
-      { q: "What would Paul like?", options: ["A new car", "A job in Japan", "A house by the sea"], answer: 2 },
-      { q: "Where does Lena want to go?", options: ["To Vienna", "To Hamburg", "To Japan"], answer: 0 },
-      { q: "When is Lena going?", options: ["Next year", "In two weeks", "Tomorrow"], answer: 1 },
-      { q: "How will they travel?", options: ["By plane", "By bike", "By train"], answer: 2 },
+      { q: "What would Paul like?", options: ["A new car", "A job in Japan", "A house by the sea"], answer: 2, line: 3 },
+      { q: "Where does Lena want to go?", options: ["To Vienna", "To Hamburg", "To Japan"], answer: 0, line: 6 },
+      { q: "When is Lena going?", options: ["Next year", "In two weeks", "Tomorrow"], answer: 1, line: 8 },
+      { q: "How will they travel?", options: ["By plane", "By bike", "By train"], answer: 2, line: 13 },
     ],
   },
   {
@@ -1048,10 +1048,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Nächstes Wochenende fahre ich auch Fahrrad!", en: "Next weekend I'm going biking too!" },
     ],
     questions: [
-      { q: "How was the weather on the weekend?", options: ["It was sunny", "It was bad", "It was hot"], answer: 1 },
-      { q: "Where was Anna on Saturday?", options: ["At the movies", "In the park", "At her grandma's"], answer: 0 },
-      { q: "What did Anna eat after the movie?", options: ["Fish", "Pizza", "Soup"], answer: 1 },
-      { q: "What does Paul want to do next weekend?", options: ["Go to the movies", "Sleep in", "Go biking"], answer: 2 },
+      { q: "How was the weather on the weekend?", options: ["It was sunny", "It was bad", "It was hot"], answer: 1, line: 3 },
+      { q: "Where was Anna on Saturday?", options: ["At the movies", "In the park", "At her grandma's"], answer: 0, line: 4 },
+      { q: "What did Anna eat after the movie?", options: ["Fish", "Pizza", "Soup"], answer: 1, line: 6 },
+      { q: "What does Paul want to do next weekend?", options: ["Go to the movies", "Sleep in", "Go biking"], answer: 2, line: 11 },
     ],
   },
   {
@@ -1076,10 +1076,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Am Bahnhof. Bis dann!", en: "At the train station. See you then!" },
     ],
     questions: [
-      { q: "Where was Anna on Sunday?", options: ["At the office", "At her grandma's", "In the park"], answer: 1 },
-      { q: "What was the weather like on Sunday?", options: ["Rainy", "Cold", "Sunny and warm"], answer: 2 },
-      { q: "Why is Lena tired?", options: ["She worked a lot", "She went biking", "She was sick"], answer: 0 },
-      { q: "Where will Anna and Lena meet?", options: ["At the café", "At the train station", "At the park"], answer: 1 },
+      { q: "Where was Anna on Sunday?", options: ["At the office", "At her grandma's", "In the park"], answer: 1, line: 2 },
+      { q: "What was the weather like on Sunday?", options: ["Rainy", "Cold", "Sunny and warm"], answer: 2, line: 7 },
+      { q: "Why is Lena tired?", options: ["She worked a lot", "She went biking", "She was sick"], answer: 0, line: 10 },
+      { q: "Where will Anna and Lena meet?", options: ["At the café", "At the train station", "At the park"], answer: 1, line: 15 },
     ],
   },
   {
@@ -1100,10 +1100,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Gute Idee! Bis dann!", en: "Good idea! See you!" },
     ],
     questions: [
-      { q: "Where did Anna go on the weekend?", options: ["To Hamburg", "To Vienna", "To Berlin"], answer: 0 },
-      { q: "Who did Anna travel with?", options: ["Alone", "With her mother", "With friends"], answer: 2 },
-      { q: "How did they travel?", options: ["By train", "By bus", "By plane"], answer: 1 },
-      { q: "What will Anna do tonight?", options: ["Go to bed early", "Go to the movies", "Visit Paul"], answer: 0 },
+      { q: "Where did Anna go on the weekend?", options: ["To Hamburg", "To Vienna", "To Berlin"], answer: 0, line: 2 },
+      { q: "Who did Anna travel with?", options: ["Alone", "With her mother", "With friends"], answer: 2, line: 4 },
+      { q: "How did they travel?", options: ["By train", "By bus", "By plane"], answer: 1, line: 6 },
+      { q: "What will Anna do tonight?", options: ["Go to bed early", "Go to the movies", "Visit Paul"], answer: 0, line: 10 },
     ],
   },
   {
@@ -1128,10 +1128,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Gute Idee! Ich komme mit.", en: "Good idea! I'm coming along." },
     ],
     questions: [
-      { q: "Where did Paul go on Sunday?", options: ["To Hamburg", "To Vienna", "To Italy"], answer: 1 },
-      { q: "Who did Paul visit?", options: ["His grandma", "His brother", "His boss"], answer: 0 },
-      { q: "How did Paul come back?", options: ["By plane", "By bus", "By train"], answer: 2 },
-      { q: "What would Paul like at the café?", options: ["Fish", "A piece of cake", "A beer"], answer: 1 },
+      { q: "Where did Paul go on Sunday?", options: ["To Hamburg", "To Vienna", "To Italy"], answer: 1, line: 2 },
+      { q: "Who did Paul visit?", options: ["His grandma", "His brother", "His boss"], answer: 0, line: 4 },
+      { q: "How did Paul come back?", options: ["By plane", "By bus", "By train"], answer: 2, line: 8 },
+      { q: "What would Paul like at the café?", options: ["Fish", "A piece of cake", "A beer"], answer: 1, line: 14 },
     ],
   },
   {
@@ -1151,10 +1151,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Ich habe die Stadt besichtigt. Das Essen hat super geschmeckt.", en: "I went sightseeing in the city. The food tasted great." },
     ],
     questions: [
-      { q: "Where did Anna go on vacation?", options: ["Hamburg", "Vienna", "Spain"], answer: 1 },
-      { q: "Who did Anna travel with?", options: ["Alone", "With her mother", "With friends"], answer: 2 },
-      { q: "What was the weather like?", options: ["It rained", "It was sunny", "It snowed"], answer: 0 },
-      { q: "When did the suitcase arrive?", options: ["On Friday", "On Sunday", "On Monday"], answer: 1 },
+      { q: "Where did Anna go on vacation?", options: ["Hamburg", "Vienna", "Spain"], answer: 1, line: 4 },
+      { q: "Who did Anna travel with?", options: ["Alone", "With her mother", "With friends"], answer: 2, line: 4 },
+      { q: "What was the weather like?", options: ["It rained", "It was sunny", "It snowed"], answer: 0, line: 6 },
+      { q: "When did the suitcase arrive?", options: ["On Friday", "On Sunday", "On Monday"], answer: 1, line: 8 },
     ],
   },
   {
@@ -1178,10 +1178,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja! Am Abend habe ich Freunde getroffen. Es war richtig schön.", en: "Yes! In the evening I met friends. It was really nice." },
     ],
     questions: [
-      { q: "How did Paul travel to Hamburg?", options: ["By car", "By train", "By plane"], answer: 1 },
-      { q: "What time did Paul arrive?", options: ["At eleven o'clock", "At seven o'clock", "At eight o'clock"], answer: 0 },
-      { q: "What was wrong with the hotel room?", options: ["It had no balcony", "It was too small", "It was very cold"], answer: 2 },
-      { q: "Where was Paul's passport?", options: ["In the car", "In his bag next to the bed", "At the train station"], answer: 1 },
+      { q: "How did Paul travel to Hamburg?", options: ["By car", "By train", "By plane"], answer: 1, line: 4 },
+      { q: "What time did Paul arrive?", options: ["At eleven o'clock", "At seven o'clock", "At eight o'clock"], answer: 0, line: 6 },
+      { q: "What was wrong with the hotel room?", options: ["It had no balcony", "It was too small", "It was very cold"], answer: 2, line: 8 },
+      { q: "Where was Paul's passport?", options: ["In the car", "In his bag next to the bed", "At the train station"], answer: 1, line: 12 },
     ],
   },
   {
@@ -1202,10 +1202,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Gute Idee!", en: "Good idea!" },
     ],
     questions: [
-      { q: "Where did Anna grow up?", options: ["In a village", "In Berlin", "In Hamburg"], answer: 0 },
-      { q: "What did Anna's house have?", options: ["A balcony", "A big garden", "An elevator"], answer: 1 },
-      { q: "What was Paul like as a child?", options: ["Very funny", "Very strict", "Very shy"], answer: 2 },
-      { q: "Does Anna have a dog now?", options: ["Yes, two dogs", "No, not yet", "Yes, and a cat too"], answer: 1 },
+      { q: "Where did Anna grow up?", options: ["In a village", "In Berlin", "In Hamburg"], answer: 0, line: 2 },
+      { q: "What did Anna's house have?", options: ["A balcony", "A big garden", "An elevator"], answer: 1, line: 4 },
+      { q: "What was Paul like as a child?", options: ["Very funny", "Very strict", "Very shy"], answer: 2, line: 7 },
+      { q: "Does Anna have a dog now?", options: ["Yes, two dogs", "No, not yet", "Yes, and a cat too"], answer: 1, line: 10 },
     ],
   },
   {
@@ -1230,10 +1230,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Ja, heute ist alles anders!", en: "Yes, today everything is different!" },
     ],
     questions: [
-      { q: "What is in the photo?", options: ["Lena's school", "Lena's house", "A hotel"], answer: 0 },
-      { q: "How did Lena get to school?", options: ["By bus", "By bike", "By car"], answer: 1 },
-      { q: "What was Lena's teacher like?", options: ["Strict", "Funny", "Shy"], answer: 0 },
-      { q: "What is Lena's job today?", options: ["Engineer", "Doctor", "Teacher"], answer: 2 },
+      { q: "What is in the photo?", options: ["Lena's school", "Lena's house", "A hotel"], answer: 0, line: 2 },
+      { q: "How did Lena get to school?", options: ["By bus", "By bike", "By car"], answer: 1, line: 6 },
+      { q: "What was Lena's teacher like?", options: ["Strict", "Funny", "Shy"], answer: 0, line: 8 },
+      { q: "What is Lena's job today?", options: ["Engineer", "Doctor", "Teacher"], answer: 2, line: 12 },
     ],
   },
   {
@@ -1254,10 +1254,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Vielen Dank. Auf Wiedersehen!", en: "Thank you very much. Goodbye!" },
     ],
     questions: [
-      { q: "Who does Anna want to speak to?", options: ["Frau Becker", "Her mother", "Her boss Paul"], answer: 0 },
-      { q: "Why can't Anna speak to her?", options: ["The phone doesn't work", "She isn't there", "She is on vacation in Spain"], answer: 1 },
-      { q: "What does Anna say about Monday?", options: ["She has a doctor's appointment", "She is going to Hamburg", "She has no time"], answer: 2 },
-      { q: "What does Anna leave?", options: ["A package", "A message with her phone number", "A letter"], answer: 1 },
+      { q: "Who does Anna want to speak to?", options: ["Frau Becker", "Her mother", "Her boss Paul"], answer: 0, line: 3 },
+      { q: "Why can't Anna speak to her?", options: ["The phone doesn't work", "She isn't there", "She is on vacation in Spain"], answer: 1, line: 5 },
+      { q: "What does Anna say about Monday?", options: ["She has a doctor's appointment", "She is going to Hamburg", "She has no time"], answer: 2, line: 9 },
+      { q: "What does Anna leave?", options: ["A package", "A message with her phone number", "A letter"], answer: 1, line: 9 },
     ],
   },
   {
@@ -1282,10 +1282,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Danke schön. Auf Wiedersehen!", en: "Thank you. Goodbye!" },
     ],
     questions: [
-      { q: "Where does Anna send the package?", options: ["To Italy", "To Spain", "To Japan"], answer: 1 },
-      { q: "How does Anna pay?", options: ["In cash", "She doesn't pay", "By card"], answer: 2 },
-      { q: "What does Paul buy?", options: ["A stamp for a letter", "A package", "A train ticket"], answer: 0 },
-      { q: "Why does Anna want to go to the bank?", options: ["To open an account", "To withdraw money", "To meet her friend"], answer: 1 },
+      { q: "Where does Anna send the package?", options: ["To Italy", "To Spain", "To Japan"], answer: 1, line: 2 },
+      { q: "How does Anna pay?", options: ["In cash", "She doesn't pay", "By card"], answer: 2, line: 5 },
+      { q: "What does Paul buy?", options: ["A stamp for a letter", "A package", "A train ticket"], answer: 0, line: 7 },
+      { q: "Why does Anna want to go to the bank?", options: ["To open an account", "To withdraw money", "To meet her friend"], answer: 1, line: 11 },
     ],
   },
   {
@@ -1305,10 +1305,10 @@ export const stories: Story[] = [
       { who: "Frau Becker", es: "Gern. Auf Wiedersehen!", en: "You're welcome. Goodbye!" },
     ],
     questions: [
-      { q: "Where does Anna want to go?", options: ["To the train station", "To the hotel", "To the bank"], answer: 0 },
-      { q: "Is the station far?", options: ["Yes, very far", "No, it's not far", "Anna has to take the bus"], answer: 1 },
-      { q: "Where does Anna turn left?", options: ["At the post office", "At the café", "At the traffic light"], answer: 2 },
-      { q: "What is next to the station?", options: ["A supermarket", "The post office", "A park"], answer: 1 },
+      { q: "Where does Anna want to go?", options: ["To the train station", "To the hotel", "To the bank"], answer: 0, line: 1 },
+      { q: "Is the station far?", options: ["Yes, very far", "No, it's not far", "Anna has to take the bus"], answer: 1, line: 4 },
+      { q: "Where does Anna turn left?", options: ["At the post office", "At the café", "At the traffic light"], answer: 2, line: 6 },
+      { q: "What is next to the station?", options: ["A supermarket", "The post office", "A park"], answer: 1, line: 8 },
     ],
   },
   {
@@ -1333,10 +1333,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Das schmeckt gut! Guten Appetit!", en: "That tastes good! Enjoy your meal!" },
     ],
     questions: [
-      { q: "What is Anna cooking?", options: ["Fish", "A soup with noodles", "Pizza"], answer: 1 },
-      { q: "What does Paul do first?", options: ["He turns on the stove", "He buys bread", "He makes coffee"], answer: 0 },
-      { q: "Why is Paul tired?", options: ["He played soccer", "He was sick", "He worked a lot"], answer: 2 },
-      { q: "Where is the salt?", options: ["In the bag", "Next to the stove", "On the sofa"], answer: 1 },
+      { q: "What is Anna cooking?", options: ["Fish", "A soup with noodles", "Pizza"], answer: 1, line: 2 },
+      { q: "What does Paul do first?", options: ["He turns on the stove", "He buys bread", "He makes coffee"], answer: 0, line: 5 },
+      { q: "Why is Paul tired?", options: ["He played soccer", "He was sick", "He worked a lot"], answer: 2, line: 7 },
+      { q: "Where is the salt?", options: ["In the bag", "Next to the stove", "On the sofa"], answer: 1, line: 12 },
     ],
   },
   {
@@ -1357,10 +1357,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja, gern! Gute Idee!", en: "Yes, I'd love to! Good idea!" },
     ],
     questions: [
-      { q: "What does Anna think of the movie?", options: ["She thinks it is great", "She thinks it is boring", "She thinks it is too long"], answer: 0 },
-      { q: "What does Paul like about the movie?", options: ["The actors", "The music", "The ending"], answer: 1 },
-      { q: "What does Paul think about the movie theater?", options: ["It is too small", "It is beautiful", "It is too expensive"], answer: 2 },
-      { q: "Where do they want to go at the end?", options: ["Home", "To a café", "To the park"], answer: 1 },
+      { q: "What does Anna think of the movie?", options: ["She thinks it is great", "She thinks it is boring", "She thinks it is too long"], answer: 0, line: 2 },
+      { q: "What does Paul like about the movie?", options: ["The actors", "The music", "The ending"], answer: 1, line: 5 },
+      { q: "What does Paul think about the movie theater?", options: ["It is too small", "It is beautiful", "It is too expensive"], answer: 2, line: 7 },
+      { q: "Where do they want to go at the end?", options: ["Home", "To a café", "To the park"], answer: 1, line: 11 },
     ],
   },
   {
@@ -1383,10 +1383,10 @@ export const stories: Story[] = [
       { who: "Anna", es: "Ich freue mich schon darauf!", en: "I'm already looking forward to it!" },
     ],
     questions: [
-      { q: "Where is Paul going this weekend?", options: ["Berlin", "Hamburg", "Vienna"], answer: 1 },
-      { q: "Why does Anna suggest the bus?", options: ["It is cheaper", "It is faster", "It is closer"], answer: 0 },
-      { q: "How do they decide to travel?", options: ["By car", "By bus", "By train"], answer: 2 },
-      { q: "What does Lena say about Berlin?", options: ["It is boring", "It is as beautiful as Hamburg", "It is smaller than Hamburg"], answer: 1 },
+      { q: "Where is Paul going this weekend?", options: ["Berlin", "Hamburg", "Vienna"], answer: 1, line: 1 },
+      { q: "Why does Anna suggest the bus?", options: ["It is cheaper", "It is faster", "It is closer"], answer: 0, line: 4 },
+      { q: "How do they decide to travel?", options: ["By car", "By bus", "By train"], answer: 2, line: 7 },
+      { q: "What does Lena say about Berlin?", options: ["It is boring", "It is as beautiful as Hamburg", "It is smaller than Hamburg"], answer: 1, line: 10 },
     ],
   },
   {
@@ -1407,10 +1407,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Gute Besserung, Anna! Tschüss!", en: "Get well soon, Anna! Bye!" },
     ],
     questions: [
-      { q: "What does Paul suggest?", options: ["Going swimming", "Going to the movies", "Going to the train station"], answer: 1 },
-      { q: "Why can't Anna go tonight?", options: ["She is sick", "She has to work", "She is visiting her parents"], answer: 0 },
-      { q: "What is wrong with Anna?", options: ["Her back hurts", "She has a cough", "She has a fever and a headache"], answer: 2 },
-      { q: "When does Paul hope Anna has time?", options: ["On Monday", "On Saturday", "Tonight"], answer: 1 },
+      { q: "What does Paul suggest?", options: ["Going swimming", "Going to the movies", "Going to the train station"], answer: 1, line: 3 },
+      { q: "Why can't Anna go tonight?", options: ["She is sick", "She has to work", "She is visiting her parents"], answer: 0, line: 4 },
+      { q: "What is wrong with Anna?", options: ["Her back hurts", "She has a cough", "She has a fever and a headache"], answer: 2, line: 6 },
+      { q: "When does Paul hope Anna has time?", options: ["On Monday", "On Saturday", "Tonight"], answer: 1, line: 9 },
     ],
   },
   {
@@ -1435,10 +1435,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja, ich finde, dass das eine gute Idee ist.", en: "Yes, I think that's a good idea." },
     ],
     questions: [
-      { q: "Why was Anna late?", options: ["She slept late", "She lost her key", "Her train was delayed"], answer: 2 },
-      { q: "What does Paul order?", options: ["A coffee", "A tea", "A beer"], answer: 1 },
-      { q: "What has Anna heard about Lena?", options: ["She is sick", "She is on vacation", "She has a new job"], answer: 0 },
-      { q: "What do Anna and Paul plan to do?", options: ["Visit Lena tonight", "Call Lena later", "Go to the movies"], answer: 1 },
+      { q: "Why was Anna late?", options: ["She slept late", "She lost her key", "Her train was delayed"], answer: 2, line: 2 },
+      { q: "What does Paul order?", options: ["A coffee", "A tea", "A beer"], answer: 1, line: 6 },
+      { q: "What has Anna heard about Lena?", options: ["She is sick", "She is on vacation", "She has a new job"], answer: 0, line: 9 },
+      { q: "What do Anna and Paul plan to do?", options: ["Visit Lena tonight", "Call Lena later", "Go to the movies"], answer: 1, line: 15 },
     ],
   },
   {
@@ -1459,10 +1459,10 @@ export const stories: Story[] = [
       { who: "Verkäuferin", es: "Hier, bitte. Das macht zwei Euro.", en: "Here you go. That's two euros." },
     ],
     questions: [
-      { q: "Where is Anna?", options: ["At a bakery", "At a hotel", "At the doctor's office"], answer: 0 },
-      { q: "What problem does Anna have?", options: ["She has no money", "She can't remember a word", "She feels sick"], answer: 1 },
-      { q: "How does Anna describe the thing she wants?", options: ["Long and black", "Big and cold", "Small and round"], answer: 2 },
-      { q: "How many rolls does Anna buy?", options: ["One", "Two", "Ten"], answer: 1 },
+      { q: "Where is Anna?", options: ["At a bakery", "At a hotel", "At the doctor's office"], answer: 0, line: 10 },
+      { q: "What problem does Anna have?", options: ["She has no money", "She can't remember a word", "She feels sick"], answer: 1, line: 4 },
+      { q: "How does Anna describe the thing she wants?", options: ["Long and black", "Big and cold", "Small and round"], answer: 2, line: 6 },
+      { q: "How many rolls does Anna buy?", options: ["One", "Two", "Ten"], answer: 1, line: 10 },
     ],
   },
   {
@@ -1487,10 +1487,10 @@ export const stories: Story[] = [
       { who: "Paul", es: "Ja, gern! Ich freue mich schon darauf!", en: "Yes, I'd love to! I'm already looking forward to it!" },
     ],
     questions: [
-      { q: "How was Anna's weekend?", options: ["Really nice", "Very boring", "She was sick"], answer: 0 },
-      { q: "What does Anna ask Paul to do?", options: ["Speak louder", "Speak more slowly", "Call her later"], answer: 1 },
-      { q: "What did Anna make on the weekend?", options: ["A pizza", "A cake", "A soup"], answer: 2 },
-      { q: "What does Anna ask Paul at the end?", options: ["If he has time on Saturday", "Where the river is", "What time it is"], answer: 0 },
+      { q: "How was Anna's weekend?", options: ["Really nice", "Very boring", "She was sick"], answer: 0, line: 2 },
+      { q: "What does Anna ask Paul to do?", options: ["Speak louder", "Speak more slowly", "Call her later"], answer: 1, line: 4 },
+      { q: "What did Anna make on the weekend?", options: ["A pizza", "A cake", "A soup"], answer: 2, line: 8 },
+      { q: "What does Anna ask Paul at the end?", options: ["If he has time on Saturday", "Where the river is", "What time it is"], answer: 0, line: 14 },
     ],
   },
 ];

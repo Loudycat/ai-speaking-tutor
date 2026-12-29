@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 // Indonesian
 export const id: Dictionary = {
   app: {
-    name: "Voquilo",
+    name: "Loudycat",
     tagline: "Playground antarmuka: hanya data contoh",
   },
   index: {

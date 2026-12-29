@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
 import { COURSES, comingSoon, type Unit } from "@/lib/course";
 import { FlagTile } from "@/components/learn/FlagTile";
-import { setCourse, useActiveCourse } from "@/lib/courseStore";
+import { setCourse, useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { todayStr, useCourse } from "@/lib/progressStore";
 import { usePlan } from "@/lib/premium";
 import { readToday, useStories } from "@/lib/storyStore";
@@ -17,7 +17,7 @@ import { InstallCard } from "./gates";
 import { artOf, loadArt } from "./scenes";
 import { roundButton, Stage, StagePage, Turn } from "./ui";
 
-const WELCOME_KEY = "talkly:welcome-dismissed";
+const WELCOME_KEY = "loudycat:welcome-dismissed";
 
 /* Whether the welcome card was dismissed, read from this device (hidden on the server, so it never flashes). */
 const welcomeSubs = new Set<() => void>();
@@ -34,7 +34,7 @@ function dismissWelcome() {
 const subscribeWelcome = (cb: () => void) => { welcomeSubs.add(cb); return () => { welcomeSubs.delete(cb); }; };
 
 /* The purple card above the lessons, closed for today: "<day>:<which card>". The next card, or the next day, shows again. */
-const LEAD_KEY = "talkly:lead-dismissed";
+const LEAD_KEY = "loudycat:lead-dismissed";
 const leadSubs = new Set<() => void>();
 let closedLead: string | null = null; // also hides it when storage is unavailable
 function dismissedLead() {
@@ -148,6 +148,7 @@ function Course() {
 function Today({ u }: { u: Unit }) {
   const { today, onboarded, freeUsed, lessonsFinished } = useCourse();
   const { premium, ready } = usePlan();
+  const course = useCourseId();
   const welcomeHidden = useSyncExternalStore(subscribeWelcome, welcomeDismissed, () => true);
   const storyDone = readToday(useStories());
   const due = today.reviewed ? 0 : today.dueReview;
@@ -162,6 +163,7 @@ function Today({ u }: { u: Unit }) {
   const also = [
     ...(due > 0 && lead !== "review" ? [{ href: "/review", t: `Review ${phrases}` }] : []),
     ...(premium && !storyDone && lead !== "story" ? [{ href: "/story", t: "Read a story" }] : []),
+    ...(course === "ja" ? [{ href: "/kana", t: "Learn kana" }] : []),
   ];
   const setUp = !onboarded && !welcomeHidden && u.status !== "done";
   return (

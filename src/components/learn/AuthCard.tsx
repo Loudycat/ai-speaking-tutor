@@ -17,7 +17,7 @@ export function AuthCard({ title, note, children }: { title: string; note: React
       <section className={cx(panel, "w-full max-w-[440px] compact:py-4")}>
         <Link href="/" className="mx-auto mb-2 flex w-fit items-center gap-1.5 compact:mb-0">
           <Cast kind="maya" mood="talk" className="w-12 compact:w-9" />
-          <span className="font-display text-2xl text-accent-ink">Voquilo</span>
+          <span className="font-display text-2xl text-accent-ink">Loudycat</span>
         </Link>
         <h1 className="text-center font-display text-3xl">{title}</h1>
         <p className="mt-1 text-center text-ink-muted">{note}</p>

@@ -15,7 +15,7 @@ const ICONS: Record<SettingsSectionId, ComponentProps<typeof SideIcon>["name"]> 
 function BackButton({ className }: { className?: string }) {
   const router = useRouter();
   const back = () => {
-    // Only entries from this site count, so Back never leaves Voquilo. Browsers without the Navigation API go to the course.
+    // Only entries from this site count, so Back never leaves Loudycat. Browsers without the Navigation API go to the course.
     const nav = (window as { navigation?: { canGoBack: boolean } }).navigation;
     if (nav?.canGoBack) router.back();
     else router.push("/course");

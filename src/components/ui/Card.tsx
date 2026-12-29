@@ -3,7 +3,7 @@ import { cx } from "@/lib/cx";
 
 export type CardTone = "raised" | "flat";
 
-/** Class string for a ENQOR panel (use on <article>, <section>, <a>…). */
+/** Class string for a panel (use on <article>, <section>, <a>…). */
 export function cardClasses(tone: CardTone = "raised", padded = true) {
   return cx(
     "rounded-card border border-line bg-surface",

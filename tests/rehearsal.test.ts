@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { COURSES, type Unit } from "@/lib/course";
-import { rehearsalScene, rehearsalUnit, rehearse } from "@/lib/rehearsal";
+import { rehearsalScene, rehearsalUnit, rehearse, scriptedReply } from "@/lib/rehearsal";
 
 for (const course of COURSES) {
   test(`${course.meta.language}: every unit's free role-play reaches all its goals and ends`, () => {
@@ -30,4 +30,15 @@ test("rehearses the checkpoint that is next, else the last unit finished, else t
   assert.equal(rehearsalUnit([unit(1, "done", 2), unit(2, "current", 1)]), 1);
   assert.equal(rehearsalUnit([unit(1, "done", 2), unit(2, "current", 2)]), 2);
   assert.equal(rehearsalUnit([unit(1, "done", 2), unit(2, "done", 2)]), 2);
+});
+
+test("played as a talk: they begin, each answer brings the next line with an idea for it, and the last one closes", () => {
+  const cp = COURSES[0].checkpointFor(1);
+  assert.equal(scriptedReply(cp, 0, null)?.reply.es, cp.turns[0].waiter);
+  assert.equal(scriptedReply(cp, 0, null)?.hint?.es, cp.turns[0].you);
+  assert.equal(scriptedReply(cp, 0, ["xyz"]), null);
+  assert.equal(scriptedReply(cp, 0, ["xyz", cp.turns[0].you])?.reply.es, cp.turns[1].waiter);
+  const end = scriptedReply(cp, cp.turns.length - 1, [cp.turns.at(-1)!.you]);
+  assert.equal(end?.reply.es, cp.closing.waiter);
+  assert.equal(end?.hint, null);
 });

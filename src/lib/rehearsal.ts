@@ -1,5 +1,6 @@
 import type { CheckpointDef, Course, Scenario, Unit } from "@/lib/course";
 import { heardAny } from "@/lib/speechMatch";
+import type { TalkReply } from "@/lib/talkClient";
 
 /*
  * The free role-play in Free talk: a unit's checkpoint played from its script.
@@ -27,4 +28,12 @@ export function rehearse(cp: CheckpointDef, step: number, alternatives: string[]
   if (!turn || !heardAny(alternatives, turn.keys)) return null;
   const next = cp.turns[step + 1] ?? cp.closing;
   return { goal: turn.completes, line: { es: next.waiter, en: next.en }, over: step + 1 >= cp.turns.length };
+}
+
+/** The same as an answer of the AI partner's, so a talk can be played with either. `said` null: they begin. Null if the answer didn't fit. */
+export function scriptedReply(cp: CheckpointDef, step: number, said: string[] | null): TalkReply | null {
+  const hint = (n: number) => { const t = cp.turns[n]; return t ? { es: t.you, en: "" } : null; };
+  if (!said) return { reply: { es: cp.turns[0].waiter, en: cp.turns[0].en }, hint: hint(0) };
+  const r = rehearse(cp, step, said);
+  return r && { reply: r.line, goalsMet: [r.goal], hint: hint(step + 1) };
 }
