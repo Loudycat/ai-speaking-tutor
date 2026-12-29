@@ -6,7 +6,7 @@ import { COURSE_STORAGE_KEY, COURSES, DEFAULT_COURSE } from "@/lib/course";
 import { STORAGE_KEYS } from "@/lib/htmlAttributeStore";
 import { locales } from "@/lib/i18n";
 import { APP_NAME, SITE_URL } from "@/lib/site";
-import { display } from "@/styles/fonts";
+import { display, longVowels } from "@/styles/fonts";
 import { pwaColors } from "@/styles/pwaColors";
 import "./globals.css";
 
@@ -61,7 +61,7 @@ if(${JSON.stringify(otherCourses)}.indexOf(c)>-1){d.setAttribute("data-course",c
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" className={display.variable} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${display.variable} ${longVowels.variable}`} suppressHydrationWarning>
       <head>
         <InlineScript html={preHydrationScript} />
       </head>
