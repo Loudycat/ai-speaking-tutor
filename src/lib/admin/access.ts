@@ -30,7 +30,7 @@ export async function requireAdmin() {
 
 export const RANGES = [7, 30, 90] as const;
 export type Range = (typeof RANGES)[number];
-export const RANGE_COOKIE = "talkly-admin-range";
+export const RANGE_COOKIE = "loudycat-admin-range";
 const isRange = (n: number): n is Range => (RANGES as readonly number[]).includes(n);
 
 /** The admin's saved default range (Settings), or 30 days. */

@@ -19,7 +19,7 @@ export type Attempt = {
 type Store = Record<string, Attempt[]>;
 
 const EMPTY: Store = {};
-const doc = courseDoc<Store>("talkly-checkpoints-v1", "checkpoints", () => ({}), (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Store) : {}));
+const doc = courseDoc<Store>("loudycat-checkpoints-v1", "checkpoints", () => ({}), (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Store) : {}));
 const read = () => doc.read();
 const write = (next: Store) => doc.write(next);
 

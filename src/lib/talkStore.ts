@@ -8,7 +8,7 @@ export type Session = { at: string; title: string; scenario: string | null; turn
 
 const MAX = 30;
 const EMPTY: Session[] = [];
-const doc = courseDoc<Session[]>("talkly-talk-v1", "talk", () => [], (v) => (Array.isArray(v) ? (v as Session[]) : []));
+const doc = courseDoc<Session[]>("loudycat-talk-v1", "talk", () => [], (v) => (Array.isArray(v) ? (v as Session[]) : []));
 const read = () => doc.read();
 const write = (n: Session[]) => doc.write(n);
 /** Saving a talk again (it is saved after every answer) replaces what was saved before. `at` tells talks apart. */

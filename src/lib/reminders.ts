@@ -16,9 +16,9 @@ import { activityOf } from "@/lib/reminderRules";
  * The service worker (public/sw.js) shows the notification.
  */
 
-const KEY = "talkly-reminder"; // { hour, endpoint } while reminders are on
-const OFFER_KEY = "talkly-reminder-offer"; // "dismissed" once the learner says Not now at the end of a lesson
-const REPORTED_KEY = "talkly-reminder-reported"; // the last activity the server confirmed, so it isn't sent again
+const KEY = "loudycat-reminder"; // { hour, endpoint } while reminders are on
+const OFFER_KEY = "loudycat-reminder-offer"; // "dismissed" once the learner says Not now at the end of a lesson
+const REPORTED_KEY = "loudycat-reminder-reported"; // the last activity the server confirmed, so it isn't sent again
 const VAPID_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
 type Local = { hour: number; endpoint: string };

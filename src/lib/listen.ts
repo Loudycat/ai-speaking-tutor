@@ -50,7 +50,7 @@ function ctor(): RecCtor | null {
 export type SpeechEngine = "browser" | "server";
 
 /** Set on this device after the browser's recogniser fails (then it is never the backup), or from the dev menu for testing. */
-const ENGINE_KEY = "talkly-speech-engine";
+const ENGINE_KEY = "loudycat-speech-engine";
 const engineListeners = new Set<() => void>();
 
 function chosen(): SpeechEngine | null {

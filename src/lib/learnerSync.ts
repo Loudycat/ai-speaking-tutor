@@ -17,7 +17,7 @@ export type Syncable = { ns: string; get: () => unknown; set: (d: unknown) => vo
 // The course choice first, so the right course's data is on screen. Course areas come once per course (see learnerAreas).
 const all: Syncable[] = [course, memory, ...courseProgress, ...sounds, ...stories, ...translations, ...talk, ...checkpoints];
 
-const META = "talkly-sync-meta";
+const META = "loudycat-sync-meta";
 const readMeta = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(META) ?? "{}") as Record<string, number>; } catch { return {}; } };
 const writeMeta = (m: Record<string, number>) => { try { localStorage.setItem(META, JSON.stringify(m)); } catch { /* private mode */ } };
 const hasData = (d: unknown) => (Array.isArray(d) ? d.length > 0 : !!d && typeof d === "object" && Object.values(d as object).some((v) => (Array.isArray(v) ? v.length > 0 : v && typeof v === "object" ? Object.keys(v).length > 0 : !!v)));

@@ -1,6 +1,6 @@
 # Base language: teaching English in the learner's own language
 
-Every other Talkly course is taught in English: the `en` field of a phrase, the
+Every other Loudycat course is taught in English: the `en` field of a phrase, the
 explanations, hints, guides and checkpoint notes are English. The English course
 (`en`) is taught to speakers of Spanish, French, Italian, German and Portuguese,
 so those texts must come in the learner's own language, the **base language**.
@@ -16,7 +16,7 @@ safe version. Nothing about the existing courses changes.
   existing `en` text is used. In the English course `es` holds the English phrase,
   as `es` always holds "the phrase in the course's language".
 - **Setting** (`src/lib/baseStore.ts`, shown in Settings > Learning only when the
-  course is English): kept on the device in `localStorage` key `talkly-base`.
+  course is English): kept on the device in `localStorage` key `loudycat-base`.
   Only the English course reads it.
 - **Content, today**: English units are drafted with English explanations. The
   `en` field of a phrase is a short plain-English gloss, and `tip`, `goal`,

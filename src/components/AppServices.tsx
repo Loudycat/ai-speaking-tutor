@@ -11,7 +11,7 @@ import { CourseReady, onCourseChange, useCourseId } from "@/lib/courseStore";
 import { checkReminder, reportActivity, showDueBadge, turnOffReminders } from "@/lib/reminders";
 import { unitAudio } from "@/lib/speak";
 
-const OWNER_KEY = "talkly-progress-owner";
+const OWNER_KEY = "loudycat-progress-owner";
 
 /*
  * Keeps this device's progress and the signed-in account in step.
@@ -131,7 +131,7 @@ function useReminderUpkeep() {
   useEffect(() => { showDueBadge(due); }, [due]);
 }
 
-const SAVED_KEY = "talkly-offline-saved";
+const SAVED_KEY = "loudycat-offline-saved";
 /** Pages that should open without a connection. */
 const OFFLINE_PAGES = ["/course", "/lesson", "/review", "/checkpoint", "/progress", ...new Set(COURSES.flatMap((c) => c.units.map((u) => `/guide/${u.id}`)))];
 

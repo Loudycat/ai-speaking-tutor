@@ -19,7 +19,7 @@ type Store = {
 
 const fresh = (): Store => ({ words: {}, sessions: 0, ear: {}, passed: {}, daily: {}, diagnosed: false });
 const EMPTY: Store = fresh();
-const doc = courseDoc<Store>("talkly-sounds-v1", "sounds", fresh, (v) => (v && typeof v === "object" && (v as Store).words ? { ...fresh(), ...(v as Store) } : fresh()));
+const doc = courseDoc<Store>("loudycat-sounds-v1", "sounds", fresh, (v) => (v && typeof v === "object" && (v as Store).words ? { ...fresh(), ...(v as Store) } : fresh()));
 const read = () => doc.read();
 const write = (next: Store) => doc.write(next);
 

@@ -70,7 +70,7 @@ The pattern is one surprising, data-based story a year, not a stream of press re
 |---|---|---|
 | Sitemap and robots file | All of them | Neither |
 | Preferred address (canonical) and share previews | Nearly all have the first, most have both | Neither |
-| Page title | "Learn Japanese Online \| Japanese Lessons" | "Japanese course · Voquilo" |
+| Page title | "Learn Japanese Online \| Japanese Lessons" | "Japanese course · (our old name)" |
 | Pages in other languages | Most have separate addresses, up to 26 languages | The interface switches in the browser, so Google sees only English |
 | Topic pages | Public, one per topic | Hidden inside the app |
 

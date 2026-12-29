@@ -10,7 +10,7 @@ import { useSyncExternalStore } from "react";
  * silence another device.
  */
 
-const KEY = "talkly-speaking-paused-until";
+const KEY = "loudycat-speaking-paused-until";
 export const PAUSE_MINUTES = 60;
 
 const listeners = new Set<() => void>();

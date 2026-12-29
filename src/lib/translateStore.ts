@@ -7,7 +7,7 @@ import { courseDoc } from "@/lib/courseDoc";
 export type Entry = { en: string; es: string; lesson?: Lesson; at: string; star: boolean };
 const MAX = 50;
 const EMPTY: Entry[] = [];
-const doc = courseDoc<Entry[]>("talkly-translations-v1", "translations", () => [], (v) => (Array.isArray(v) ? (v as Entry[]).filter((e) => e && typeof e.en === "string" && typeof e.es === "string") : []));
+const doc = courseDoc<Entry[]>("loudycat-translations-v1", "translations", () => [], (v) => (Array.isArray(v) ? (v as Entry[]).filter((e) => e && typeof e.en === "string" && typeof e.es === "string") : []));
 const read = () => doc.read();
 const write = (n: Entry[]) => doc.write(n);
 

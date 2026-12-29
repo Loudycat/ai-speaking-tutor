@@ -17,7 +17,7 @@ import { InstallCard } from "./gates";
 import { artOf, loadArt } from "./scenes";
 import { roundButton, Stage, StagePage, Turn } from "./ui";
 
-const WELCOME_KEY = "talkly:welcome-dismissed";
+const WELCOME_KEY = "loudycat:welcome-dismissed";
 
 /* Whether the welcome card was dismissed, read from this device (hidden on the server, so it never flashes). */
 const welcomeSubs = new Set<() => void>();
@@ -34,7 +34,7 @@ function dismissWelcome() {
 const subscribeWelcome = (cb: () => void) => { welcomeSubs.add(cb); return () => { welcomeSubs.delete(cb); }; };
 
 /* The purple card above the lessons, closed for today: "<day>:<which card>". The next card, or the next day, shows again. */
-const LEAD_KEY = "talkly:lead-dismissed";
+const LEAD_KEY = "loudycat:lead-dismissed";
 const leadSubs = new Set<() => void>();
 let closedLead: string | null = null; // also hides it when storage is unavailable
 function dismissedLead() {

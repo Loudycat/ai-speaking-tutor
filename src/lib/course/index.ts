@@ -20,7 +20,7 @@ import type { Course, CourseData, CourseId, CourseMeta, Drill } from "./types";
 export const DEFAULT_COURSE: CourseId = "es";
 
 /** Where this device remembers the learner's course (read by courseStore and the pre-paint script in layout.tsx). */
-export const COURSE_STORAGE_KEY = "talkly-course";
+export const COURSE_STORAGE_KEY = "loudycat-course";
 
 function makeCourse(data: CourseData): Course {
   const first = Number(Object.keys(data.checkpoints)[0] ?? 1);

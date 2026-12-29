@@ -7,7 +7,7 @@ export type StoryStat = { tries: number; best: number; readAloud: number; last: 
 type Store = Record<string, StoryStat>;
 
 const EMPTY: Store = {};
-const doc = courseDoc<Store>("talkly-stories-v1", "stories", () => ({}), (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Store) : {}));
+const doc = courseDoc<Store>("loudycat-stories-v1", "stories", () => ({}), (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v as Store) : {}));
 const read = () => doc.read();
 const write = (n: Store) => doc.write(n);
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);

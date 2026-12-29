@@ -9,7 +9,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* ENQOR: warm off-white page, black-ish ink, one blue for actions. */
+  /* Warm off-white page, black-ish ink, one blue for actions. */
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-2: #f5f3fb;     /* paper: tracks, hover, chips, footers */
@@ -54,7 +54,7 @@
   --color-dock: #ffffff;
   --color-on-dock: #23193f;
 
-  /* Category tints (ENQOR): peach=enquiry, mint=visit, butter=quote, lilac=auto */
+  /* Category tints: peach=enquiry, mint=visit, butter=quote, lilac=auto */
   --color-pastel-peach: #fbeedd;
   --color-pastel-peach-2: #f9e2d2;
   --color-pastel-mint: #d9f1ef;
@@ -92,7 +92,7 @@
   --font-display: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-long-vowels), var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 
-  /* Type scale (ENQOR): body 15/24, page title 32, big numbers up to 34. */
+  /* Type scale: body 15/24, page title 32, big numbers up to 34. */
   --text-xs: 0.8125rem;     --leading-xs: 1.15rem;
   --text-sm: 0.9375rem;   --leading-sm: 1.4rem;
   --text-md: 1.0625rem;   --leading-md: 1.6rem;

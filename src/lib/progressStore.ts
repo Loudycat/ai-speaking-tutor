@@ -14,7 +14,7 @@ import { MAX_NEW_PER_DAY, norm, type CardSource, type Suggestion } from "@/lib/e
  * on the client only, so server rendering never depends on the clock.
  */
 
-const KEY = "talkly-progress-v2";
+const KEY = "loudycat-progress-v2";
 
 /** Lessons a guest can finish before we ask them to sign up. */
 export const GUEST_LESSON_LIMIT = 2;

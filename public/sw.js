@@ -20,9 +20,9 @@
  * saved copies, so `next dev` always serves fresh code.
  */
 
-const PAGES = "talkly-pages-v1";
-const FILES = "talkly-files-v1";
-const AUDIO = "talkly-audio-v1";
+const PAGES = "loudycat-pages-v1";
+const FILES = "loudycat-files-v1";
+const AUDIO = "loudycat-audio-v1";
 const CURRENT = [PAGES, FILES, AUDIO];
 const MAX_FILES = 400;
 const PAGE_WAIT_MS = 4000;
@@ -34,11 +34,27 @@ self.addEventListener("install", () => self.skipWaiting());
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter((name) => name.startsWith("talkly-") && (!CACHING || !CURRENT.includes(name)));
+    if (CACHING) await moveOldSaves();
+    const old = (await caches.keys()).filter((name) => /^(loudycat|talkly)-/.test(name) && (!CACHING || !CURRENT.includes(name)));
     await Promise.all(old.map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
 });
+
+/** The app had another name at first. What was saved under it moves over, so lessons kept for offline stay kept. */
+async function moveOldSaves() {
+  for (const name of CURRENT) {
+    const before = name.replace("loudycat-", "talkly-");
+    if (!(await caches.has(before))) continue;
+    try {
+      const from = await caches.open(before), to = await caches.open(name);
+      for (const req of await from.keys()) {
+        const saved = await from.match(req);
+        if (saved && !(await to.match(req))) await to.put(req, saved);
+      }
+    } catch { /* no room: the app saves them again as they are used */ }
+  }
+}
 
 if (CACHING) {
   self.addEventListener("fetch", (event) => {
