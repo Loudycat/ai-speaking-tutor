@@ -74,8 +74,8 @@ visit only and doesn't change your saved choice.
 **Search engines and shared links:** [`src/lib/site.ts`](src/lib/site.ts) lists
 the pages meant to be found (they go in the sitemap); every other page is an app
 screen, kept out of results in `next.config.ts`. A new page must go in one of the
-two, or `tests/site.test.ts` fails. Set `NEXT_PUBLIC_APP_URL` to the live address
-(on Vercel it defaults to the project's own domain).
+two, or `tests/site.test.ts` fails. The site's address,
+`SITE_URL`, is in the same file.
 
 ## The app: Loudycat
 
