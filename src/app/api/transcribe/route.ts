@@ -1,5 +1,6 @@
 import { clientAddress, rateLimiter } from "@/lib/rateLimit";
 import { logCall } from "@/lib/aiLog";
+import { COURSES } from "@/lib/course";
 import { aiGate } from "@/lib/usage";
 
 /*
@@ -14,10 +15,10 @@ import { aiGate } from "@/lib/usage";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const MODEL = "gemini-transcribe-1";
-const LANGS = new Set(["es-ES", "fr-FR", "it-IT", "de-DE"]); // the courses' locales (src/lib/courses/*/units.ts)
+const LANGS = new Set(COURSES.map((c) => c.meta.locale)); // every open course, so a new one is never left out
 /** US dollars a minute: $0.0019 for the audio and $0.0013 for the text it gives back. */
 const USD_PER_MINUTE = 0.0032;
-const MAX_BYTES = 1024 * 1024; // ~30 s of 16 kHz mono WAV; the app stops recording at 15 s
+const MAX_BYTES = 1024 * 1024; // ~30 s of 16 kHz mono WAV; the app stops recording at 15 s, or 30 s in a conversation
 
 /** Formats we accept: how to recognise the file, and the type Gemini knows it by. */
 const FORMATS: Record<string, { looksRight: (b: Buffer) => boolean; gemini: string }> = {

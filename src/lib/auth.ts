@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { pool } from "./db";
+import { delivery, sendPasswordReset } from "./email";
 
 /*
  * Better Auth rejects sign-in/sign-up from any origin it doesn't trust ("Invalid origin").
@@ -22,7 +23,12 @@ export const googleEnabled = !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOG
 
 export const auth = betterAuth({
   database: pool,
-  emailAndPassword: { enabled: true },
+  emailAndPassword: {
+    enabled: true,
+    // "Forgot password?" emails a link that works for one hour. A new password signs out every device.
+    sendResetPassword: delivery === "off" ? undefined : ({ user, url }) => sendPasswordReset(user.email, url),
+    revokeSessionsOnPasswordReset: true,
+  },
   socialProviders: googleEnabled
     ? {
         google: {

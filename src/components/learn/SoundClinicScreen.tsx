@@ -10,6 +10,7 @@ import { listenMessage, scoreSpeech, useCanListen, useListen } from "@/lib/liste
 import { wordsOf, type Drill, type Word } from "@/lib/course";
 import { useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { markDiagnosed, mastered, PASS, recordCheck, recordEar, recordSession, recordWord, resetSounds, useSounds, weak } from "@/lib/soundStore";
+import { isPremium } from "@/lib/plan";
 import { useOpenPractice } from "@/lib/practiceClock";
 import { useRecorder } from "@/lib/recorder";
 import { norm, speak } from "@/lib/speak";
@@ -70,7 +71,8 @@ function WordCard({ word, other, check, onResult }: { word: Word; other?: Word; 
     await recorder.start();
     const r = await listen();
     setMine(await recorder.stop());
-    void (async () => { // optional: per-sound scoring, silently skipped if it isn't available
+    void (async () => { // optional: per-sound scoring (Premium), silently skipped if it isn't available
+      if (!isPremium()) return;
       const raw = recorder.blob();
       const wav = raw && (await toWav16k(raw));
       if (!wav) return;

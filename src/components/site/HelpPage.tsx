@@ -15,7 +15,7 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     id: "start",
     title: "Getting started",
     items: [
-      ["Do I need an account?", "No. Try 2 lessons without one. Then create a free account to keep going through the whole course and its checkpoints. No card needed."],
+      ["Do I need an account?", "Not for your first lesson. An account keeps your progress on every device, and you need one for Premium."],
       ["Where is my progress saved?", "In your account once you sign up. As a guest, your progress stays on your device only."],
       ["Can I use Voquilo like an app?", <>Yes. You can install it on your phone or computer from your browser. <Link href="/install">See how to install it</Link>.</>],
     ],
@@ -33,7 +33,7 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     id: "plans",
     title: "Plans and paying",
     items: [
-      ["Is it really free?", "Yes. Try 2 lessons without an account, then create a free account for the whole course and its checkpoints. No card needed. Premium adds free talk with Maya."],
+      ["Is it really free?", "Your first lesson is, with no account and no card. Premium opens the rest of the course, its checkpoints and stories, the translator and free talk with Maya."],
       ["How do I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get a reminder 7 days before renewal."],
       ["Where can I compare the plans?", <>On the <Link href="/pricing">pricing page</Link>.</>],
     ],

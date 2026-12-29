@@ -10,8 +10,8 @@ import { cx } from "@/lib/cx";
 import { COURSES, comingSoon, type Unit } from "@/lib/course";
 import { FlagTile } from "@/components/learn/FlagTile";
 import { setCourse, useActiveCourse } from "@/lib/courseStore";
-import { GUEST_LESSON_LIMIT, todayStr, useCourse } from "@/lib/progressStore";
-import { useAccount } from "@/lib/account";
+import { todayStr, useCourse } from "@/lib/progressStore";
+import { usePlan } from "@/lib/premium";
 import { readToday, useStories } from "@/lib/storyStore";
 import { InstallCard } from "./gates";
 import { artOf, loadArt } from "./scenes";
@@ -146,8 +146,8 @@ function Course() {
 
 /** The current unit. The page has one big button: the next lesson, or what is worth doing more right now. */
 function Today({ u }: { u: Unit }) {
-  const { today, onboarded, guestLessons, lessonsFinished } = useCourse();
-  const { signedIn, pending } = useAccount();
+  const { today, onboarded, freeUsed, lessonsFinished } = useCourse();
+  const { premium, ready } = usePlan();
   const welcomeHidden = useSyncExternalStore(subscribeWelcome, welcomeDismissed, () => true);
   const storyDone = readToday(useStories());
   const due = today.reviewed ? 0 : today.dueReview;
@@ -155,13 +155,13 @@ function Today({ u }: { u: Unit }) {
   const lessonDone = today.lessonsToday > 0;
 
   const closed = useSyncExternalStore(subscribeLead, dismissedLead, () => null);
-  const next = u.status === "done" ? "finished" : !pending && !signedIn && guestLessons >= GUEST_LESSON_LIMIT ? "account" : lessonDone && due > 0 ? "review" : lessonDone && !storyDone ? "story" : null;
+  const next = u.status === "done" ? "finished" : ready && !premium && freeUsed ? (due > 0 ? "review" : "premium") : lessonDone && due > 0 ? "review" : lessonDone && !storyDone && premium ? "story" : null;
   // Closed: the next lesson gets the big button back, and the review or story moves to "Also today".
   const lead = next && closed === `${todayStr()}:${next}` ? null : next;
   const close = () => { if (next) dismissLead(next); };
   const also = [
     ...(due > 0 && lead !== "review" ? [{ href: "/review", t: `Review ${phrases}` }] : []),
-    ...(!storyDone && lead !== "story" ? [{ href: "/story", t: "Read a story" }] : []),
+    ...(premium && !storyDone && lead !== "story" ? [{ href: "/story", t: "Read a story" }] : []),
   ];
   const setUp = !onboarded && !welcomeHidden && u.status !== "done";
   return (
@@ -179,8 +179,8 @@ function Today({ u }: { u: Unit }) {
         </section>
       )}
       {lead === "finished" && <Lead onClose={close} art="maya-cheer" title="You finished every unit!" note="Look back at everything you can now do, or keep your phrases fresh with a review." href="/progress" go="See what I can do" />}
-      {lead === "account" && <Lead onClose={close} art="maya-happy" title="Keep your progress" note={`You’ve used your ${GUEST_LESSON_LIMIT} free lessons. Create a free account to carry on.`} href="/sign-up?next=/course" go="Create account" />}
-      {lead === "review" && <Lead onClose={close} art="momo-cards" title="Nice work!" note="Today’s lesson is done. Next, a short review with Momo." href="/review" go={`Review ${phrases}`} />}
+      {lead === "premium" && <Lead onClose={close} art="maya-happy" title="Ready for the next lesson?" note="You’ve finished your free lesson. Premium opens the rest of the course." href="/paywall" go="See Premium" />}
+      {lead === "review" && <Lead onClose={close} art="momo-cards" title={lessonDone ? "Nice work!" : "Time to review"} note={lessonDone ? "Today’s lesson is done. Next, a short review with Momo." : "Your phrases are ready for a short review with Momo."} href="/review" go={`Review ${phrases}`} />}
       {lead === "story" && <Lead onClose={close} art="sunny-read" title="Nice work!" note="Today’s lesson is done. Next, a short story with Sunny." href="/story" go="Read a story" />}
       <Stops u={u} quiet={lead !== null} tight={setUp || lead !== null} />
       <nav aria-label="Also today" className={cx("flex flex-wrap items-center gap-x-5 border-t-2 border-line pt-3 lg:pt-1.5", also.length === 0 && "max-lg:hidden xl:hidden")}>

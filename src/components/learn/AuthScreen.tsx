@@ -3,20 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Cast } from "@/components/buddy/Cast";
-import { pageClass } from "@/components/layout/AppNav";
 import { Button } from "@/components/ui/Button";
 import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
-import { panel } from "./ui";
+import { AuthCard, field, formError } from "./AuthCard";
+import { PasswordInput } from "./PasswordInput";
 
 /** Where to go after signing in: the ?next= path, if it's one of ours. */
 function nextPath() {
   const n = new URLSearchParams(window.location.search).get("next");
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/course";
 }
-
-const field = "h-14 w-full rounded-2xl border border-control bg-surface px-4 text-lg outline-none focus:border-primary";
 
 /** The Google "G", in Google's own colours (their sign-in button rules ask for this mark unchanged). */
 function GoogleG() {
@@ -30,15 +27,29 @@ function GoogleG() {
   );
 }
 
+type Problem = { text: string; at: "both" | "email" | "password" | "form" };
+
+/** Which boxes to mark for an error from Better Auth. "form" is for problems that aren't about what was typed. */
+function problemFrom(error: { code?: string; message?: string }, up: boolean): Problem {
+  const code = error.code ?? "";
+  if (code === "INVALID_EMAIL_OR_PASSWORD") return { text: "Wrong email or password.", at: "both" };
+  if (code.startsWith("USER_ALREADY_EXISTS")) return { text: "This email already has an account. Sign in instead.", at: "email" };
+  if (code === "INVALID_EMAIL") return { text: "Check your email address.", at: "email" };
+  if (code.startsWith("PASSWORD_TOO_")) return { text: error.message ?? "Choose another password.", at: "password" };
+  return { text: error.message ?? (up ? "We couldn’t create your account. Try again." : "We couldn’t sign you in. Try again."), at: "form" };
+}
+
 /** Sign up or sign in with email and password, or with Google. A guest's progress is kept and moves to the account. */
 export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-in"; google?: boolean }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Problem | null>(null);
   const [busy, setBusy] = useState(false);
   const up = mode === "sign-up";
+  const emailWrong = error?.at === "email" || error?.at === "both";
+  const passwordWrong = error?.at === "password" || error?.at === "both";
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +60,7 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
       : await authClient.signIn.email({ email: email.trim(), password });
     setBusy(false);
     if (res.error) {
-      setError(res.error.message ?? (up ? "We couldn’t create your account. Try again." : "That email and password don’t match."));
+      setError(problemFrom(res.error, up));
       return;
     }
     router.push(nextPath());
@@ -62,57 +73,53 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
     const res = await authClient.signIn.social({ provider: "google", callbackURL: nextPath(), errorCallbackURL: window.location.pathname + window.location.search });
     if (res?.error) {
       setBusy(false);
-      setError(res.error.message ?? "Google sign-in didn’t work. Try again, or use your email.");
+      setError({ text: res.error.message ?? "Google sign-in didn’t work. Try again, or use your email.", at: "form" });
     }
   };
 
   const other = up ? "/sign-in" : "/sign-up";
   return (
-    <main className={cx(pageClass, "grid min-h-dvh place-items-center py-10")}>
-      <section className={cx(panel, "w-full max-w-[440px]")}>
-        <Link href="/" className="mx-auto mb-2 flex w-fit items-center gap-1.5">
-          <Cast kind="maya" mood="talk" className="w-12" />
-          <span className="font-display text-2xl text-accent-ink">Voquilo</span>
-        </Link>
-        <h1 className="text-center font-display text-3xl">{up ? "Create your free account" : "Welcome back"}</h1>
-        <p className="mt-1 text-center text-ink-muted">{up ? "Your streak, phrases and place in the course are saved to it." : "Sign in to carry on where you left off."}</p>
+    <AuthCard title={up ? "Create your free account" : "Welcome back"} note={up ? "Your streak, phrases and place in the course are saved to it." : "Sign in to carry on where you left off."}>
         {google && (
           <>
-            <button type="button" onClick={withGoogle} disabled={busy} className="mt-6 flex h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-line bg-surface text-lg font-bold shadow-[3px_3px_0_var(--color-line)] transition-[translate,box-shadow] enabled:hover:translate-x-[1.5px] enabled:hover:translate-y-[1.5px] enabled:hover:shadow-[1.5px_1.5px_0_var(--color-line)] enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-none disabled:opacity-60">
+            <button type="button" onClick={withGoogle} disabled={busy} className="mt-6 flex h-14 compact:mt-3 compact:h-12 w-full items-center justify-center gap-3 rounded-2xl border-2 border-line bg-surface text-lg font-bold shadow-[3px_3px_0_var(--color-line)] transition-[translate,box-shadow] enabled:hover:translate-x-[1.5px] enabled:hover:translate-y-[1.5px] enabled:hover:shadow-[1.5px_1.5px_0_var(--color-line)] enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-none disabled:opacity-60">
               <GoogleG /> Continue with Google
             </button>
-            <p aria-hidden="true" className="mt-5 flex items-center gap-3 text-sm text-ink-muted before:h-0.5 before:flex-1 before:bg-line after:h-0.5 after:flex-1 after:bg-line">or with email</p>
+            <p aria-hidden="true" className="mt-5 flex items-center gap-3 compact:mt-3 text-sm text-ink-muted before:h-0.5 before:flex-1 before:bg-line after:h-0.5 after:flex-1 after:bg-line">or with email</p>
           </>
         )}
-        <form onSubmit={submit} className={cx("grid gap-3", google ? "mt-4" : "mt-6")}>
+        <form onSubmit={submit} className={cx("grid gap-3 compact:gap-2", google ? "mt-4 compact:mt-1" : "mt-6 compact:mt-3")}>
           {up && (
             <label className="grid gap-1.5">
               <span className="text-sm font-bold">Your first name</span>
-              <input required autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} className={field} />
+              <input required autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} className={field()} />
             </label>
           )}
           <label className="grid gap-1.5">
             <span className="text-sm font-bold">Email</span>
-            <input required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
+            <input required type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} aria-invalid={emailWrong} aria-describedby={emailWrong ? "auth-error" : undefined} className={field(emailWrong)} />
+            {error?.at === "email" && <span id="auth-error" role="alert" className={formError}>{error.text}</span>}
           </label>
-          <label className="grid gap-1.5">
-            <span className="text-sm font-bold">Password</span>
-            <input required type="password" minLength={8} autoComplete={up ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
-            {up && <span className="text-sm text-ink-muted">At least 8 characters.</span>}
-          </label>
-          {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-2.5 text-danger">{error}</p>}
-          <Button type="submit" size="xl" fullWidth disabled={busy} className="mt-2">{busy ? "One moment…" : up ? "Create account" : "Sign in"}</Button>
+          <div className="grid gap-1.5">
+            <label htmlFor="password" className="text-sm font-bold">Password</label>
+            <PasswordInput id="password" required minLength={8} autoComplete={up ? "new-password" : "current-password"} value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} wrong={passwordWrong} aria-describedby={passwordWrong ? "auth-error" : undefined} />
+            <span className="flex items-center justify-between gap-3">
+              {error && passwordWrong ? <span id="auth-error" role="alert" className={formError}>{error.text}</span> : up && <span className="text-sm text-ink-muted">At least 8 characters.</span>}
+              {!up && <Link href="/forgot-password" className="ml-auto shrink-0 font-bold text-accent-ink underline-offset-4 hover:underline">Forgot password?</Link>}
+            </span>
+          </div>
+          {error?.at === "form" && <p role="alert" className={formError}>{error.text}</p>}
+          <Button type="submit" size="xl" fullWidth disabled={busy} className="mt-2 compact:mt-1">{busy ? "One moment…" : up ? "Create account" : "Sign in"}</Button>
         </form>
-        <p className="mt-5 text-center text-ink-muted">
+        <p className="mt-5 text-center text-ink-muted compact:mt-3">
           {up ? "Already have an account? " : "New here? "}
           <Link href={other} className="font-bold text-accent-ink" onClick={(e) => { e.preventDefault(); router.push(other + window.location.search); }}>{up ? "Sign in" : "Create one"}</Link>
         </p>
         {up && (
-          <p className="mt-3 text-center text-sm text-ink-muted">
+          <p className="mt-3 text-center text-sm text-ink-muted compact:mt-1">
             By creating an account you agree to the <Link href="/terms" className="underline hover:text-ink">terms</Link> and <Link href="/privacy" className="underline hover:text-ink">privacy policy</Link>.
           </p>
         )}
-      </section>
-    </main>
+    </AuthCard>
   );
 }

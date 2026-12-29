@@ -12,7 +12,8 @@ import type { Ex, Pair, Phrase } from "@/lib/course";
 import { secondTry, shaky, speakersOf, type Ask, type LessonContent } from "@/lib/course";
 import { useActiveCourse } from "@/lib/courseStore";
 import { speak, speakAs } from "@/lib/speak";
-import { GUEST_LESSON_LIMIT, completeLesson, recordSpeaking, useCourse, wholeMinutes } from "@/lib/progressStore";
+import { completeLesson, recordSpeaking, useCourse, wholeMinutes } from "@/lib/progressStore";
+import { usePlan } from "@/lib/premium";
 import { usePracticeClock } from "@/lib/practiceClock";
 import { useAccount } from "@/lib/account";
 import { listenMessage, scoreSpeech, useCanListen, useListen, type Score } from "@/lib/listen";
@@ -25,7 +26,7 @@ import { Confetti } from "@/components/ui/Confetti";
 import { pageClass } from "@/components/layout/AppNav";
 import { explain } from "@/lib/explain";
 import { Build, CheckCtx, Choose, Gap, Listen, Match, Pick, type CheckReg } from "./exercises";
-import { ReminderOffer, SignUpWall } from "./gates";
+import { PremiumWall, ReminderOffer } from "./gates";
 import { useReminder } from "@/lib/reminders";
 import { HearYourself } from "./HearYourself";
 import { Mic, useMicInView } from "./Mic";
@@ -60,9 +61,10 @@ function FromAddress() {
 
 function Lesson({ unit, lesson }: { unit: number; lesson: number }) {
   usePreloadCast();
-  const { units, current, guestLessons } = useCourse();
+  const { units, current, freeUsed } = useCourse();
   const course = useActiveCourse();
-  const { signedIn, pending } = useAccount();
+  const { premium, ready } = usePlan();
+  const pending = !ready;
   const liveIdx = Math.min(current?.lessonsDone ?? 0, (current?.lessons.length ?? 1) - 1);
   const [locked, setLocked] = useState<{ unit: number; idx: number } | null>(null);
   // A lesson to do again: only one the learner has finished, otherwise the next one opens.
@@ -92,8 +94,8 @@ function Lesson({ unit, lesson }: { unit: number; lesson: number }) {
   const share = hasWarm ? SHARE : [0, ...SHARE.slice(1)];
   const progress = (sum(share.slice(0, step)) + sub * (share[step] ?? 0)) / sum(share);
 
-  // Guests get a few lessons; after that we ask them to make an account.
-  const gated = !pending && !signedIn && guestLessons >= GUEST_LESSON_LIMIT && step < 3;
+  // One lesson is free, and can be done again; the others need Premium.
+  const gated = !pending && !premium && freeUsed && !replay && step < 3;
   const allDone = !current && !replay;
   const clock = usePracticeClock(!allDone && !pending && !gated && step < 3);
 
@@ -119,7 +121,7 @@ function Lesson({ unit, lesson }: { unit: number; lesson: number }) {
             ) : pending ? (
               <p className="text-center text-ink-muted" aria-live="polite">Loading your lesson…</p>
             ) : (
-              <SignUpWall />
+              <PremiumWall />
             )}
           </div>
         </div>
@@ -587,8 +589,9 @@ function Answer({ ask, onProgress, onDone }: { ask: Ask; onProgress: (n: number)
 const party: BuddyKind[] = ["maya", "sunny", "pip", "momo"];
 
 function WrapUp({ c, missed, unitId, idx, title, then, takeMinutes }: { c: LessonContent; missed: string[]; unitId: number; idx: number; title: string; then: string | null; takeMinutes: () => number }) {
-  const { guestLessons } = useCourse();
+  const { freeUsed } = useCourse();
   const { signedIn } = useAccount();
+  const { premium, ready } = usePlan();
   const reminder = useReminder();
   // Chosen once, so the box doesn’t vanish after a tap.
   const [offerReminder] = useState(() => reminder.state.status === "off" && !reminder.offerDismissed);
@@ -603,7 +606,7 @@ function WrapUp({ c, missed, unitId, idx, title, then, takeMinutes }: { c: Lesso
     completeLesson(unitId, idx, [...c.phrases, ...c.words.filter((w) => missed.includes(w.es))], missed, m);
     sfx.win();
   }, [unitId, idx, c.phrases, c.words, missed, takeMinutes]);
-  const guestDone = !signedIn && guestLessons >= GUEST_LESSON_LIMIT;
+  const freeDone = ready && !premium && freeUsed;
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg">
       <Confetti />
@@ -613,8 +616,8 @@ function WrapUp({ c, missed, unitId, idx, title, then, takeMinutes }: { c: Lesso
           <div className="mx-auto my-auto w-full max-w-[600px] shrink-0 px-5 py-6">
             <h1 className="font-display text-4xl text-balance text-accent-ink sm:text-6xl">Lesson complete!</h1>
             <p className="mt-2 text-balance text-ink sm:text-lg">
-              {guestDone
-                ? `You’ve used your ${GUEST_LESSON_LIMIT} free lessons. Create a free account to save your progress and carry on.`
+              {freeDone
+                ? `That was your free lesson. Premium opens the rest of the course.${signedIn ? "" : " Create a free account to save your progress."}`
                 : [title, then, minutes === null ? null : `${wholeMinutes(minutes) || "under 1"}\u00a0min`].filter(Boolean).join(" · ")}
             </p>
             {offerReminder && <ReminderOffer className="mt-5 sm:mt-8" />}
@@ -631,10 +634,12 @@ function WrapUp({ c, missed, unitId, idx, title, then, takeMinutes }: { c: Lesso
       </div>
       <div className="shrink-0 border-t-2 border-line px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-[720px] items-center justify-between gap-3">
-          {guestDone ? (
+          {freeDone ? (
             <>
-              <Link href="/sign-in?next=/course" className={buttonClasses("secondary", "xl")}>Sign in</Link>
-              <Link href="/sign-up?next=/course" className={cx(buttonClasses("primary", "xl"), "min-w-44")}>Create a free account</Link>
+              {signedIn
+                ? <Link href="/course" className={buttonClasses("secondary", "xl")}>Not now</Link>
+                : <Link href="/sign-up?next=/course" className={buttonClasses("secondary", "xl")}>Create a free account</Link>}
+              <Link href="/paywall" className={cx(buttonClasses("primary", "xl"), "min-w-44")}>See Premium</Link>
             </>
           ) : (
             <>

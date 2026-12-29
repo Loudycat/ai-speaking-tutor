@@ -10,7 +10,7 @@ what you hear, write the sentence) with four short spoken turns in between, brin
 missed ones back at the end, then have the learner say the last sentence out
 loud; speech recognition with the browser's own recogniser or Gemini, spaced review
 (missed phrases come back tomorrow, known ones later), streak and daily goal,
-an English → Spanish translator, accounts, guest limits (2 lessons) and the
+an English → Spanish translator, accounts, one free lesson (the rest needs Premium) and the
 install prompt. Screens outside V1 (`/conversation`, `/paywall`, `/report`,
 `/welcome`, `/level-test`) are still mock data.
 
@@ -45,7 +45,19 @@ for the live site (where `BETTER_AUTH_URL` must be the live address). Google
 won't redirect to a phone's network address (`192.168.x.x`), so test Google
 sign-in on `localhost` or the live site.
 
-**Speech** runs on Gemini and needs `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and an
+**Password reset:** "Forgot password?" emails a link through Resend. Set
+`RESEND_API_KEY`, and `EMAIL_FROM` with a domain you have verified in Resend
+(without one, Resend only delivers to your own address). With no key,
+development prints the link in the terminal and the live site says reset isn't
+available yet.
+
+**Free learners cost nothing to serve:** they get one lesson, reviews and the phrasebook. Every
+paid route goes through `aiGate` (`src/lib/usage.ts`), which refuses anyone
+without Premium. To test Premium, give your account Premium in the admin
+console. Free learners hear recordings and the browser's voice, and speak only
+in Chrome and Edge (not on iPhone or iPad).
+
+**Speech** (for Premium) runs on Gemini and needs `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and an
 internet connection. In Chrome and Edge the browser's own recogniser listens;
 elsewhere Gemini writes down what learners say (`/api/transcribe`). Gemini also
 speaks lines that have no recording, in the characters' voices (`/api/speak`).

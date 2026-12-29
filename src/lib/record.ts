@@ -8,7 +8,7 @@ import { clearMicLevel, reportMicLevel } from "@/lib/micLevel";
  * our server to be transcribed.
  *
  * Recording stops by itself a moment after the learner stops talking, or when
- * stop() is called. The result is the browser's own recording (for playback)
+ * stop() is called. With `untilStopped` only stop() ends it (or MAX_UNTIL_STOPPED_MS). The result is the browser's own recording (for playback)
  * and, where the browser can decode it, a 16 kHz mono WAV copy (small, and
  * accepted by every speech service) and the loudness shape for drawing a
  * waveform.
@@ -32,6 +32,7 @@ export function canRecord() {
 const QUIET_MS = 1500; // stop this long after the learner goes quiet (beginners pause mid-sentence)
 const WAIT_MS = 7000; // give up if nothing is said
 const MAX_MS = 15000; // longest answer we record
+export const MAX_UNTIL_STOPPED_MS = 30000; // the same when the learner ends it; the server takes about 32 s
 const DEAF_MS = 6000; // when we can't measure loudness at all, record this long (or until stopped)
 const MIN_LEVEL = 0.02; // loudness (RMS) that counts as speech, at the least
 const SPEECH_TICKS = 3; // ~150 ms of loudness before we believe it's speech, not a tap or a click
@@ -42,7 +43,7 @@ const PEAKS = 48; // bars in a drawn waveform
  * Start recording now. Call it straight from the tap, before any await: iOS
  * only lets audio start inside the tap itself.
  */
-export function startRecording(): Recorder {
+export function startRecording({ untilStopped = false }: { untilStopped?: boolean } = {}): Recorder {
   const C = audioContextClass();
   let ctx: AudioContext | null = null;
   try { ctx = C ? new C() : null; } catch { ctx = null; }
@@ -93,9 +94,10 @@ export function startRecording(): Recorder {
       const elapsed = now - t0;
       if (rms > 0) live = true;
       if (live) reportMicLevel(rms);
+      if (untilStopped && elapsed > MAX_UNTIL_STOPPED_MS) { requestStop(); return; }
       if (!live && elapsed > 1000) {
         // Can't measure loudness here: record a fixed time, or until the learner taps stop.
-        if (elapsed > DEAF_MS) requestStop();
+        if (!untilStopped && elapsed > DEAF_MS) requestStop();
         return;
       }
       if (rms > Math.max(MIN_LEVEL, floor * 3)) {
@@ -106,6 +108,7 @@ export function startRecording(): Recorder {
         loudTicks = 0;
         if (!heard) floor = Math.min(0.05, floor * 0.9 + rms * 0.1);
       }
+      if (untilStopped) return;
       if ((heard && now - lastLoud > QUIET_MS) || (!heard && elapsed > WAIT_MS) || elapsed > MAX_MS) requestStop();
     }, 50);
 

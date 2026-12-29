@@ -14,7 +14,7 @@ import { useOpenPractice } from "@/lib/practiceClock";
 import { addToReview, useCourse, wholeMinutes } from "@/lib/progressStore";
 import { rehearsalScene, rehearsalUnit, rehearse } from "@/lib/rehearsal";
 import { sfx } from "@/lib/sfx";
-import { speak, speakAs } from "@/lib/speak";
+import { speak, speakAs, stopSpeaking } from "@/lib/speak";
 import type { BuddyKind } from "@/components/buddy/Buddy";
 import type { CheckpointDef, Scenario } from "@/lib/course";
 import { activeCourseId, useActiveCourse } from "@/lib/courseStore";
@@ -88,7 +88,7 @@ export function FreeTalkScreen() {
   const { signedIn, pending } = useAccount();
   const premium = usePremium();
   const canListen = useCanListen();
-  const { listen, listening, checking } = useListen();
+  const { listen, stop, listening, checking } = useListen();
   const facts = useFacts();
   const sessions = useSessions();
   const [topic, setTopic] = useState<string | null>(null);
@@ -217,7 +217,8 @@ export function FreeTalkScreen() {
   };
   const speakIt = async () => {
     setNote(null);
-    const r = await listen();
+    stopSpeaking(); // or the microphone hears the partner too
+    const r = await listen({ untilStopped: true });
     if (!r.ok) { setNote(listenMessage[r.reason]); return; }
     answer(r.alternatives[0], r.alternatives.slice(1));
   };
@@ -280,9 +281,9 @@ export function FreeTalkScreen() {
       {locked ? (
         <div>
           <section>
-            <h2 className="font-display text-3xl">{!signedIn || gate === "sign-in" ? `Sign in to talk with ${meta.partner}` : "Premium: unlimited free talk"}</h2>
+            <h2 className="font-display text-3xl">{!signedIn || gate === "sign-in" ? `Sign in to talk with ${meta.partner}` : "Free talk is part of Premium"}</h2>
             <ul className="mt-4 grid gap-3">
-              {["Open conversation, as long as you like", "A gentle correction after your turns, saved to review", `${meta.partner} remembers your name, city and hobbies`, "Pick a topic or let her surprise you"].map((t) => (
+              {["Open conversation about anything you like", "A gentle correction after your turns, saved to review", `${meta.partner} remembers your name, city and hobbies`, "Pick a topic or let her surprise you"].map((t) => (
                 <li key={t} className="flex gap-2"><Icon name="check" size={20} strokeWidth={2.75} className="mt-0.5 shrink-0 text-success" />{t}</li>
               ))}
             </ul>
@@ -371,7 +372,7 @@ export function FreeTalkScreen() {
           <section className="flex flex-1 flex-col" aria-label="Conversation">
             <div className="mb-6 flex items-center justify-between gap-3">
               <button type="button" onClick={() => setShowEn((v) => !v)} className="text-sm font-bold text-accent-ink underline">{showEn ? "Hide English" : "Show English"}</button>
-              <Button variant="secondary" size="md" onClick={finish} disabled={turns === 0}>Finish and review</Button>
+              <Button variant="secondary" size="md" onClick={finish} disabled={turns === 0 || listening || checking}>Finish and review</Button>
             </div>
             <ol className="grid flex-1 content-end gap-6" aria-live="polite">
               {msgs.map((m, i) => <Bubble key={i} m={m} showEn={showEn} who={script?.cp.kind} />)}
@@ -388,11 +389,11 @@ export function FreeTalkScreen() {
               </div>
             )}
             {script?.over ? <Button size="xl" fullWidth onClick={finish}>See how it went</Button> : <form className="mt-3 flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); answer(typed); }}>
-              <button type="button" onClick={() => { void speakIt(); }} disabled={!canListen || listening || checking || busy} aria-label="Speak" className={cx("grid size-14 shrink-0 place-items-center rounded-full text-on-primary shadow-[0_4px_0_#4a24a6] transition-[translate,box-shadow] duration-fast enabled:hover:translate-y-[2px] enabled:hover:shadow-[0_2px_0_#4a24a6] enabled:active:translate-y-1 enabled:active:shadow-none disabled:opacity-60", listening ? "bg-success" : "bg-primary")}>
-                <Icon name="mic" size={24} />
+              <button type="button" onClick={() => { if (listening) stop(); else void speakIt(); }} disabled={!canListen || checking || busy} aria-label={listening ? "Stop and send" : "Speak"} className={cx("grid size-14 shrink-0 place-items-center rounded-full text-on-primary shadow-[0_4px_0_#4a24a6] transition-[translate,box-shadow] duration-fast enabled:hover:translate-y-[2px] enabled:hover:shadow-[0_2px_0_#4a24a6] enabled:active:translate-y-1 enabled:active:shadow-none disabled:opacity-60", listening ? "bg-success" : "bg-primary")}>
+                <Icon name={listening ? "stop" : "mic"} size={24} />
               </button>
-              <input value={typed} maxLength={300} onChange={(e) => setTyped(e.target.value)} lang={meta.htmlLang} placeholder={listening ? "Listening…" : checking ? "Checking what you said…" : `Or type in ${meta.language}…`} className="h-14 min-w-0 flex-1 rounded-2xl border border-control bg-surface px-4 text-lg outline-none focus:border-primary" />
-              <Button type="submit" size="lg" disabled={busy || !typed.trim()}>Send</Button>
+              <input value={typed} maxLength={300} onChange={(e) => setTyped(e.target.value)} lang={meta.htmlLang} placeholder={listening ? "Tap when you’re done" : checking ? "Checking what you said…" : `Or type in ${meta.language}…`} className="h-14 min-w-0 flex-1 rounded-2xl border border-control bg-surface px-4 text-lg outline-none focus:border-primary" />
+              <Button type="submit" size="lg" disabled={busy || listening || checking || !typed.trim()}>Send</Button>
             </form>}
             </div>
           </section>

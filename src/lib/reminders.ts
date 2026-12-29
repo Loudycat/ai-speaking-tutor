@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { rememberedAccount } from "@/lib/account";
 import { activeCourseId } from "@/lib/courseStore";
-import { courseUnits, getCurrentSaved, GUEST_LESSON_LIMIT, guestLessonsUsed } from "@/lib/progressStore";
+import { isPremium } from "@/lib/plan";
+import { courseUnits, FREE_LESSON_LIMIT, freeLessonsUsed, getCurrentSaved } from "@/lib/progressStore";
 import { activityOf } from "@/lib/reminderRules";
 
 /*
@@ -167,8 +168,8 @@ async function currentSubscription(create: boolean) {
 function activity() {
   const saved = getCurrentSaved();
   const a = activityOf(saved, courseUnits());
-  // A guest who has used the free lessons needs an account for the next one, so remind them about reviews only.
-  const locked = !rememberedAccount() && guestLessonsUsed() >= GUEST_LESSON_LIMIT;
+  // Someone who has used the free lesson needs Premium for the next one, so remind them about reviews only.
+  const locked = !isPremium() && freeLessonsUsed() >= FREE_LESSON_LIMIT;
   return { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, course: activeCourseId(), ...a, next: locked && a.next === "lesson" ? null : a.next };
 }
 

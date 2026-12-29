@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Lesson } from "@/app/api/translate/route";
 import { usePreloadCast } from "@/components/buddy/Cast";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
 import { useActiveCourse, useCourseId } from "@/lib/courseStore";
+import { usePlan } from "@/lib/premium";
 import { addToReview, useSaved } from "@/lib/progressStore";
 import { addEntry, clearHistory, removeEntry, toggleStar, useEntries, type Entry } from "@/lib/translateStore";
 import { isTranslateLang, translateLangs, type TranslateLang } from "@/lib/translateLangs";
@@ -91,6 +93,7 @@ export function TranslateScreen() {
 
 function TranslateScreenFor() {
   const { phrasebook, meta } = useActiveCourse();
+  const { premium, ready } = usePlan();
   const saved = useSaved();
   const entries = useEntries();
   const [view, setView] = useState<View>("translate");
@@ -205,9 +208,22 @@ function TranslateScreenFor() {
     }>
       {view === "translate" && (thread.length === 0 ? (
         <section>
-          <h2 className="mb-6 font-display text-4xl text-balance lg:text-5xl">What do you want to translate?</h2>
-          {composer}
-          {fineprint}
+          {!ready ? <p className="text-ink-muted" aria-live="polite">Loading…</p> : premium ? (
+            <>
+              <h2 className="mb-6 font-display text-4xl text-balance lg:text-5xl">What do you want to translate?</h2>
+              {composer}
+              {fineprint}
+            </>
+          ) : (
+            <>
+              <h2 className="font-display text-4xl text-balance lg:text-5xl">The translator is part of Premium</h2>
+              <p className="mt-3 text-lg text-ink-muted">Ask for any phrase and see how to use it. The phrasebook is free: handy phrases, ready to say.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/paywall" className={buttonClasses("primary", "xl")}>See Premium</Link>
+                <Button variant="secondary" size="xl" onClick={() => go("phrasebook")}>Open the phrasebook</Button>
+              </div>
+            </>
+          )}
         </section>
       ) : (
         <>

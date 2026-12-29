@@ -1,20 +1,44 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useAccount } from "@/lib/account";
+import { onPlanChange, planChanged, savedPlan, savePlan } from "@/lib/plan";
 
-let known: { for: string; premium: boolean } | null = null;
+/** The account asked about since the app opened: once each is enough. */
+let asked: string | null = null;
+/** Accounts the server couldn't answer for. Without a saved answer they count as free until it can. */
+const unanswered = new Set<string>();
 
-/** Whether the signed-in learner is on Premium. Checked once per sign-in and remembered. */
-export function usePremium() {
+/** Whether the learner is on Premium. `ready` is false until we know, so nobody who paid sees a lock flash by. */
+export function usePlan(): { premium: boolean; ready: boolean } {
   const { user, pending } = useAccount();
   const id = user?.id ?? null;
-  const [premium, setPremium] = useState(() => (known && known.for === id ? known.premium : false));
+  const plan = useSyncExternalStore(onPlanChange, savedPlan, () => null);
+  const failed = useSyncExternalStore(onPlanChange, () => !!id && unanswered.has(id), () => false);
   useEffect(() => {
-    if (pending || !id) return;
-    if (known && known.for === id) return;
-    let live = true;
-    fetch("/api/premium").then((r) => r.json()).then((d: { premium?: boolean }) => { known = { for: id, premium: !!d.premium }; if (live) setPremium(!!d.premium); }).catch(() => {});
-    return () => { live = false; };
+    if (pending) return;
+    if (!id) { asked = null; savePlan(null); return; }
+    if (asked === id) return;
+    asked = id;
+    if (savedPlan()?.for !== id) savePlan(null); // someone else's answer
+    const ask = async () => {
+      try {
+        const res = await fetch("/api/premium");
+        if (!res.ok) throw new Error(String(res.status));
+        const d = (await res.json()) as { premium?: boolean };
+        if (asked !== id) return; // signed out meanwhile
+        unanswered.delete(id);
+        savePlan({ for: id, premium: !!d.premium });
+      } catch {
+        if (asked !== id) return;
+        asked = null; // the next screen asks again
+        unanswered.add(id);
+        planChanged(); // the screens waiting for an answer
+      }
+    };
+    void ask();
   }, [id, pending]);
-  return id ? premium : false;
+  const mine = plan && plan.for === id ? plan : null;
+  return { premium: !!mine?.premium, ready: !pending && (!id || !!mine || failed) };
 }
+
+export const usePremium = () => usePlan().premium;

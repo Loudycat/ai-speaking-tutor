@@ -5,6 +5,7 @@ import { getCourse, type CourseId } from "@/lib/course";
 import { activeCourseId, onCourseChange } from "@/lib/courseStore";
 import { openLivePlayer, type LivePlayer } from "@/lib/livePlayer";
 import { wavOf } from "@/lib/pcm";
+import { isPremium } from "@/lib/plan";
 import { spokenText } from "@/lib/textNorm";
 
 /*
@@ -13,8 +14,8 @@ import { spokenText } from "@/lib/textNorm";
  * same on every device and work offline. A line a character has no recording
  * of plays in Maya's voice. Anything not recorded at all (AI replies,
  * translator results, the learner's own name) is spoken live by
- * Gemini in the same voices (/api/speak) or, when it can't, by the browser's
- * own voice.
+ * Gemini in the same voices (/api/speak) for Premium learners. For everyone
+ * else, or when Gemini can't, the browser's own voice says it, which is free.
  *
  * Each course has its own recordings (clips.json for Spanish, clips.<id>.json
  * for the others, in public/audio/<id>/), and speaks in its own language.
@@ -213,7 +214,7 @@ function say({ who, text, slow, locale, clip, askGemini, onEnd, faster = 1 }: Li
   const line = JSON.stringify({ text, lang: locale, who, slow });
   const again = spoken.get(line);
   if (again) { play(again); return; }
-  if (!askGemini || !navigator.onLine || Date.now() < restUntil) { fallBack(); return; }
+  if (!askGemini || !isPremium() || !navigator.onLine || Date.now() < restUntil) { fallBack(); return; }
   // The answer takes a moment. Play silence meanwhile, inside the tap, or an iPhone won't let the line play when it comes.
   a.onended = a.onerror = a.onplaying = a.onpause = null;
   a.src = SILENCE;

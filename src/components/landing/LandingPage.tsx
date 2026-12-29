@@ -312,7 +312,7 @@ function ProductBand() {
 
 /* ---------- 11. FAQ ---------- */
 const faqs: QA[] = [
-  ["Is it really free?", "Yes. Try 2 lessons without an account, then create a free account for the whole course and its checkpoints. No card needed. Premium adds free talk with Maya."],
+  ["Is it really free?", "Your first lesson is, with no account and no card. Premium opens the rest of the course, its checkpoints and stories, the translator and free talk with Maya."],
   ["I’m nervous about speaking. Is that okay?", "That’s who we built it for. Choose “Nervous” and Maya slows down and waits longer for you. Mistakes are expected."],
   ["What level do I need?", "Any. A short level check places you between A1 and C1, and you can change it anytime."],
   ["Can I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get a reminder 7 days before renewal."],

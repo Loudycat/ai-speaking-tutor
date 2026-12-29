@@ -6,6 +6,8 @@
 
 /* The sidebar minimized to its icons (useSidebar.ts). */
 @custom-variant mini (html[data-sidebar="mini"] &);
+/* A screen too short for the sign-up card at full size: laptops and most phones. */
+@custom-variant compact (@media (max-height: 860px));
 
 /*
  * Tailwind ↔ token mapping.

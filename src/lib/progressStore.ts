@@ -16,8 +16,8 @@ import { MAX_NEW_PER_DAY, norm, type CardSource, type Suggestion } from "@/lib/e
 
 const KEY = "talkly-progress-v2";
 
-/** Lessons a guest can finish before we ask them to sign up. */
-export const GUEST_LESSON_LIMIT = 2;
+/** Lessons anyone can finish before the rest of the course needs Premium. */
+export const FREE_LESSON_LIMIT = 1;
 
 /** One phrase in the review schedule. */
 export type Card = Phrase & {
@@ -463,13 +463,13 @@ export function useToday(): string | null {
   return useSyncExternalStore(subscribeClock, todayStr, () => null);
 }
 
-/** Lessons finished in total in a course (the current one unless `units` says), across units (for the guest limit). */
+/** Lessons finished in total in a course (the current one unless `units` says), across units (for the free limit). */
 export function lessonsFinished(s: Saved, units: Unit[] = courseUnits()) {
   return units.reduce((n, u) => n + (s.unitsDone.includes(u.id) ? u.lessons.length : Math.min(u.lessons.length, s.lessonsDone[u.id] ?? 0)), 0);
 }
 
-/** Lessons finished in every course together. The guest limit counts these, so switching course doesn't hand out new free lessons. */
-export function guestLessonsUsed(): number {
+/** Lessons finished in every course together. The free limit counts these, so switching course doesn't hand out new free lessons. */
+export function freeLessonsUsed(): number {
   if (typeof window === "undefined") return 0;
   return COURSES.reduce((n, c) => n + lessonsFinished({ ...initialSaved, ...(c.meta.id === DEFAULT_COURSE ? readMain() : readPart(c.meta.id)) }, c.units), 0);
 }
@@ -486,7 +486,7 @@ export function dueCards(s: Saved, today: string | null): Card[] {
 export function useCourse() {
   const s = useSaved();
   const today = useToday();
-  const guestLessons = useSyncExternalStore(subscribe, guestLessonsUsed, () => 0);
+  const freeLessons = useSyncExternalStore(subscribe, freeLessonsUsed, () => 0);
   // Through the hook, not courseUnits(): while the page hydrates it must match the server (the default course).
   const baseUnits = getCourse(useCourseId()).units;
   const firstOpen = baseUnits.find((u) => !s.unitsDone.includes(u.id))?.id;
@@ -536,5 +536,5 @@ export function useCourse() {
 
   const days: DayDot[] = week.map((day) => ({ letter: letter(day), ok: (s.days[day] ?? 0) > 0, today: day === today }));
 
-  return { units, current, next, today: todayInfo, progress, days, goal: s.goal, onboarded: s.onboarded, lessonsFinished: lessonsFinished(s, baseUnits), guestLessons };
+  return { units, current, next, today: todayInfo, progress, days, goal: s.goal, onboarded: s.onboarded, lessonsFinished: lessonsFinished(s, baseUnits), freeUsed: freeLessons >= FREE_LESSON_LIMIT };
 }

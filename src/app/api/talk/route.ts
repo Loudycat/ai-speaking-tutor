@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   if (b.said !== null && b.said !== undefined && !said) return Response.json({ error: "Empty" }, { status: 400 });
   const facts = (Array.isArray(b.facts) ? b.facts : []).slice(0, 12).flatMap((f) => { const x = str(f, 100); return x ? [x] : []; });
 
-  const gate = await aiGate();
+  const gate = await aiGate("ai", settings().freeTalkOpen);
   if (!gate.ok) return gate.response;
   const topic = str(b.topic, 60);
   const course = getCourse(typeof b.course === "string" ? b.course : null);

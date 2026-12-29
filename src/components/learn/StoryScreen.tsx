@@ -8,6 +8,7 @@ import { cx } from "@/lib/cx";
 import { listenMessage, scoreSpeech, useCanListen, useListen, type Score } from "@/lib/listen";
 import type { PictureWord, Story, Voice } from "@/lib/course";
 import { useActiveCourse, useCourseId } from "@/lib/courseStore";
+import { usePlan } from "@/lib/premium";
 import { useOpenPractice } from "@/lib/practiceClock";
 import { addToReview, useCourse } from "@/lib/progressStore";
 import { saidWord, typedWord } from "@/lib/pictureRecall";
@@ -15,6 +16,7 @@ import { useOnline } from "@/lib/online";
 import { useSpeakingPause } from "@/lib/speakingPause";
 import { speak, speakAs, stopSpeaking } from "@/lib/speak";
 import { recordQuiz, recordReadAloud, resetStories, understood, useStories, type StoryStat } from "@/lib/storyStore";
+import { PremiumWall } from "./gates";
 import { Mic } from "./Mic";
 import { artOf } from "./scenes";
 import { CantSpeakButton, PictureButton, roundButton, spans, SpeakingPaused, Stage, StagePage, StageTitle, Turn } from "./ui";
@@ -352,7 +354,16 @@ function PictureRecall({ words }: { words: PictureWord[] }) {
 
 /** The story library, one unit at a time, with your progress on each story. Starts afresh when the learner switches course: what was open may not exist in the other one. */
 export function StoryScreen() {
-  return <StoryScreenFor key={useCourseId()} />;
+  const id = useCourseId();
+  const { premium, ready } = usePlan();
+  if (premium) return <StoryScreenFor key={id} />;
+  return (
+    <StagePage current="stories" fixed stage={
+      <Stage art="sunny-read"><StageTitle title="Stories" note="Short stories built from the phrases you’ve learned." /></Stage>
+    }>
+      {ready ? <PremiumWall title="Stories are part of Premium" next="/story" /> : <p className="text-center text-ink-muted" aria-live="polite">Loading your stories…</p>}
+    </StagePage>
+  );
 }
 
 function StoryScreenFor() {

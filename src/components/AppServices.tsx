@@ -9,6 +9,7 @@ import { clearDevice, getSaved, onSavedChange, replaceSaved, useCourse, type Sav
 import { COURSES } from "@/lib/course";
 import { CourseReady, onCourseChange, useCourseId } from "@/lib/courseStore";
 import { checkReminder, reportActivity, showDueBadge, turnOffReminders } from "@/lib/reminders";
+import { usePlan } from "@/lib/premium";
 import { unitAudio } from "@/lib/speak";
 
 const OWNER_KEY = "talkly-progress-owner";
@@ -31,6 +32,7 @@ export function AppServices() {
   /** The running learner-data sync and whose it is (outlives effect re-runs for the same account). */
   const learner = useRef<{ uid: string; off: () => void } | null>(null);
   useAutoReview();
+  usePlan(); // keeps the plan known for the voices and listening (plan.ts)
 
   useEffect(() => {
     if (pending) return;

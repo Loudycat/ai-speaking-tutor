@@ -57,6 +57,14 @@ test("sign up a throwaway learner", async () => {
   assert.ok(userId && cookie, "got a user id and a session cookie");
 });
 
+test("a free account gets no paid AI; Premium does", async () => {
+  for (const [path, body] of [["/api/translate", { text: "good morning" }], ["/api/checkpoint", { unitId: 1, history: [], said: null, done: [] }], ["/api/talk", { said: null }]] as const) {
+    assert.equal((await call(path, { body })).status, 402, path);
+  }
+  await pool.query(`insert into "entitlement" ("userId", "plan", "until") values ($1, 'e2e', now() + interval '1 hour')`, [userId]);
+  assert.equal((await json(await call("/api/premium"))).premium, true);
+});
+
 test("checkpoint: opening line, then a turn that completes tasks", async () => {
   const open = await json(await call("/api/checkpoint", { body: { unitId: 1, history: [], said: null, done: [], mode: "guided" } }));
   assert.ok(open.reply?.es, `opening reply: ${JSON.stringify(open)}`);

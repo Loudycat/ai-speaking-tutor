@@ -53,13 +53,10 @@ const sideOn = "bg-[#ffffff] text-[#4a24a6] shadow-[3px_3px_0_var(--color-side-d
 export const sideRow = (on: boolean) => cx("relative flex h-[50px] w-full items-center gap-3 rounded-[16px] pr-3 pl-2 text-left text-lg font-bold transition-colors [@media(max-height:640px)]:h-11", sideFocus, on ? sideOn : "text-[#ffffff] hover:bg-side-deep");
 const itemClass = (on: boolean) => cx(sideRow(on), "mini:justify-center mini:px-0");
 
-/** "More": a small menu with Settings and the other rarely used places. */
-function MoreMenu({ current }: { current: NavKey }) {
+/** Opens and closes a sidebar menu. A click outside or Escape closes it. */
+function useMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const { signedIn } = useAccount();
-  const { mini } = useSidebar();
-  const router = useRouter();
   useEffect(() => {
     if (!open) return;
     const down = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
@@ -68,22 +65,33 @@ function MoreMenu({ current }: { current: NavKey }) {
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
   }, [open]);
-  const row = "flex h-12 items-center gap-3 rounded-sm px-3 font-bold text-ink hover:bg-surface-2";
+  return { open, setOpen, ref };
+}
+
+const menuPanel = "absolute bottom-full left-0 z-30 mb-2 w-max min-w-full whitespace-nowrap rounded-[16px] border-2 border-line bg-surface p-2 shadow-float";
+const menuRow = "flex h-12 items-center gap-3 rounded-sm px-3 font-bold text-ink hover:bg-surface-2";
+
+/** "More": a small menu with Settings and the other rarely used places. */
+function MoreMenu({ current }: { current: NavKey }) {
+  const { open, setOpen, ref } = useMenu();
+  const { signedIn } = useAccount();
+  const { mini } = useSidebar();
+  const router = useRouter();
   return (
     <div ref={ref} className="relative">
       <button type="button" aria-expanded={open} aria-haspopup="menu" title={mini ? "More" : undefined} onClick={() => setOpen(!open)} className={itemClass(open || current === "settings")}>
         <SideIcon name="more" /> <span className="mini:sr-only">More</span>
       </button>
       {open && (
-        <div role="menu" className="absolute bottom-full left-0 z-30 mb-2 w-max min-w-full whitespace-nowrap rounded-[16px] border-2 border-line bg-surface p-2 shadow-float">
-          <Link role="menuitem" href="/friends" className={row}><ClayIcon name="profile" size={32} tone={tones.profile} /> Friends</Link>
-          <Link role="menuitem" href="/sound-clinic" className={row}><ClayIcon name="headphones" size={32} tone={tones.headphones} /> Sound clinic</Link>
-          <Link role="menuitem" href="/settings" className={row}><ClayIcon name="settings" size={32} tone={tones.settings} /> Settings</Link>
-          <Link role="menuitem" href="/install" className={row}><ClayIcon name="install" size={32} tone={tones.install} /> Install the app</Link>
+        <div role="menu" className={menuPanel}>
+          <Link role="menuitem" href="/friends" className={menuRow}><ClayIcon name="profile" size={32} tone={tones.profile} /> Friends</Link>
+          <Link role="menuitem" href="/sound-clinic" className={menuRow}><ClayIcon name="headphones" size={32} tone={tones.headphones} /> Sound clinic</Link>
+          <Link role="menuitem" href="/settings" className={menuRow}><ClayIcon name="settings" size={32} tone={tones.settings} /> Settings</Link>
+          <Link role="menuitem" href="/install" className={menuRow}><ClayIcon name="install" size={32} tone={tones.install} /> Install the app</Link>
           {signedIn ? (
-            <button type="button" role="menuitem" className={cx(row, "w-full")} onClick={async () => { await authClient.signOut(); setOpen(false); router.push("/"); }}><ClayIcon name="logout" size={32} tone={tones.logout} /> Log out</button>
+            <button type="button" role="menuitem" className={cx(menuRow, "w-full")} onClick={async () => { await authClient.signOut(); setOpen(false); router.push("/"); }}><ClayIcon name="logout" size={32} tone={tones.logout} /> Log out</button>
           ) : (
-            <Link role="menuitem" href="/sign-up" className={row}><ClayIcon name="profile" size={32} tone={tones.profile} /> Create an account</Link>
+            <Link role="menuitem" href="/sign-up" className={menuRow}><ClayIcon name="profile" size={32} tone={tones.profile} /> Create an account</Link>
           )}
         </div>
       )}
@@ -133,22 +141,42 @@ function Sidebar({ current }: { current: NavKey }) {
   );
 }
 
-/** Bottom of the sidebar: the learner and their course, opening Profile. Guests also get an invitation to save their progress. */
+/** Bottom of the sidebar: the learner and their course, opening a menu with Profile, Account, Settings and Log out. Guests also get an invitation to save their progress. */
 function LearnerCard({ on }: { on: boolean }) {
   const { name, signedIn, pending } = useAccount();
   const { meta } = useActiveCourse();
   const { mini } = useSidebar();
+  const { open, setOpen, ref } = useMenu();
+  const router = useRouter();
+  const close = () => setOpen(false);
   return (
     <div className={cx("mt-auto grid gap-2.5", pending && !signedIn && "invisible")}>
       {!signedIn && <Link href="/sign-up" className={cx("rounded-[16px] px-2 py-2.5 text-center font-bold text-[#ffffff] underline underline-offset-4 hover:bg-side-deep mini:hidden", sideFocus)}>Create a free account</Link>}
-      <Link href="/profile" aria-current={on ? "page" : undefined} title={mini ? "Profile" : undefined} className={cx("flex min-h-16 items-center gap-3 rounded-[18px] px-3 py-2 transition-colors mini:min-h-13 mini:justify-center mini:p-0", sideFocus, on ? sideOn : "bg-side-deep text-[#ffffff]")}>
-        <span aria-hidden="true" className="grid size-[42px] shrink-0 place-items-center rounded-full bg-[#ece6ff] font-display text-xl leading-none text-[#4a24a6]">{(name || "Guest").charAt(0).toUpperCase()}</span>
-        <span className="min-w-0 flex-1 leading-tight mini:sr-only">
-          <span className="block truncate text-lg leading-tight font-bold">{name || "Guest"}</span>
-          <span className="block truncate text-[15px]">{meta.language}, {meta.level}</span>
-        </span>
-        <Icon name="chevron" size={20} strokeWidth={2.5} className="shrink-0 mini:hidden" />
-      </Link>
+      <div ref={ref} className="relative">
+        <button type="button" aria-expanded={open} aria-haspopup="menu" title={mini ? "Your account" : undefined} onClick={() => setOpen(!open)} className={cx("flex min-h-16 w-full text-left items-center gap-3 rounded-[18px] px-3 py-2 transition-colors mini:min-h-13 mini:justify-center mini:p-0", sideFocus, on ? sideOn : "bg-side-deep text-[#ffffff]")}>
+          <span aria-hidden="true" className="grid size-[42px] shrink-0 place-items-center rounded-full bg-[#ece6ff] font-display text-xl leading-none text-[#4a24a6]">{(name || "Guest").charAt(0).toUpperCase()}</span>
+          <span className="min-w-0 flex-1 leading-tight mini:sr-only">
+            <span className="block truncate text-lg leading-tight font-bold">{name || "Guest"}</span>
+            <span className="block truncate text-[15px]">{meta.language}, {meta.level}</span>
+          </span>
+        </button>
+        {open && (
+          <div role="menu" className={menuPanel}>
+            <Link role="menuitem" href="/profile" onClick={close} className={menuRow}><ClayIcon name="profile" size={32} tone={tones.profile} /> Profile</Link>
+            {signedIn && <Link role="menuitem" href="/settings/account" onClick={close} className={menuRow}><ClayIcon name="more" size={32} tone={tones.more} /> Account</Link>}
+            <Link role="menuitem" href="/settings" onClick={close} className={menuRow}><ClayIcon name="settings" size={32} tone={tones.settings} /> Settings</Link>
+            <span aria-hidden="true" className="mx-2 my-1 block h-0.5 bg-line" />
+            {signedIn ? (
+              <button type="button" role="menuitem" className={cx(menuRow, "w-full")} onClick={async () => { await authClient.signOut(); close(); router.push("/"); }}><ClayIcon name="logout" size={32} tone={tones.logout} /> Log out</button>
+            ) : (
+              <>
+                <Link role="menuitem" href="/sign-in" onClick={close} className={menuRow}><ClayIcon name="profile" size={32} tone={tones.profile} /> Sign in</Link>
+                <Link role="menuitem" href="/sign-up" onClick={close} className={menuRow}><ClayIcon name="profile" size={32} tone={tones.target} /> Create an account</Link>
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

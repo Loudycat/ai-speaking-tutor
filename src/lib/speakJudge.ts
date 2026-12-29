@@ -1,15 +1,16 @@
 import { activeCourseId } from "@/lib/courseStore";
+import { isPremium } from "@/lib/plan";
 import { fallbackVerdict, instantVerdict, type SpeakTask, type SpeakVerdict } from "@/lib/engine/speakCheck";
 
 /**
  * Judge a spoken (or typed) answer: clear cases on the device, the rest by the
- * AI judge (/api/speak-check). Offline, slow or failing: the old rules decide
+ * AI judge (/api/speak-check) for Premium learners. Free, offline, slow or failing: the old rules decide
  * on the device, so the learner can always carry on.
  */
 export async function judgeSpeech(task: SpeakTask): Promise<SpeakVerdict> {
   const instant = instantVerdict(task);
   if (instant) return instant;
-  if (typeof navigator !== "undefined" && !navigator.onLine) return fallbackVerdict(task);
+  if (!isPremium() || (typeof navigator !== "undefined" && !navigator.onLine)) return fallbackVerdict(task);
   try {
     const res = await fetch("/api/speak-check", {
       method: "POST",

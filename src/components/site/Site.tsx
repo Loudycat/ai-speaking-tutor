@@ -204,11 +204,11 @@ export function Plans() {
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         <Plan name="Free" price="$0" per="forever" cta="Start free" variant="secondary"
-          items={["Try 2 lessons, no account needed", "The whole course with a free account", "What we heard + a better way"]} />
+          items={["Your first lesson, no account needed", "Reviews and the phrasebook", "A short role-play"]} />
         <Plan name="Yearly" price={`$${yearly.pricePerMonth?.toFixed(2)}`} per="a month" note={yearly.billedAs} badge={`Save ${yearly.savingsPercent}%`} cta="Choose yearly" featured
-          items={["Free talk with Maya", "Much more AI practice each day", "6 role-plays with goals to reach", "A recap after every free talk", "Full history and progress", yearly.cancelNote]} />
+          items={["The whole course, checkpoints and stories", "Free talk with Maya", "6 role-plays with goals to reach", "A recap after every free talk", "The translator", yearly.cancelNote]} />
         <Plan name="Monthly" price={`$${monthly.price}`} per="a month" note={monthly.billedAs} cta="Choose monthly" variant="secondary"
-          items={["Free talk with Maya", "Much more AI practice each day", "6 role-plays with goals to reach", "A recap after every free talk", "Full history and progress", monthly.cancelNote]} />
+          items={["The whole course, checkpoints and stories", "Free talk with Maya", "6 role-plays with goals to reach", "A recap after every free talk", "The translator", monthly.cancelNote]} />
       </div>
     </section>
   );
@@ -261,7 +261,7 @@ export function Faq({ id, title = "Frequently asked questions", items }: { id?: 
 }
 
 /* ---------- call to action (pink band) ---------- */
-export function Cta({ title = "Start speaking today", text = "Try 2 lessons free, no account needed. It takes two minutes to set up." }: { title?: string; text?: string }) {
+export function Cta({ title = "Start speaking today", text = "Your first lesson is free, no account needed. It takes two minutes to set up." }: { title?: string; text?: string }) {
   return (
     <section className={wrap}>
       <div className={cx(band, "bg-[var(--tint-pink)] text-center")}>
