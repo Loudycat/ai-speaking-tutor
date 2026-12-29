@@ -6,7 +6,7 @@ import type { NextConfig } from "next";
  */
 const appScreens = [
   "achievements", "admin", "api", "checkpoint", "conversation", "course", "free-talk", "friends", "gallery", "guide", "home", "install",
-  "kana", "lesson", "level-test", "onboarding", "open-in-browser", "paywall", "profile", "progress", "report", "review", "settings",
+  "kana", "lesson", "level-test", "onboarding", "open-in-browser", "paywall", "practice", "profile", "progress", "report", "review", "settings",
   "sign-in", "sign-up", "sound-clinic", "story", "translate", "welcome",
 ];
 

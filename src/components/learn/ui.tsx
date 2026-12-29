@@ -25,6 +25,7 @@ const sideItems: { key?: NavKey; href: string; clay: keyof typeof tones; label: 
   { key: "learn", href: "/course", clay: "target", label: "Learn" },
   { key: "talk", href: "/free-talk", clay: "mic", label: "Free talk" },
   { key: "stories", href: "/story", clay: "stories", label: "Stories" },
+  { key: "sounds", href: "/sound-clinic", clay: "headphones", label: "Sound clinic" },
   { key: "review", href: "/review", clay: "book", label: "Review" },
   { key: "translate", href: "/translate", clay: "chat", label: "Translate" },
   { key: "progress", href: "/progress", clay: "chart", label: "Progress" },
@@ -47,7 +48,7 @@ function SideIcon({ name, on }: { name: keyof typeof tones; on: boolean }) {
   return <span className={cx("grid size-10 shrink-0 place-items-center rounded-full", on && "bg-[#ffffff]")}><ClayIcon name={name} size={30} tone={tones[name]} /></span>;
 }
 
-const itemClass = (on: boolean) => cx("flex h-14 w-full items-center gap-3 rounded-md border-2 px-3 text-left text-[16px] font-bold uppercase tracking-[0.06em] transition-colors", on ? "border-nav-on bg-nav-on text-on-nav-on" : "border-transparent text-ink-muted hover:bg-surface-2");
+const itemClass = (on: boolean) => cx("flex h-14 w-full items-center gap-3 whitespace-nowrap rounded-md short:h-12 border-2 px-3 text-left text-[16px] font-bold uppercase tracking-[0.06em] transition-colors", on ? "border-nav-on bg-nav-on text-on-nav-on" : "border-transparent text-ink-muted hover:bg-surface-2");
 
 /** "More": a small menu with Settings and the other rarely used places. */
 function MoreMenu({ current }: { current: NavKey }) {
@@ -72,7 +73,6 @@ function MoreMenu({ current }: { current: NavKey }) {
       {open && (
         <div role="menu" className="absolute bottom-full left-0 z-30 mb-2 w-max min-w-full whitespace-nowrap rounded-md border border-line bg-surface p-2 shadow-float">
           <Link role="menuitem" href="/friends" className={row}><ClayIcon name="profile" size={32} tone={tones.profile} /> Friends</Link>
-          <Link role="menuitem" href="/sound-clinic" className={row}><ClayIcon name="headphones" size={32} tone={tones.headphones} /> Sound clinic</Link>
           <Link role="menuitem" href="/settings" className={row}><ClayIcon name="settings" size={32} tone={tones.settings} /> Settings</Link>
           <Link role="menuitem" href="/install" className={row}><ClayIcon name="install" size={32} tone={tones.install} /> Install the app</Link>
           {signedIn ? (
@@ -89,11 +89,11 @@ function MoreMenu({ current }: { current: NavKey }) {
 /** Desktop left sidebar: wordmark, the main places, Profile and More, and a small invitation to talk. */
 function Sidebar({ current }: { current: NavKey }) {
   return (
-    <aside aria-label="Main" className="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line px-4 py-6 lg:flex" style={{ width: 240 }}>
-      <Link href="/course" className="mb-6 flex items-center whitespace-nowrap px-2">
+    <aside aria-label="Main" className="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line px-4 py-6 lg:flex short:py-4" style={{ width: 240 }}>
+      <Link href="/course" className="mb-6 flex items-center whitespace-nowrap px-2 short:mb-3">
         <span className="font-display text-2xl text-accent-ink">Loudycat</span>
       </Link>
-      <nav className={cx("grid gap-1.5", sidebar.className)}>
+      <nav className={cx("grid gap-1.5 short:gap-1", sidebar.className)}>
         {sideItems.map((it) => (
           <Link key={it.label} href={it.href} aria-current={it.key === current ? "page" : undefined} className={itemClass(it.key === current)}>
             <SideIcon name={it.clay} on={it.key === current} /> {it.label}
@@ -111,7 +111,7 @@ function AccountCard() {
   const { signedIn, pending } = useAccount();
   if (pending || signedIn) return null;
   return (
-    <Link href="/sign-up" className="mt-auto flex items-center gap-3 rounded-md border border-line bg-surface p-3 transition-colors hover:bg-surface-2">
+    <Link href="/sign-up" className="mt-auto flex items-center gap-3 rounded-md [@media(max-height:639px)]:hidden border border-line bg-surface p-3 transition-colors hover:bg-surface-2">
       <Cast kind="sunny" mood="talk" className="w-12 shrink-0" />
       <span className="text-[14px]"><span className="block">Learning as a guest</span><span className="text-accent-ink">Create a free account</span></span>
     </Link>

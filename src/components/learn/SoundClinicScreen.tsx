@@ -62,7 +62,7 @@ function Clinic({ sound, round: kind }: { sound?: string | null; round?: string 
   const best = st.passed[today.id], over = isPassed(today, st); // over: every sound is done, so an old one comes back
   const minutes = minutesFor(roundFor(today, st, () => 0.5));
   return (
-    <StagePage current="settings" fixed fill stage={<Stage art="pip-listen"><StageTitle title="Sound clinic" note="One sound at a time. Hear it, say it, and compare your voice with Pip’s." /></Stage>}>
+    <StagePage current="sounds" fixed fill stage={<Stage art="pip-listen"><StageTitle title="Sound clinic" note="One sound at a time. Hear it, say it, and compare your voice with Pip’s." /></Stage>}>
       {tried && (
         <div role="tablist" aria-label="Sound clinic" className="mb-5 flex flex-wrap gap-2 lg:mb-4">
           {([["sounds", "Sounds"], ["progress", "How you’re doing"]] as const).map(([v, l]) => <button key={v} role="tab" aria-selected={tab === v} type="button" onClick={() => setTab(v)} className={buttonClasses(tab === v ? "primary" : "secondary", "md")}>{l}</button>)}
@@ -79,7 +79,7 @@ function Clinic({ sound, round: kind }: { sound?: string | null; round?: string 
                 <p className="mt-1 text-pretty">{today.check === "phrase" ? today.short : <>As in <b>{wordFor(today).es}</b></>}. About {minutes} minutes.{best !== undefined && !over && ` Your best so far: ${best}%.`}</p>
                 <Button size="xl" onClick={() => openAt(`sound=${today.id}`)} className="mt-4 min-w-40">Start</Button>
               </div>
-              <Sign drill={today} className={cx("shrink-0 max-sm:text-[4.5rem]", today.sign.length > 3 && "max-sm:hidden")} />
+              <Sign drill={today} className={cx("shrink-0 max-sm:text-[4.5rem]", today.sign.length > 3 && "max-sm:hidden lg:max-xl:hidden")} />
             </div>
           </section>
           <section aria-labelledby="others" className="mt-6 pb-4 lg:mt-5">
