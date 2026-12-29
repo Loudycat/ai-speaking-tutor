@@ -18,8 +18,8 @@ export const asks: Record<number, Ask[]> = {
   accept: ["hello", "hi", "hey", "good morning", "hello _", "hi _", "good morning _", "hello good morning", "hi good morning", "hi how are you", "hello how are you", "good morning how are you", "morning", "good morning maya"],
   hint: "Good morning!",
   tip: "Greet Maya: “Hello”, “Hi” or “Good morning”.",
-  reply: "Hi! Welcome to Talkly.",
-  replyEn: "Maya says hello and welcomes you",
+  reply: "Hi! It’s good to see you.",
+  replyEn: "Maya says hello and is glad to see you",
 },
     {
   q: "Hi, I'm Maya. What's your name?",

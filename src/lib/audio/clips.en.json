@@ -2525,6 +2525,10 @@
    "a415bf82add0",
    "983320662700"
   ],
+  "hi it’s good to see you": [
+   null,
+   "46173240acfc"
+  ],
   "hi jack are you ok?": [
    "550bcfa81b95",
    "44592428e375"
@@ -2580,10 +2584,6 @@
   "hi tom who's that?": [
    "3481fd66dc72",
    "9ad76948474e"
-  ],
-  "hi welcome to talkly": [
-   null,
-   "aff031b16d45"
   ],
   "hi welcome what's the name on the reservation?": [
    "b7eb31717246",
@@ -19951,7 +19951,7 @@
    "231be802ec15",
    "b71a6bc3b62c",
    "f7fd97267f76",
-   "aff031b16d45",
+   "46173240acfc",
    "ffb013dd97d9",
    "12fc7ab8b211",
    "1cfd238d1c75",

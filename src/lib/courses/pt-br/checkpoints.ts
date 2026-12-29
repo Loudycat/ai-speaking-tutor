@@ -418,7 +418,7 @@ const unit8Def: CheckpointDef = {
     },
     { waiter: "Obrigada! Vou anotar.", en: "Thanks! I'll write it down.", you: "Qual é o seu e-mail?", keys: ["email", "mail"], completes: "email" },
   ],
-  closing: { waiter: "Meu e-mail é maya@talkly.com. Até amanhã!", en: "My email is maya@talkly.com. See you tomorrow!" },
+  closing: { waiter: "Meu e-mail é maya@exemplo.com. Até amanhã!", en: "My email is maya@exemplo.com. See you tomorrow!" },
   words: ["professora", "escola", "e-mail"],
   tint: "var(--tint-peach)",
 };

@@ -72,11 +72,10 @@ const isWord = (text) => !/\s/.test(text);
 // The other courses were checked and don't need it (Japanese is sent in kana).
 const native = (how) => `${meta.language}, spoken by a native speaker from ${meta.variety}: ${how}`;
 const NATIVE_WORD_STYLE = ["it", "de", "fr"].includes(courseId) ? { normal: native(WORD_STYLE.normal), slow: native(WORD_STYLE.slow) } : WORD_STYLE;
-const clinicWords = new Set(drills.flatMap((d) => d.items.flat().map((w) => clipKey(w.es))));
 // Phrases the voice acts out (a sigh on "I am tired") are read plainly too.
 const ACTED_OUT = new Set(["Estoy cansado", "Estoy cansada"]);
 const PHRASE_STYLE = { normal: "neutral and even, only the words given, no sighing, laughing or other sounds, at a natural pace", slow: "neutral and even, only the words given, no sighing, laughing or other sounds, slow and very clear" };
-const styleOf = (who, text) => (isWord(text) ? (clinicWords.has(clipKey(text)) ? NATIVE_WORD_STYLE : WORD_STYLE) : ACTED_OUT.has(text) ? PHRASE_STYLE : CAST[who].style);
+const styleOf = (who, text) => (isWord(text) ? NATIVE_WORD_STYLE : ACTED_OUT.has(text) ? PHRASE_STYLE : CAST[who].style);
 // Changing the model, or a voice or style, gives the clips that use it new file names, so those are recorded again.
 const voiceId = (who, style) => `${MODEL}/${CAST[who].voice}/${createHash("sha1").update(JSON.stringify(style)).digest("hex").slice(0, 6)}`;
 
