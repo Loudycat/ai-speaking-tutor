@@ -1,6 +1,6 @@
-# Voquilo
+# Loudycat
 
-Voquilo, an AI speaking tutor. **V1** teaches Spanish to English speakers,
+Loudycat, an AI speaking tutor. **V1** teaches Spanish to English speakers,
 level A1: three units of 4–5 lessons, each unit ending in a spoken
 checkpoint. Mobile-first, responsive on desktop, installable as a PWA.
 
@@ -78,9 +78,9 @@ screen, kept out of results in `next.config.ts`. A new page must go in one of th
 two, or `tests/site.test.ts` fails. Set `NEXT_PUBLIC_APP_URL` to the live address
 (on Vercel it defaults to the project's own domain).
 
-## The app: Voquilo
+## The app: Loudycat
 
-The app is called **Voquilo**. The design system is
+The app is called **Loudycat**. The design system is
 **ENQOR**: Instrument Sans (400 and 500 only), a warm off-white page, one blue
 for actions, 1px borders instead of shadows, pill buttons with a glassy top
 edge, and a halftone dot texture. Mascots (Maya, Pip, Sunny, Momo) and the icon

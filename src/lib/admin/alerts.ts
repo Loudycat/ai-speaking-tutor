@@ -56,9 +56,9 @@ async function notify(alerts: Firing[]) {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.ALERT_FROM || "Voquilo alerts <onboarding@resend.dev>",
+      from: process.env.ALERT_FROM || "Loudycat alerts <onboarding@resend.dev>",
       to,
-      subject: `${worst} Voquilo: ${alerts.length === 1 ? alerts[0].title : `${alerts.length} new alerts`}`,
+      subject: `${worst} Loudycat: ${alerts.length === 1 ? alerts[0].title : `${alerts.length} new alerts`}`,
       text: [...alerts.map((a) => `${a.level.toUpperCase()}: ${a.title}\n${a.detail}`), base ? `Open the console: ${base}/admin/alerts` : ""].filter(Boolean).join("\n\n"),
     }),
   }).catch(() => null);

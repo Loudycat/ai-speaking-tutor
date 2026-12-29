@@ -17,14 +17,14 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     items: [
       ["Do I need an account?", "No. Try 2 lessons without one. Then create a free account to keep going through the whole course and its checkpoints. No card needed."],
       ["Where is my progress saved?", "In your account once you sign up. As a guest, your progress stays on your device only."],
-      ["Can I use Voquilo like an app?", <>Yes. You can install it on your phone or computer from your browser. <Link href="/install">See how to install it</Link>.</>],
+      ["Can I use Loudycat like an app?", <>Yes. You can install it on your phone or computer from your browser. <Link href="/install">See how to install it</Link>.</>],
     ],
   },
   {
     id: "speaking",
     title: "Speaking and your microphone",
     items: [
-      ["Voquilo can’t hear me. What do I do?", "Check that your browser is allowed to use the microphone: look for the microphone or lock icon next to the address bar. Then try again somewhere quiet."],
+      ["Loudycat can’t hear me. What do I do?", "Check that your browser is allowed to use the microphone: look for the microphone or lock icon next to the address bar. Then try again somewhere quiet."],
       ["What if I can’t talk out loud right now?", "Switch to typing. You still get what we heard and a better way to say it."],
       ["I’m nervous about speaking. Is that okay?", "That’s who we built it for. Choose “Nervous” and Maya slows down and waits longer for you. Mistakes are expected."],
     ],
@@ -42,7 +42,7 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     id: "privacy",
     title: "Your account and privacy",
     items: [
-      ["Do you keep my recordings?", <>No. Your voice is sent to AI services to check what you said, and Voquilo doesn’t store it. The <Link href="/privacy">privacy policy</Link> has the details.</>],
+      ["Do you keep my recordings?", <>No. Your voice is sent to AI services to check what you said, and Loudycat doesn’t store it. The <Link href="/privacy">privacy policy</Link> has the details.</>],
       ["How do I download or delete my data?", <>Anytime in <Link href="/settings/account">Settings</Link>: you can download everything we have about you, or delete your account.</>],
       ["Maya remembers things I said. Can I remove them?", "Yes. Go to Settings, then What Maya remembers, and delete any fact."],
     ],

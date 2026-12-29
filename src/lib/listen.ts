@@ -115,7 +115,7 @@ export const listenMessage: Record<Reason, string> = {
   blocked: "The microphone is blocked. Allow it in your browser’s site settings, then try again.",
   silence: "I didn’t hear anything. Tap the mic and speak a little louder.",
   network: typeof navigator !== "undefined" && "brave" in navigator
-    ? "Brave blocks the speech service this app uses. Open Voquilo in Chrome or Edge to practise speaking."
+    ? "Brave blocks the speech service this app uses. Open Loudycat in Chrome or Edge to practise speaking."
     : "Checking your speech needs an internet connection. Check it and try again.",
   retry: "Let’s try that once more. Tap the mic and say it again.",
   unavailable: "Speech checking isn’t available right now. Try again in a minute, or skip this one.",

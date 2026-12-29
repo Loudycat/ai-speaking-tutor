@@ -48,7 +48,7 @@ export function InstallScreen() {
             <p className="mt-4 max-w-[34rem] text-ink-muted sm:text-lg md:text-xl">{i.intro}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               {install.state === "ready" ? (
-                <button type="button" onClick={() => { void install.install(); }} className={buttonClasses("primary", "xl")}>Install Voquilo</button>
+                <button type="button" onClick={() => { void install.install(); }} className={buttonClasses("primary", "xl")}>Install Loudycat</button>
               ) : (
                 <Link href="/course" className={buttonClasses("primary", "xl")}>
                   {install.state === "installed" ? "Back to my course" : i.done}

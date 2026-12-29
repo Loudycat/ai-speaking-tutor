@@ -205,7 +205,7 @@ const placeholderStats: [string, string][] = [
 ];
 function Stats() {
   return (
-    <section aria-label="Voquilo in numbers" className={wrap}>
+    <section aria-label="Loudycat in numbers" className={wrap}>
       <ul className="grid gap-4 rounded-[32px] bg-[var(--tint-lilac)] p-6 sm:grid-cols-2 md:p-10 lg:grid-cols-4">
         {placeholderStats.map(([n, label]) => (
           <li key={label} className="rounded-[22px] bg-surface p-6 text-center">

@@ -14,7 +14,7 @@ export default function Page() {
         <h2>The short version</h2>
         <ul>
           <li>We keep what you need to learn: your account, your progress and your practice.</li>
-          <li>To check your speaking and to talk with you, your voice and words are sent to AI services. They are not stored by Voquilo.</li>
+          <li>To check your speaking and to talk with you, your voice and words are sent to AI services. They are not stored by Loudycat.</li>
           <li>We don’t sell your data or show ads.</li>
           <li>You can download everything we have about you, or delete your account, at any time in <Link href="/settings/account" className="underline">Settings</Link>.</li>
         </ul>
@@ -45,7 +45,7 @@ export default function Page() {
           )}
           <li>What you said is then checked by an AI model from Anthropic (Claude) or Google (Gemini), which also powers conversations and translations.</li>
           <li>If sound-by-sound scoring is turned on, the recording of that one word is sent to Microsoft Azure Speech.</li>
-          <li>Voquilo does not keep your recordings. These providers process them to answer the request, under their own terms for business customers.</li>
+          <li>Loudycat does not keep your recordings. These providers process them to answer the request, under their own terms for business customers.</li>
           <li>For each AI request we log the feature, the model, its length and cost, and whether it worked, but not what you said.</li>
         </ul>
       </section>
@@ -77,12 +77,12 @@ export default function Page() {
 
       <section>
         <h2>Children</h2>
-        <p>Voquilo is not meant for children under 13 (or the minimum age where you live) without a parent’s permission.</p>
+        <p>Loudycat is not meant for children under 13 (or the minimum age where you live) without a parent’s permission.</p>
       </section>
 
       <section>
         <h2>Contact</h2>
-        <p>Questions or requests: contact the Voquilo team. (Contact address to be added.)</p>
+        <p>Questions or requests: contact the Loudycat team. (Contact address to be added.)</p>
       </section>
     </LegalPage>
   );

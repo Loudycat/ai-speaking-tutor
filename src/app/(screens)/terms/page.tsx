@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <LegalPage title="Terms of use" updated="17 December 2026">
       <section>
-        <h2>Using Voquilo</h2>
-        <p>Voquilo helps you learn to speak Spanish. You can use it as a guest or with a free account. Keep your sign-in details to yourself, and use the app for learning, not to misuse or overload it.</p>
+        <h2>Using Loudycat</h2>
+        <p>Loudycat helps you learn to speak Spanish. You can use it as a guest or with a free account. Keep your sign-in details to yourself, and use the app for learning, not to misuse or overload it.</p>
       </section>
 
       <section>
@@ -37,7 +37,7 @@ export default function Page() {
 
       <section>
         <h2>Changes and liability</h2>
-        <p>We are improving Voquilo all the time and may change features. We provide it as it is, and to the extent the law allows, we are not liable for indirect losses from using it. (Governing law and company details to be added.)</p>
+        <p>We are improving Loudycat all the time and may change features. We provide it as it is, and to the extent the law allows, we are not liable for indirect losses from using it. (Governing law and company details to be added.)</p>
       </section>
 
       {/* The licenses of our speech server's voices ask for this (speech-server/README.md lists every voice). */}

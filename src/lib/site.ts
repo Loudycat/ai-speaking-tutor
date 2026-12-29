@@ -6,10 +6,10 @@ import { COURSES } from "@/lib/course";
  */
 
 /**
- * The name in page titles, search results and the installed app. Not decided yet: this is a working name, so the
- * share pictures leave it out. The app's own pages still have it written in their text (search for it to rename them).
+ * The name in page titles, search results and the installed app. Chosen "for now", so the share
+ * pictures and recordings leave it out. The app’s own pages have it written in their text (search for it to rename them).
  */
-export const APP_NAME = "Voquilo";
+export const APP_NAME = "Loudycat";
 
 const address = process.env.NEXT_PUBLIC_APP_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.BETTER_AUTH_URL || "http://localhost:3000";
 /**

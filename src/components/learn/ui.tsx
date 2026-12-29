@@ -91,7 +91,7 @@ function Sidebar({ current }: { current: NavKey }) {
   return (
     <aside aria-label="Main" className="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line px-4 py-6 lg:flex" style={{ width: 240 }}>
       <Link href="/course" className="mb-6 flex items-center whitespace-nowrap px-2">
-        <span className="font-display text-2xl text-accent-ink">Voquilo</span>
+        <span className="font-display text-2xl text-accent-ink">Loudycat</span>
       </Link>
       <nav className={cx("grid gap-1.5", sidebar.className)}>
         {sideItems.map((it) => (
@@ -126,7 +126,7 @@ function PhoneTop() {
     <header className={cx(pageClass, "flex items-center justify-between gap-2 pt-[calc(var(--safe-top)+0.75rem)]")}>
       <Link href="/course" className="flex items-center gap-1 whitespace-nowrap">
         <Cast kind="maya" mood="talk" className="w-10" />
-        <span className="hidden font-display text-2xl text-accent-ink min-[430px]:inline">Voquilo</span>
+        <span className="hidden font-display text-2xl text-accent-ink min-[430px]:inline">Loudycat</span>
       </Link>
       <div className="flex min-w-0 items-center gap-2">
         {today.showStreak && <p className={pill} aria-label={`${today.streak} day streak`}><ClayIcon name="flame" size={30} className={today.practisedToday ? "animate-flicker" : undefined} /><span style={{ color: "#c2410c" }}>{today.streak}</span></p>}

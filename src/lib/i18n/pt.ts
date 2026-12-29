@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 // Brazilian Portuguese
 export const pt: Dictionary = {
   app: {
-    name: "Voquilo",
+    name: "Loudycat",
     tagline: "Playground de interface: apenas dados fictícios",
   },
   index: {
