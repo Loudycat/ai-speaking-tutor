@@ -168,7 +168,7 @@ async function Learner({ params, searchParams }: Props) {
               <tbody>
                 {l.talk.slice(0, 10).map((s, i) => (
                   <tr key={i} className="border-b border-line last:border-0">
-                    <td className={td}>{date(s.at)}</td><td className="px-3 py-2">{s.title}</td><td className={td}>{s.turns}</td><td className={td}>{s.minutes}</td>
+                    <td className={td}>{date(s.at)}</td><td className="min-w-44 px-3 py-2">{s.title}</td><td className={td}>{s.turns}</td><td className={td}>{s.minutes}</td>
                     <td className={td}>{s.goalsTotal ? `${s.goalsMet}/${s.goalsTotal}` : "—"}</td><td className={td}>{s.fixes?.length ?? 0}</td>
                   </tr>
                 ))}
