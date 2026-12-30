@@ -49,7 +49,7 @@ export function TryPhrases({ phrases, locale, lang }: { phrases: SpokenPhrase[];
     setResult(null);
     const r = await listen();
     if (!r.ok) { setResult({ good: false, text: listenMessage[r.reason] }); return; }
-    const good = scoreSpeech(phrases[i].es, r.alternatives).score >= 80;
+    const good = scoreSpeech(phrases[i].es, r.alternatives, locale).score >= 80;
     setResult({ good, text: good ? "That came through." : `I heard “${r.alternatives[0]}”. Listen once more, then try again.` });
   };
 

@@ -48,7 +48,7 @@ export function SayIt({ ex, onDone, onSkip, onPaused }: { ex: Extract<Ex, { t: "
     setProblem(null);
     const r = await listen();
     if (!r.ok) { setProblem(listenMessage[r.reason]); return; }
-    const score = scoreSpeech(ex.es, r.alternatives);
+    const score = scoreSpeech(ex.es, r.alternatives, meta.id);
     setJudging(true);
     const verdict = await judgeSpeech({ mode: "repeat", target: ex.es, heard: score.heard });
     setJudging(false);

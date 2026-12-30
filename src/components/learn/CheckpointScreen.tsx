@@ -249,7 +249,7 @@ function Play(p: {
 
   const check = (alternatives: string[], wrote = false) => {
     if (p.ai) { setProblem(null); setTyped(""); p.onAnswer(alternatives[0]); return; } // the grader decides, not a keyword list
-    if (heardAny(alternatives, cur.keys)) {
+    if (heardAny(alternatives, cur.keys, meta.id)) {
       sfx.right();
       setProblem(null); setMisses(0); setTyped("");
       p.onAnswer(alternatives[0]);

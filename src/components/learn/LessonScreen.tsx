@@ -406,7 +406,7 @@ function Repeat({ c, onProgress, onNext, onDone }: { c: LessonContent; onProgres
     setProblem(null);
     const r = await listen();
     if (!r.ok) { setProblem(listenMessage[r.reason]); return; }
-    const s = scoreSpeech(phrase, r.alternatives);
+    const s = scoreSpeech(phrase, r.alternatives, lang);
     setJudging(true);
     const v = await judgeSpeech({ mode: "repeat", target: phrase, heard: s.heard });
     setJudging(false);

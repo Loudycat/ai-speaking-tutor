@@ -251,8 +251,8 @@ function Say({ step, opening, voice, top, canSpeak, onSaid, onNext }: { step: Ex
       setProblem(listenMessage[r.reason]);
       return;
     }
-    const line = phrase ? scoreSpeech(word.es, r.alternatives) : undefined;
-    const k = line ? (line.score >= 70 ? "right" : "miss") : judgeWord(r.alternatives, step, heardAs);
+    const line = phrase ? scoreSpeech(word.es, r.alternatives, locale) : undefined;
+    const k = line ? (line.score >= 70 ? "right" : "miss") : judgeWord(r.alternatives, step, heardAs, locale);
     setOut({ k, heard: r.alternatives[0] ?? "", line });
     onSaid(k === "unsure" ? k : k === "right");
     if (k === "right" || k === "unsure") sfx.right(); else sfx.miss();

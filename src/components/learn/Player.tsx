@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
 import type { Voice, Word } from "@/lib/course";
-import { useActiveCourse } from "@/lib/courseStore";
+import { activeCourseId, useActiveCourse } from "@/lib/courseStore";
 import { listenMessage, scoreSpeech, useListen, type Score } from "@/lib/listen";
 import { sfx } from "@/lib/sfx";
 import { speakAs, stopSpeaking } from "@/lib/speak";
@@ -49,7 +49,7 @@ export function useSayLine(voice: VoiceControl, { onSaid, onGood }: { onSaid: (s
     setProblem(null);
     const r = await listen();
     if (!r.ok) { setProblem(listenMessage[r.reason]); return; }
-    const s = scoreSpeech(line, r.alternatives);
+    const s = scoreSpeech(line, r.alternatives, activeCourseId());
     setResult(s);
     onSaid(s);
     if (s.score >= GOOD) { sfx.right(); voice.soon(1300, onGood); } else sfx.miss();

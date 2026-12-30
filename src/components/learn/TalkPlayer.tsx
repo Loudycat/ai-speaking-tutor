@@ -82,7 +82,7 @@ export function TalkPlayer({ talk, onExit, onClosed }: { talk: Talk; onExit: () 
     setWaiting(true);
     setTrouble(null);
     setLive(null);
-    const line = script && scriptedReply(script, before.filter((l) => l.who === "you").length, said === null ? null : [said, ...guesses]);
+    const line = script && scriptedReply(script, before.filter((l) => l.who === "you").length, said === null ? null : [said, ...guesses], meta.id);
     if (script && !line) {
       // It didn't fit: the question stays, with an idea for the answer.
       setWaiting(false);
