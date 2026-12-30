@@ -1,6 +1,6 @@
 /* Matching what was heard against what was expected. Plain functions, usable on the server and in the browser. */
 import { openUp, spellOut } from "@/lib/numberWords";
-import { compactJa, hasKana, norm } from "@/lib/textNorm";
+import { compactJa, findJa, hasKana, norm, SYLLABLE_START } from "@/lib/textNorm";
 
 export type WordMark = { word: string; heard: boolean };
 export type Score = { score: number; heard: string; words: WordMark[] };
@@ -20,9 +20,9 @@ function compare(target: string, raw: string, lang?: string): Score {
     const t = shown.map(norm);
     const run = compactJa(norm(heard)), marks: WordMark[] = shown.map((w) => ({ word: w, heard: false }));
     let at = 0;
-    t.forEach((w, i) => { const k = compactJa(w), found = k ? run.indexOf(k, at) : -1; if (found >= 0) { marks[i].heard = true; at = found + k.length; } });
-    const n = marks.filter((x) => x.heard).length;
-    return { score: t.length ? Math.round((n / t.length) * 100) : 0, heard: raw, words: marks };
+    t.forEach((w, i) => { const found = findJa(run, w, at); if (found) { marks[i].heard = true; at = found[1]; } });
+    const counted = marks.filter((_, i) => t[i]), n = counted.filter((x) => x.heard).length;
+    return { score: counted.length ? Math.round((n / counted.length) * 100) : 0, heard: raw, words: marks };
   }
   const split = (s: string) => norm(s).split(" ").filter(Boolean);
   const parts = shown.map((word) => split(spellOut(word, heard, lang)));
@@ -72,7 +72,7 @@ export function fitsPattern(heard: string[], patterns: string[], lang?: string) 
 
 function fits(alternatives: string[], patterns: string[]) {
   // Kana heard with no spaces: the pattern's words must follow each other as one run (whole-word matching is not possible there).
-  const run = (p: string) => new RegExp(p.split(/\s+/).map((w) => (w === "_" ? "[a-z]+" : compactJa(norm(w)))).join(""));
+  const run = (p: string) => new RegExp(SYLLABLE_START + p.split(/\s+/).map((w) => (w === "_" ? "[a-z]+" : compactJa(norm(w)))).join(""));
   const kana = alternatives.filter(hasKana);
   if (kana.length && kana.some((a) => patterns.some((p) => run(p).test(compactJa(norm(a)))))) return true;
   return fitsLatin(alternatives.filter((a) => !hasKana(a)), patterns);
@@ -90,7 +90,7 @@ export function heardAny(alternatives: string[], keys: string[], lang?: string) 
 
 function holds(alternatives: string[], keys: string[]) {
   return alternatives.some((a) => {
-    if (hasKana(a)) { const run = compactJa(norm(a)); return keys.some((k) => run.includes(compactJa(norm(k)))); }
+    if (hasKana(a)) { const run = compactJa(norm(a)); return keys.some((k) => findJa(run, norm(k))); }
     const s = ` ${norm(a)} `;
     return keys.some((k) => s.includes(` ${norm(k)} `));
   });

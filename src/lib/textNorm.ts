@@ -135,3 +135,18 @@ export const spokenText = (text: string, locale: string) => (locale.startsWith("
 export function compactJa(normed: string) {
   return ` ${normed} `.replace(/ wa /g, " ha ").replace(/ e /g, " he ").replace(/[ ']/g, "");
 }
+
+/** Not in the middle of a syllable: "ima" isn't in "sumimasen". */
+export const SYLLABLE_START = "(?<![b-df-hj-mp-tv-z])";
+/**
+ * Where a word of ours stands in such a run, from `from` on: [start, end], or null. A long o may be written either
+ * way (コーヒー is "koohii", the phrasebook's "kōhii" is "kouhii").
+ */
+export function findJa(run: string, word: string, from = 0): [number, number] | null {
+  const w = compactJa(word);
+  if (!w) return null;
+  const re = new RegExp(SYLLABLE_START + w.replace(/[^a-z0-9]/g, "\\$&").replace(/ou/g, "o[uo]"), "g");
+  re.lastIndex = from;
+  const m = re.exec(run);
+  return m && [m.index, m.index + m[0].length];
+}

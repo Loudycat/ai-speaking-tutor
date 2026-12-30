@@ -1,4 +1,5 @@
-import { norm } from "@/lib/textNorm";
+import { readKanjiFor } from "@/lib/jaKanji";
+import { hasJapanese, norm, romajiToKana } from "@/lib/textNorm";
 
 /*
  * Speech engines write numbers as digits: "It's four forty-five" comes back as "It's 4:45". `spellOut` turns the digits
@@ -449,7 +450,7 @@ function spellUnits(l: Lang, text: string, line: string[]): string {
     .replace(HALF_DAY, (all, half: string) => l.halves[half.toLowerCase() as "a" | "p"].find(fits) ?? all);
 }
 
-const HAS_NUMBER = /[0-9０-９½]/, HAS_KANJI_NUMBER = /[〇一二三四五六七八九十百千万]/, JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
+const HAS_NUMBER = /[0-9０-９½]/, JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
 const tidy = (s: string) => s.replace(/[０-９：．，％￥]/g, (c) => c.normalize("NFKC")).replace(/[\u00a0\u202f\u2009]/g, " ");
 /** The languages a line may be in: the one we were told, or any. */
 function langsOf(lang?: string): Lang[] {
@@ -462,9 +463,9 @@ function langsOf(lang?: string): Lang[] {
  * `lang`: the language of the line, as a course id or a language tag. Without it every language is tried.
  */
 export function spellOut(heard: string, expected: string, lang?: string): string {
-  if (!HAS_NUMBER.test(heard) && !HAS_KANJI_NUMBER.test(heard) && !/\/|\b(?:kg|km|cm|min|mn)\b/i.test(heard)) return heard;
+  if (lang ? lang.startsWith("ja") : JAPANESE.test(heard)) return spellOutJa(tidy(heard), expected);
+  if (!HAS_NUMBER.test(heard) && !/\/|\b(?:kg|km|cm|min|mn)\b/i.test(heard)) return heard;
   const text = tidy(heard);
-  if (lang ? lang.startsWith("ja") : JAPANESE.test(text)) return spellOutJa(text, expected);
   const line = words(expected);
   if (!line.length) return heard;
   let best = heard, most = -1;
@@ -524,8 +525,15 @@ export function openUp(heard: string, lang?: string): string[] {
   return [...out].filter((x) => x !== text);
 }
 
-/** The same for Japanese, where a number and its counter are one run of kana. */
+/** Our line in kana, with the particles written as they are in Japanese. */
+const kanaLine = (line: string) => line.split(/\s+/).map((w) => ({ wa: "は", e: "へ", o: "を" })[w] ?? romajiToKana(w)).join("").replace(/[^\u3040-\u30ff]/g, "");
+
+/** The same for Japanese, where a number and its counter are one run of kana. Its kanji are read too, in the way that fits the line. */
 function spellOutJa(heard: string, expected: string): string {
+  return readKanjiFor(numbersJa(heard, expected), hasJapanese(expected) ? expected : kanaLine(expected));
+}
+
+function numbersJa(heard: string, expected: string): string {
   const flat = (s: string) => norm(s).replace(/[ ']/g, ""), run = flat(expected), pick = (all: string[]) => all.filter((x) => run.includes(flat(x))).sort((a, b) => b.length - a.length)[0];
   const text = heard
     .replace(/¥\s?([0-9][0-9,.]*[万千]?[0-9,]*)円?/g, "$1円")

@@ -5,7 +5,7 @@
 import type { Drill, Voice, Word } from "@/lib/course";
 import { wordsOf } from "@/lib/course";
 import { spellOut } from "@/lib/numberWords";
-import { compactJa, hasKana, norm } from "@/lib/textNorm";
+import { compactJa, findJa, hasKana, norm } from "@/lib/textNorm";
 
 /** A sound is done from this score on. */
 export const PASS = 80;
@@ -148,13 +148,16 @@ export function resultOf(steps: Step[], marks: Record<number, Mark>) {
 /** What was heard, as words: lowercase, without punctuation. Accents stay when `accent` is true. */
 const tokens = (s: string, accent: boolean) => (accent ? s.toLowerCase().normalize("NFC").replace(/[^\p{L}0-9 ]/gu, "") : norm(s)).split(" ").filter(Boolean);
 
+/** Keeps the break after ん, which norm() makes a space: "kin'en" isn't "kinen". */
+const apart = (normed: string) => normed.replace(/n (?=[aiueoy])/g, "n-");
+
 /** Whether `word` was heard. Without accents, a spelling of the same sound counts too (`heardAs`: "vue" for "vu", "2" for "deux"). */
 export function heardWord(heard: string[], word: string, accent: boolean, heardAs: Record<string, string[]>, lang?: string) {
   // "7" for "sette". Not where the accent is what counts: digits don't show it.
   const alternatives = accent ? heard : heard.flatMap((a) => [a, spellOut(a, word, lang)]);
   const want = accent ? [word.toLowerCase().normalize("NFC")] : [norm(word), ...(heardAs[norm(word)] ?? [])];
   // Japanese kana comes as one run with no spaces: look for the word inside it.
-  return alternatives.some((a) => (hasKana(a) && !accent ? want.some((w) => w && compactJa(norm(a)).includes(compactJa(w))) : tokens(a, accent).some((t) => want.includes(t))));
+  return alternatives.some((a) => (hasKana(a) && !accent ? want.some((w) => findJa(compactJa(apart(norm(a))), apart(w))) : tokens(a, accent).some((t) => want.includes(t))));
 }
 
 const UMLAUT = /[äöü]/i;
