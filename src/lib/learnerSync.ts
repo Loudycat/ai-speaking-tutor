@@ -12,8 +12,9 @@ import { syncables as translations } from "@/lib/translateStore";
  * Keeps the device-only learner stores in step with the account.
  * Same rules as progress: guest data moves to the account on first sign-in,
  * a new device loads the account's data, and the newer side wins per area.
+ * Guest data also moves to an existing account wherever the account has none.
  */
-export type Syncable = { ns: string; get: () => unknown; set: (d: unknown) => void; clear: () => void; subscribe: (cb: () => void) => () => void };
+export type Syncable = { ns: string; get: () => unknown; set: (d: unknown) => void; clear: () => void; subscribe: (cb: () => void) => () => void; /** Whether this data holds anything worth keeping, when hasData can't tell. */ filled?: (d: unknown) => boolean };
 // The course choice first, so the right course's data is on screen. Course areas come once per course (see learnerAreas).
 const all: Syncable[] = [course, memory, ...courseProgress, ...sounds, ...stories, ...translations, ...talk, ...checkpoints];
 
@@ -24,8 +25,11 @@ const hasData = (d: unknown) => (Array.isArray(d) ? d.length > 0 : !!d && typeof
 
 export function clearLearner() { all.forEach((s) => s.clear()); writeMeta({}); }
 
-/** Reconcile every area once, then push changes as they happen. Returns a stop function. */
-export async function startLearnerSync(mine: boolean, owner: string | null): Promise<() => void> {
+/**
+ * Reconcile every area once, then push changes as they happen. Returns a stop function.
+ * `carried`: a guest's progress has just moved to this account, so their choice of course goes with it.
+ */
+export async function startLearnerSync(mine: boolean, owner: string | null, carried = false): Promise<() => void> {
   const res = await fetch("/api/learner").catch(() => null);
   if (!res?.ok) return () => {}; // tables not set up, or offline: stay device-only
   const { items } = (await res.json()) as { items: Record<string, { data: unknown; updatedAt: number }> };
@@ -39,10 +43,14 @@ export async function startLearnerSync(mine: boolean, owner: string | null): Pro
   for (const s of all) {
     const remote = items[s.ns];
     const local = s.get();
+    const filled = s.filled ?? hasData;
     const localAt = meta[s.ns] ?? (hasData(local) ? 1 : 0);
     applying = true;
     if (!remote) {
       if (hasData(local) && (mine || !owner)) { meta[s.ns] = localAt || Date.now(); await push(s); } else if (!mine && owner) s.clear();
+    } else if (!owner && (s.ns === course.ns ? carried : filled(local) && !filled(remote.data))) {
+      meta[s.ns] = Math.max(Date.now(), remote.updatedAt + 1); // newer than the account's copy, or the server keeps that one
+      await push(s);
     } else if (mine && hasData(local) && localAt > remote.updatedAt) {
       await push(s);
     } else {

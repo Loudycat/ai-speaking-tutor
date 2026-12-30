@@ -96,6 +96,10 @@ export const initialSaved: Saved = {
   earned: {},
 };
 
+/** Has anything been learned here? Settings alone (goal, rest day…) don't count. Takes the whole document or one course's part. */
+export const hasProgress = (s: Partial<Saved> | null | undefined): boolean =>
+  !!s && (!!s.unitsDone?.length || !!s.speaking?.length || Object.values(s.lessonsDone ?? {}).some((n) => n > 0) || Object.keys(s.cards ?? {}).length > 0 || Object.keys(s.days ?? {}).length > 0);
+
 /** Two earned records together: every trophy in either, with its earlier date. */
 export function mergeEarned(a: Record<string, string> | undefined, b: Record<string, string> | undefined): Record<string, string> {
   const out: Record<string, string> = { ...(a ?? {}) };
@@ -244,6 +248,7 @@ export const courseProgress = COURSES.filter((c) => c.meta.id !== DEFAULT_COURSE
   get: () => readPart(id) as unknown,
   set: (d: unknown) => { writePart(id, courseFields((d ?? {}) as Partial<Saved>)); listeners.forEach((l) => l()); },
   clear: () => { writePart(id, courseFields({})); listeners.forEach((l) => l()); },
+  filled: (d: unknown) => hasProgress(d as Partial<Saved> | null),
   subscribe: (cb: () => void) => {
     const s = courseListeners.get(id) ?? new Set<() => void>();
     courseListeners.set(id, s);

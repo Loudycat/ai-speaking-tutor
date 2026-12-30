@@ -38,7 +38,11 @@ export const auth = betterAuth({
         },
       }
     : {},
-  // Someone who signed up with email can later use "Continue with Google" for the same address.
+  // "Continue with Google" joins an existing account only if that account's email is verified. We don't verify emails
+  // yet, so someone who signed up with a password is told to use it (AuthScreen). Don't turn that check off without
+  // verifying: anyone could sign up with another person's address and keep access once the owner uses Google.
   account: { accountLinking: { enabled: true, trustedProviders: ["google"] } },
+  // Google errors with no page to go back to (an expired or lost sign-in attempt).
+  onAPIError: { errorURL: "/sign-in" },
   trustedOrigins,
 });

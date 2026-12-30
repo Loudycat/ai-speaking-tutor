@@ -2,17 +2,29 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
+import { safeNext } from "@/lib/nextPath";
 import { AuthCard, field, formError } from "./AuthCard";
 import { PasswordInput } from "./PasswordInput";
 
 /** Where to go after signing in: the ?next= path, if it's one of ours. */
-function nextPath() {
+const nextPath = () => safeNext(new URLSearchParams(window.location.search).get("next"), window.location.origin);
+/** This address's ?next=, to pass on to another page. Leaves out an old ?error=. */
+function nextQuery() {
   const n = new URLSearchParams(window.location.search).get("next");
-  return n && n.startsWith("/") && !n.startsWith("//") ? n : "/course";
+  return n ? `?next=${encodeURIComponent(n)}` : "";
+}
+
+/** Google sends people back here with ?error= when it didn't work. */
+const googleErrorCode = () => new URLSearchParams(window.location.search).get("error");
+const never = () => () => {};
+function googleProblem(code: string): Problem {
+  if (code === "account_not_linked") return { text: "This email already has a password. Sign in with that instead.", at: "form" };
+  if (code === "access_denied") return { text: "Google sign-in was canceled. Try again, or use your email.", at: "form" };
+  return { text: GOOGLE_FAILED, at: "form" };
 }
 
 /** The Google "G", in Google's own colours (their sign-in button rules ask for this mark unchanged). */
@@ -27,7 +39,9 @@ function GoogleG() {
   );
 }
 
-type Problem = { text: string; at: "both" | "email" | "password" | "form" };
+type Problem = { text: string; at: "both" | "name" | "email" | "password" | "form" };
+const GOOGLE_FAILED = "Google sign-in didn’t work. Try again, or use your email.";
+const UNREACHABLE: Problem = { text: "We couldn’t reach Loudycat. Check your connection and try again.", at: "form" };
 
 /** Which boxes to mark for an error from Better Auth. "form" is for problems that aren't about what was typed. */
 function problemFrom(error: { code?: string; message?: string }, up: boolean): Problem {
@@ -45,20 +59,34 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<Problem | null>(null);
+  const [problem, setProblem] = useState<Problem | null>(null);
+  const [touched, setTouched] = useState(false); // once they type or try again, what Google said is old news
+  const code = useSyncExternalStore(never, googleErrorCode, () => null);
+  const error = problem ?? (code && !touched ? googleProblem(code) : null);
+  const setError = (p: Problem | null) => { setTouched(true); setProblem(p); };
   const [busy, setBusy] = useState(false);
   const up = mode === "sign-up";
+  const nameWrong = error?.at === "name";
   const emailWrong = error?.at === "email" || error?.at === "both";
   const passwordWrong = error?.at === "password" || error?.at === "both";
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (up && !name.trim()) {
+      setError({ text: "Enter your first name.", at: "name" });
+      return;
+    }
     setError(null);
     setBusy(true);
-    const res = up
-      ? await authClient.signUp.email({ name: name.trim(), email: email.trim(), password })
-      : await authClient.signIn.email({ email: email.trim(), password });
+    // With no connection the auth client throws instead of answering.
+    const res = await (up
+      ? authClient.signUp.email({ name: name.trim(), email: email.trim(), password })
+      : authClient.signIn.email({ email: email.trim(), password })).catch(() => null);
     setBusy(false);
+    if (!res) {
+      setError(UNREACHABLE);
+      return;
+    }
     if (res.error) {
       setError(problemFrom(res.error, up));
       return;
@@ -70,10 +98,10 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
   const withGoogle = async () => {
     setError(null);
     setBusy(true);
-    const res = await authClient.signIn.social({ provider: "google", callbackURL: nextPath(), errorCallbackURL: window.location.pathname + window.location.search });
-    if (res?.error) {
+    const res = await authClient.signIn.social({ provider: "google", callbackURL: nextPath(), errorCallbackURL: window.location.pathname + nextQuery() }).catch(() => null);
+    if (!res || res.error) {
       setBusy(false);
-      setError({ text: res.error.message ?? "Google sign-in didn’t work. Try again, or use your email.", at: "form" });
+      setError(res ? { text: res.error?.message ?? GOOGLE_FAILED, at: "form" } : UNREACHABLE);
     }
   };
 
@@ -92,7 +120,8 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
           {up && (
             <label className="grid gap-1.5">
               <span className="text-sm font-bold">Your first name</span>
-              <input required autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} className={field()} />
+              <input required autoComplete="given-name" value={name} onChange={(e) => { setName(e.target.value); setError(null); }} aria-invalid={nameWrong} aria-describedby={nameWrong ? "auth-error" : undefined} className={field(nameWrong)} />
+              {nameWrong && <span id="auth-error" role="alert" className={formError}>{error?.text}</span>}
             </label>
           )}
           <label className="grid gap-1.5">
@@ -113,7 +142,7 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
         </form>
         <p className="mt-5 text-center text-ink-muted compact:mt-3">
           {up ? "Already have an account? " : "New here? "}
-          <Link href={other} className="font-bold text-accent-ink" onClick={(e) => { e.preventDefault(); router.push(other + window.location.search); }}>{up ? "Sign in" : "Create one"}</Link>
+          <Link href={other} className="font-bold text-accent-ink" onClick={(e) => { e.preventDefault(); router.push(other + nextQuery()); }}>{up ? "Sign in" : "Create one"}</Link>
         </p>
         {up && (
           <p className="mt-3 text-center text-sm text-ink-muted compact:mt-1">

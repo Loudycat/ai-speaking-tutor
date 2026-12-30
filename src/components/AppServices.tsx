@@ -5,7 +5,7 @@ import { useAccount } from "@/lib/account";
 import "@/lib/install"; // starts listening for the browser's install prompt as early as possible
 import { clearLearner, startLearnerSync } from "@/lib/learnerSync";
 import { useAutoReview } from "@/lib/reviewEngine";
-import { clearDevice, getSaved, onSavedChange, replaceSaved, useCourse, type Saved } from "@/lib/progressStore";
+import { clearDevice, getSaved, hasProgress, onSavedChange, replaceSaved, useCourse, type Saved } from "@/lib/progressStore";
 import { COURSES } from "@/lib/course";
 import { CourseReady, onCourseChange, useCourseId } from "@/lib/courseStore";
 import { checkReminder, reportActivity, showDueBadge, turnOffReminders } from "@/lib/reminders";
@@ -17,7 +17,8 @@ const OWNER_KEY = "loudycat-progress-owner";
 /*
  * Keeps this device's progress and the signed-in account in step.
  * - First sign-in with guest progress: the guest progress moves to the account.
- * - Signing in on a new device: the account's progress is loaded.
+ * - Signing in on a new device: the account's progress is loaded. If the account has
+ *   none yet, a guest's progress moves to it.
  * - Signing out: this device's copy is cleared, and its daily reminder turned off.
  * - Offline: progress is saved on this device and sent when the connection returns.
  * - The other practice areas (sounds, stories, talk, checkpoints...) sync the same
@@ -60,15 +61,19 @@ export function AppServices() {
         const local = getSaved();
         const prevOwner = localStorage.getItem(OWNER_KEY);
         const mine = prevOwner === uid;
+        const carried = !prevOwner && !!data && hasProgress(local) && !hasProgress(data);
         if (!data) {
           if (mine || !prevOwner) await push(); else clearDevice();
         } else if (mine && local.updatedAt > (data.updatedAt ?? 0)) {
+          await push();
+        } else if (carried) {
+          replaceSaved({ ...local, earned: data.earned ?? {}, updatedAt: Date.now() }); // keeps the trophies of both
           await push();
         } else {
           replaceSaved(data);
         }
         if (!learner.current) {
-          const offLearner = await startLearnerSync(mine, prevOwner).catch(() => () => {});
+          const offLearner = await startLearnerSync(mine, prevOwner, carried).catch(() => () => {});
           if (stop) { offLearner(); return; }
           learner.current = { uid, off: offLearner };
         }
