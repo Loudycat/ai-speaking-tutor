@@ -251,6 +251,9 @@
   100% { transform: scale(1); }
 }
 @utility animate-pop { animation: pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.2s both; }
+/* A stroke of a letter being written. Its path has pathLength 1. */
+@keyframes stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@utility animate-stroke { stroke-dasharray: 1; animation: stroke 0.8s ease-in-out 0.1s both; }
 @utility animate-snap { animation: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 /* Lesson progress: fills from empty when the lesson opens, then a glint on every step. */
 @keyframes fill { from { width: 0; } }

@@ -24,6 +24,7 @@ const EMPTY_COURSE_AREA: Record<(typeof COURSE_AREAS)[number], unknown> = {
   sounds: { words: {}, sessions: 0, ear: {}, passed: {}, daily: {}, diagnosed: false },
   stories: {},
   checkpoints: {},
+  kana: {},
   talk: [],
   translations: [],
 };
