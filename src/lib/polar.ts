@@ -42,6 +42,9 @@ async function call<T>(method: "GET" | "POST" | "DELETE", path: string, body?: u
   return (res.status === 204 ? null : await res.json()) as T;
 }
 
+/** Reads something from Polar, for the launch check. Throws PolarError with the status when Polar refuses. */
+export const polarGet = <T>(path: string) => call<T>("GET", path);
+
 const customer = (userId: string) => `/customers/external/${encodeURIComponent(userId)}`;
 
 /** The address of Polar's page to pay on. */

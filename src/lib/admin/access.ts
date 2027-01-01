@@ -4,10 +4,9 @@ import { notFound, redirect } from "next/navigation";
 import { io } from "next/cache";
 import { auth } from "@/lib/auth";
 import { loadSettings, settings } from "@/lib/settings";
-import { adminAccess } from "./accessRule";
+import { adminAccess, ownerEmails } from "./accessRule";
 
-/** Owners: the emails in ADMIN_EMAILS. They can't be removed from the console. */
-export const ownerEmails = () => (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+export { ownerEmails };
 
 /** Everyone with console access: owners plus the admins added in Settings. */
 export async function adminEmails(): Promise<string[]> {

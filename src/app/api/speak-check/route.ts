@@ -1,4 +1,5 @@
 import { generate } from "@/lib/ai";
+import { JUDGE_MODEL as JUDGE } from "@/lib/aiModels";
 import { speakAnswer, speakRepeat } from "@/lib/aiPrompts";
 import { schemasFor } from "@/lib/aiSchemas";
 import { getCourse } from "@/lib/course";
@@ -16,7 +17,6 @@ import { aiGate } from "@/lib/usage";
  *   -> { ok, feedback, correction: { youSaid, tryInstead, why } | null, by }
  */
 
-const JUDGE = "claude-haiku-5-5";
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 function parse(b: Record<string, unknown>): SpeakTask | null {

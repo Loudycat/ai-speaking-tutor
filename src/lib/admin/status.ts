@@ -2,6 +2,7 @@ import { pool } from "@/lib/db";
 import { loadSettings, settings } from "@/lib/settings";
 import { aiPlan } from "@/lib/ai";
 import { polarConfig } from "@/lib/polar";
+import { TABLES } from "./tables";
 
 /*
  * Read-only health of everything the console depends on: the database and its
@@ -10,12 +11,12 @@ import { polarConfig } from "@/lib/polar";
 
 export type Check = { label: string; ok: boolean | null; detail: string };
 
-const TABLES: [string, string][] = [
-  ["user", "Accounts (sign-in)"], ["session", "Sign-in sessions"], ["progress", "Learner progress"], ["learnerData", "Synced practice data"],
-  ["entitlement", "Premium"], ["subscription", "Paid subscriptions"], ["aiUsage", "Daily AI limits"], ["aiCall", "AI cost & error log"], ["adminAction", "Admin audit log"], ["adminAlert", "Alerts"], ["appSetting", "Console settings"],
-  ["friendship", "Friends"], ["reminder", "Reminders"],
-];
-
+/** It needs the key and the region. With only one of them, learners quietly get the basic check. */
+function azure(): Check {
+  const label = "Pronunciation scores (Azure)", have = [process.env.AZURE_SPEECH_KEY, process.env.AZURE_SPEECH_REGION].filter(Boolean).length;
+  if (have === 1) return { label, ok: false, detail: "AZURE_SPEECH_KEY and AZURE_SPEECH_REGION are needed together" };
+  return { label, ok: have ? true : null, detail: have ? "Key and region set" : "Not set: the free speech check is used" };
+}
 
 export async function getStatus(): Promise<{ database: Check[]; services: Check[] }> {
   await loadSettings();
@@ -25,7 +26,7 @@ export async function getStatus(): Promise<{ database: Check[]; services: Check[
     const { rows } = await pool.query<{ table_name: string }>(`select table_name from information_schema.tables where table_schema = 'public'`);
     const have = new Set(rows.map((r) => r.table_name));
     database.push({ label: "Database", ok: true, detail: `Connected in ${Date.now() - t0} ms` });
-    for (const [t, label] of TABLES) database.push({ label, ok: have.has(t), detail: have.has(t) ? `Table "${t}" is there` : `Table "${t}" is missing; run its file in db/` });
+    for (const t of TABLES) database.push({ label: t.label, ok: have.has(t.name), detail: have.has(t.name) ? `Table "${t.name}" is there` : `Table "${t.name}" is missing: run npm run db:migrate` });
   } catch (e) {
     database.push({ label: "Database", ok: false, detail: `Can’t connect: ${(e as Error).message}` });
   }
@@ -41,7 +42,7 @@ export async function getStatus(): Promise<{ database: Check[]; services: Check[
     { label: "Claude", ok: claude, detail: !claude ? "No key: Claude is skipped" : plan.order.includes("claude") ? `Key set · model ${plan.claudeModel}` : "Key set, but not used in development" },
     { label: "Gemini", ok: gemini, detail: gemini ? `Key set · model ${plan.geminiModel}` : "No key: Gemini is skipped" },
     { label: "AI order", ok: plan.order.length > 0, detail: orderText },
-    { label: "Pronunciation scores (Azure)", ok: process.env.AZURE_SPEECH_KEY ? true : null, detail: process.env.AZURE_SPEECH_KEY ? "Key set" : "Not set: the free speech check is used" },
+    azure(),
   ];
 
   return { database, services };
