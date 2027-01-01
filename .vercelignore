@@ -1,0 +1,17 @@
+# What `vercel deploy` leaves out. With this file here Vercel doesn't read .gitignore, so secrets and build output are listed too.
+
+# The live site plays the recordings from R2: see rewrites in next.config.ts and scripts/upload-audio.mjs.
+/public/audio
+
+# Keys: the live site's are set in Vercel.
+.env*
+!.env.example
+
+/.next/
+/node_modules
+/coverage
+/.taste-skill/
+/evals/results/
+/research_notes
+/reports
+*.tsbuildinfo

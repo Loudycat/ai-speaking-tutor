@@ -67,6 +67,12 @@ listening and speaking each have a daily allowance per learner, three times the
 AI limit, and count towards the daily AI budget. Where nothing can listen, lessons let you skip the speaking
 step and checkpoints let you type answers.
 
+**Course recordings** live in `public/audio` and in a Cloudflare R2 bucket. The live site
+plays them from the bucket (`rewrites` in `next.config.ts`) and `.vercelignore` keeps
+them out of the deployment. After `npm run audio`, run `npm run audio:upload` **before**
+deploying, or the new lines play in the browser's voice. It needs the `R2_…` keys in
+`.env` and only sends what is missing (`-- --status` counts it).
+
 Other scripts:
 
 ```bash

@@ -1,6 +1,7 @@
 /*
  * Database migrations: runs each .sql file once, in order, and records it in
- * "schemaMigration". Order: better-auth_migrations/*.sql, then db/*.sql (by name).
+ * "schemaMigration". Order: better-auth_migrations/*.sql, then db/*.sql: first the files
+ * with no date, which create the tables, then the dated ones, which change them.
  * New changes go in a NEW file in db/ (e.g. db/2027-01-10-add-x.sql); never edit
  * one that has been applied (the checksum check will flag it).
  *
@@ -22,9 +23,11 @@ const args = new Set(process.argv.slice(2));
 const mode = args.has("--status") ? "status" : args.has("--baseline") ? "baseline" : "apply";
 
 const dirs = ["better-auth_migrations", "db"];
+const dated = (f) => /^\d{4}-\d{2}-\d{2}/.test(f);
+const inOrder = (a, b) => dated(a) - dated(b) || (a < b ? -1 : 1);
 const files = dirs.flatMap((d) => {
   const dir = join(root, d);
-  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".sql")).sort().map((f) => ({ name: `${d}/${f}`, path: join(dir, f) })) : [];
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".sql")).sort(inOrder).map((f) => ({ name: `${d}/${f}`, path: join(dir, f) })) : [];
 });
 
 if (!process.env.DATABASE_URL) { console.error("DATABASE_URL is not set."); process.exit(1); }

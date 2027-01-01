@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "audio": "tsx --env-file=.env.local scripts/make-audio.mjs",
+    "audio:upload": "node --env-file=.env scripts/upload-audio.mjs",
     "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
     "content:draft": "tsx --env-file=.env.local scripts/draft-unit.mts",
     "content:stories": "tsx --env-file=.env.local scripts/draft-stories.mts",

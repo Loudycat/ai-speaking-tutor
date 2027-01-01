@@ -10,6 +10,9 @@ const appScreens = [
   "sign-in", "forgot-password", "reset-password", "sign-up", "sound-clinic", "story", "translate", "welcome",
 ];
 
+/** Where the course recordings are: the public address of the R2 bucket (scripts/upload-audio.mjs fills it). */
+const RECORDINGS = "https://pub-5d7f9a627bac45fa9aa60d3a161a4786.r2.dev";
+
 const nextConfig: NextConfig = {
   // Let phones on the same Wi-Fi open the dev server via its LAN IP
   // (e.g. http://192.168.1.20:3000). Next 16 blocks dev assets for any
@@ -32,12 +35,19 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Course recordings are named after their content (scripts/make-audio.mjs), so they never change.
+        // Course recordings come from R2 (rewrites, below), which says how long to keep each one: for good, as a name
+        // stands for one line in one voice. This has Vercel keep them too, so R2 is asked once per region, not once per learner.
         source: "/audio/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        headers: [{ key: "x-vercel-enable-rewrite-caching", value: "1" }],
       },
       { source: `/:screen(${appScreens.join("|")})/:path*`, headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
+  },
+  async rewrites() {
+    // The recordings keep their own address on our site, so the offline service worker can save them. A file in
+    // public/audio wins, so new recordings play on your machine before they are uploaded; the live site has none
+    // (.vercelignore), and plays them all from R2.
+    return [{ source: "/audio/:path*", destination: `${RECORDINGS}/audio/:path*` }];
   },
   async redirects() {
     // Spanish used to have two addresses; one page is easier to find than two copies of it.
