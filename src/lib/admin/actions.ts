@@ -5,6 +5,7 @@ import { areaFor, COURSE_AREAS, progressArea } from "@/lib/learnerAreas";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { endBilling } from "@/lib/billing";
 import { pool } from "@/lib/db";
 import { RANGE_COOKIE, ownerEmails, requireAdmin } from "@/lib/admin/access";
 import { loadSettings, settingsReport } from "@/lib/settings";
@@ -126,6 +127,9 @@ export async function deleteAccount(_: ActionState, f: FormData): Promise<Action
   if (!who) return { ok: false, message: "That learner no longer exists." };
   if (who.email.toLowerCase() === me.email.toLowerCase()) return { ok: false, message: "You can’t delete your own account from here." };
   if (field(f, "confirm").toLowerCase() !== who.email.toLowerCase()) return { ok: false, message: "Type the learner’s email to confirm." };
+  try { await endBilling(who.id); } catch (e) {
+    return { ok: false, message: `Nothing was deleted: their Premium couldn’t be cancelled at Polar. ${(e as Error).message}` };
+  }
   try {
     await withLog(me.email, "account.delete", who, {}, async (q) => {
       await deleteAccountData(q as Parameters<typeof deleteAccountData>[0], who); // progress, learner data, sessions, friends, premium… all go

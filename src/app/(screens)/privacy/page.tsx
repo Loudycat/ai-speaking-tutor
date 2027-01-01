@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy policy", description: "What 
 // Keep this in step with the code: each claim below matches what the app does (see the file named in comments).
 export default function Page() {
   return (
-    <LegalPage title="Privacy policy" updated="29 December 2026">
+    <LegalPage title="Privacy policy" updated="30 December 2026">
       <section>
         <h2>The short version</h2>
         <ul>
@@ -49,6 +49,7 @@ export default function Page() {
           <li>Vercel (hosting) and Neon (database).</li>
           <li>Anthropic and Google (AI and speech), and Microsoft Azure (optional pronunciation scores).</li>
           <li>Google, if you choose “Continue with Google” to sign in.</li>
+          <li>Polar (payments), if you buy Premium: your name, email, country and card go to them. We only learn which plan you have and until when.</li>
           <li>Your browser’s push service, if you turn on reminders.</li>
         </ul>
       </section>

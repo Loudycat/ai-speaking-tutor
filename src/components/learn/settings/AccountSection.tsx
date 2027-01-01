@@ -5,10 +5,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { useAccount } from "@/lib/account";
-import { usePremium } from "@/lib/premium";
 import { authClient } from "@/lib/auth-client";
 import { clearDevice } from "@/lib/progressStore";
 import { clearLearner } from "@/lib/learnerSync";
+import { PlanRow } from "./PlanRow";
 import { Row, Section } from "./shared";
 
 /** Download or delete the signed-in learner's account (the server does both; see /api/account). */
@@ -60,14 +60,13 @@ function YourData({ email }: { email: string }) {
 
 export function AccountSection() {
   const { user, signedIn, pending } = useAccount();
-  const premium = usePremium();
   const router = useRouter();
   return (
     <Section id="account" title="Account">
       {pending ? <p className="text-ink-muted">Loading…</p> : signedIn && user ? (
         <>
           <Row label="Name"><span className="text-lg">{user.name}</span></Row>
-          <Row label="Plan"><span className={premium ? "inline-flex items-center gap-1 rounded-full bg-warning-soft px-3 py-1 font-bold text-warning" : "text-lg text-ink-muted"}>{premium ? "★ Premium" : "Free"}</span></Row>
+          <PlanRow userId={user.id} />
           <Row label="Email" hint="Used to sign in"><span className="text-lg">{user.email}</span></Row>
           <Row label="Log out" hint="Your progress stays saved in your account"><Button variant="secondary" size="lg" onClick={async () => { await authClient.signOut(); router.push("/"); }}>Log out</Button></Row>
           <YourData email={user.email} />

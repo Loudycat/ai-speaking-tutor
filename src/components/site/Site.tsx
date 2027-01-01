@@ -232,7 +232,7 @@ function Plan({ name, price, per, note, badge, items, cta, featured, variant = "
           <li key={i} className="flex items-start gap-2.5"><Icon name="check" size={14} className="mt-1 shrink-0 text-[var(--color-success)]" />{i}</li>
         ))}
       </ul>
-      <Link href={name === "Free" ? "/onboarding" : "/paywall"} className={cx(buttonClasses(featured ? "primary" : variant, "lg", true), "relative mt-6")}>{cta}</Link>
+      <Link href={name === "Free" ? "/onboarding" : `/paywall?plan=${name.toLowerCase()}`} className={cx(buttonClasses(featured ? "primary" : variant, "lg", true), "relative mt-6")}>{cta}</Link>
     </div>
   );
 }

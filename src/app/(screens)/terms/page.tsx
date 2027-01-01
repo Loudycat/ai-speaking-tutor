@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal/LegalPage";
+import { billingReady } from "@/lib/polar";
 
 export const metadata: Metadata = { title: "Terms of use", description: "The rules for using the app: your account, AI feedback, fair use, Premium and your content." };
 
 export default function Page() {
+  const open = billingReady();
   return (
     <LegalPage title="Terms of use" updated="29 December 2026">
       <section>
@@ -24,7 +26,15 @@ export default function Page() {
 
       <section>
         <h2>Premium</h2>
-        <p>Premium adds more practice, such as free talk with Maya. Prices, billing and cancellation will be shown before you buy. (Billing terms to be added when payments launch.)</p>
+        <p>Premium adds more practice, such as free talk with Maya. Prices, billing and cancellation are shown before you buy.{!open && " (Billing terms to be added when payments launch.)"}</p>
+        {open && (
+          <ul>
+            <li>Premium is sold by our partner Polar, who takes the payment, adds any tax, and sends your receipts.</li>
+            <li>It renews by itself, every month or every year, until you cancel. If you start with free days, the first payment is when they end.</li>
+            <li>You can cancel anytime in Settings. You keep Premium until the end of the time you paid for, or of your free days.</li>
+            <li>The free days are once per person.</li>
+          </ul>
+        )}
       </section>
 
       <section>

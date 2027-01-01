@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { HERO_BUTTON } from "@/components/home/HomeHero";
 import { Icon } from "@/components/ui/Icon";
+import { REMINDER_DAYS, TRIAL_DAYS } from "@/lib/billingRules";
 import { cx } from "@/lib/cx";
 import { prices } from "@/lib/mock/data";
 import { Block, Cta, Faq, PageHero, Plans, SectionHead, SiteShell, wrap, type QA } from "./Site";
@@ -28,9 +29,11 @@ const pricingFaqs: QA[] = [
   ["Do I need a card to start?", "No. Try 2 lessons without an account, then create a free account for the whole course. No card needed."],
   ["Is there a daily limit?", "Yes, on the AI parts, like Maya’s replies and speaking checks. It resets each day, and Premium’s limit is much higher."],
   ["What’s the difference between monthly and yearly?", `The same Premium. Monthly is ${monthly.billedAs}. Yearly is ${yearly.billedAs}, which works out at $${yearly.pricePerMonth?.toFixed(2)} a month, ${yearly.savingsPercent}% less.`],
-  ["How do I cancel?", <>Anytime in Settings. On the monthly plan you keep access until the end of the month. On the yearly plan we remind you 7 days before it renews. The <Link href="/terms">terms</Link> have the details.</>],
+  ["How do I cancel?", <>Anytime in Settings. On the monthly plan you keep access until the end of the month. On the yearly plan we email you 30 days before it renews. The <Link href="/terms">terms</Link> have the details.</>],
   ["What currency are the prices in?", `${prices.currency}.`],
 ];
+
+const trialFaq: QA = [`How do the ${TRIAL_DAYS} free days work?`, `Premium opens right away. You add a card, but nothing is charged for ${TRIAL_DAYS} days, and you get an email ${REMINDER_DAYS} days before the first payment. Cancel before then and you pay nothing. The free days are once per person.`];
 
 function Mark({ v }: { v: string | boolean }) {
   if (typeof v === "string") return <span className="font-display text-[20px] font-bold tabular-nums">{v}</span>;
@@ -39,7 +42,7 @@ function Mark({ v }: { v: string | boolean }) {
     : <span className="text-faint" aria-label="Not included">—</span>;
 }
 
-export function PricingPage() {
+export function PricingPage({ trial }: { /** Payments are open, so the free days are too. */ trial: boolean }) {
   return (
     <SiteShell>
       <PageHero title="Start free." accent="Upgrade when you want more." kind="sunny" mood="cheer"
@@ -74,12 +77,12 @@ export function PricingPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-6 text-center text-[16px] text-ink-muted">Premium is {monthly.billedAs}, or {yearly.billedAs}.</p>
+            <p className="mt-6 text-center text-[16px] text-ink-muted">Premium is {monthly.billedAs}, or {yearly.billedAs}.{trial && ` The first ${TRIAL_DAYS} days are free.`}</p>
           </div>
         </section>
       </Block>
 
-      <Block><Faq title="Questions about paying" items={pricingFaqs} /></Block>
+      <Block><Faq title="Questions about paying" items={trial ? [...pricingFaqs, trialFaq] : pricingFaqs} /></Block>
       <Block><Cta /></Block>
     </SiteShell>
   );

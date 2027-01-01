@@ -34,7 +34,7 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     title: "Plans and paying",
     items: [
       ["Is it really free?", "Yes. Try 2 lessons without an account, then create a free account for the whole course and its checkpoints. No card needed. Premium adds free talk with Maya."],
-      ["How do I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get a reminder 7 days before renewal."],
+      ["How do I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get an email 30 days before they renew."],
       ["Where can I compare the plans?", <>On the <Link href="/pricing">pricing page</Link>.</>],
     ],
   },

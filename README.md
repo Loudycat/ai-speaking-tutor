@@ -71,6 +71,23 @@ allow Node through the firewall the first time it asks.
 to any URL, e.g. `/course?theme=dark&lang=pt`. It applies to that
 visit only and doesn't change your saved choice.
 
+**Payments (Polar):** Premium is sold through [Polar](https://polar.sh). Until its
+four values are set, nobody can buy anything and the plan page says so. To switch it on:
+
+1. Make an organization in [Polar's sandbox](https://sandbox.polar.sh) (test cards only)
+   and an access token with the scopes for products, webhooks, checkouts, customer sessions
+   and customers. Put it in `.env.local` as `POLAR_ACCESS_TOKEN`.
+2. Run `npm run db:migrate`, then `npm run polar:setup -- --url https://your-site.com`.
+   It makes the two plans and the webhook in Polar, and prints the other three values.
+3. Add all four to Vercel, redeploy, and buy a plan with the card `4242 4242 4242 4242`.
+4. For real money, do the same in the real Polar with `POLAR_SERVER=production`. Polar
+   reviews the business first.
+
+What a learner pays is decided by Polar: [`src/lib/billing.ts`](src/lib/billing.ts)
+copies it into the database whenever Polar's webhook says something changed. Polar retires
+an API version after about nine months, so `VERSION` in
+[`src/lib/polar.ts`](src/lib/polar.ts) has to move on now and then.
+
 **Search engines and shared links:** [`src/lib/site.ts`](src/lib/site.ts) lists
 the pages meant to be found (they go in the sitemap); every other page is an app
 screen, kept out of results in `next.config.ts`. A new page must go in one of the

@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { endBilling } from "@/lib/billing";
 import { pool } from "@/lib/db";
 import { deleteAccountData, exportAccount, exportFilename } from "@/lib/accountData";
 
@@ -32,6 +33,11 @@ export async function DELETE(request: Request) {
   let confirm = "";
   try { const b = (await request.json()) as { confirm?: unknown }; confirm = typeof b.confirm === "string" ? b.confirm.trim().toLowerCase() : ""; } catch { /* below */ }
   if (confirm !== who.email.toLowerCase()) return Response.json({ error: "Type your email to confirm." }, { status: 400 });
+
+  try { await endBilling(who.id); } catch (e) {
+    console.error("account delete, billing:", e instanceof Error ? e.message : e);
+    return Response.json({ error: "We couldn’t cancel your Premium, so nothing was deleted. Try again in a moment." }, { status: 502 });
+  }
 
   const c = await pool.connect();
   try {

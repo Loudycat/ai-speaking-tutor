@@ -315,6 +315,6 @@ const faqs: QA[] = [
   ["Is it really free?", "Yes. Try 2 lessons without an account, then create a free account for the whole course and its checkpoints. No card needed. Premium adds free talk with Maya."],
   ["I’m nervous about speaking. Is that okay?", "That’s who we built it for. Choose “Nervous” and Maya slows down and waits longer for you. Mistakes are expected."],
   ["What level do I need?", "None. Every course starts from zero and goes to about A2. A short level check shows where you stand today."],
-  ["Can I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get a reminder 7 days before renewal."],
+  ["Can I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get an email 30 days before they renew."],
   ["What if I can’t talk out loud right now?", "Switch to typing. You still get what we heard and a better way to say it."],
 ];
