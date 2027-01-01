@@ -28,7 +28,7 @@ export class AiError extends Error {
 type Provider = "claude" | "gemini";
 const geminiKey = () => process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
 const isDev = () => process.env.NODE_ENV !== "production";
-const CLAUDE_MODEL = () => process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const CLAUDE_MODEL = () => process.env.CLAUDE_MODEL || "claude-haiku-5-5";
 /** Development uses Gemini 3.1 Flash Lite, the model the team chose for dev. If Google retires it, set GEMINI_MODEL. */
 const GEMINI_MODEL = () => process.env.GEMINI_MODEL || (isDev() ? "gemini-3.1-flash-lite" : "gemini-3.5-flash");
 
