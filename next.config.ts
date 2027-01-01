@@ -5,8 +5,8 @@ import type { NextConfig } from "next";
  * told not to list them. Pages meant to be found are in src/lib/site.ts; tests/site.test.ts checks every page is in one of the two.
  */
 const appScreens = [
-  "achievements", "admin", "api", "checkpoint", "conversation", "course", "free-talk", "friends", "gallery", "guide", "home", "install",
-  "kana", "lesson", "level-test", "onboarding", "open-in-browser", "paywall", "practice", "profile", "progress", "report", "review", "settings",
+  "achievements", "admin", "api", "checkpoint", "confirm-email", "conversation", "course", "forgot-password", "free-talk", "friends", "gallery", "guide", "home", "install",
+  "kana", "lesson", "level-test", "onboarding", "open-in-browser", "paywall", "practice", "profile", "progress", "report", "reset-password", "review", "settings",
   "sign-in", "sign-up", "sound-clinic", "story", "translate", "welcome",
 ];
 

@@ -1,5 +1,9 @@
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware } from "better-auth/api";
+import { after } from "next/server";
+import { sendEmailChange, sendPasswordChanged, sendReset } from "./authEmail";
 import { pool } from "./db";
+import { emailReady } from "./mailer";
 
 /*
  * Better Auth rejects sign-in/sign-up from any origin it doesn't trust ("Invalid origin").
@@ -20,9 +24,33 @@ if (process.env.NODE_ENV !== "production") {
 /** Google sign-in is on when both Google OAuth values are set (see README: "Google sign-in"). */
 export const googleEnabled = !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
+/** Forgotten passwords and changing the address need email (see README: "Email"). */
+const canEmail = emailReady();
+
 export const auth = betterAuth({
   database: pool,
-  emailAndPassword: { enabled: true },
+  emailAndPassword: {
+    enabled: true,
+    revokeSessionsOnPasswordReset: true, // whoever knew the old password is out
+    resetPasswordTokenExpiresIn: 3600,
+    ...(canEmail && {
+      sendResetPassword: ({ user, token }) => sendReset(user, token),
+      onPasswordReset: async ({ user }) => { after(() => sendPasswordChanged(user.email).catch((e: Error) => console.error("password changed email:", e.message))); },
+    }),
+  },
+  ...(canEmail && { emailVerification: { sendVerificationEmail: ({ user, token }) => sendEmailChange(user.id, token) } }),
+  user: { changeEmail: { enabled: canEmail } },
+  verification: { storeIdentifier: "hashed" }, // the secrets in reset links can't be read from the database
+  rateLimit: { customRules: { "/request-password-reset": { window: 900, max: 10 }, "/reset-password": { window: 900, max: 10 }, "/change-email": { window: 900, max: 5 } } },
+  // Emails go out after the answer: it is quicker, and how long it takes doesn't give away whether an address has an account.
+  advanced: { backgroundTasks: { handler: (work) => after(() => work) } },
+  hooks: {
+    after: createAuthMiddleware(async (ctx) => {
+      if (!canEmail || ctx.path !== "/change-password") return;
+      const user = ctx.context.newSession?.user; // only there when the change went through
+      if (user) after(() => sendPasswordChanged(user.email).catch((e: Error) => console.error("password changed email:", e.message)));
+    }),
+  },
   socialProviders: googleEnabled
     ? {
         google: {

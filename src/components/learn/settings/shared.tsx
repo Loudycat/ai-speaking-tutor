@@ -10,7 +10,7 @@ export function Row({ label, hint, children, stack, live, warn }: { label: strin
     <div className={cx("flex gap-4 border-t border-rule py-4 first:border-t-0 first:pt-0 last:pb-0", stack ? "flex-col" : "flex-wrap items-center justify-between")}>
       <div className="min-w-0 flex-1" style={{ minWidth: 200 }}>
         <p className="text-lg">{label}</p>
-        {hint && <p role={live ? "status" : undefined} className={warn ? "text-warning" : "text-ink-muted"}>{hint}</p>}
+        {hint && <p role={live ? "status" : undefined} className={cx("wrap-break-word", warn ? "text-warning" : "text-ink-muted")}>{hint}</p>}
       </div>
       {children}
     </div>

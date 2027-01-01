@@ -41,5 +41,5 @@ From [Android's guide to settings](https://developer.android.com/design/ui/mobil
 
 ## Needs something we don't have yet
 
-- **Forgotten password and changing email:** both need a service that sends email. Without it, someone who forgets their password can't get back in.
+- **Forgotten password and changing email:** built, and switched off until emails can be sent (README, "Email").
 - **Dark mode:** it is switched off for the whole site.

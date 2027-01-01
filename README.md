@@ -88,6 +88,18 @@ copies it into the database whenever Polar's webhook says something changed. Pol
 an API version after about nine months, so `VERSION` in
 [`src/lib/polar.ts`](src/lib/polar.ts) has to move on now and then.
 
+**Email (Resend):** learners can reset a forgotten password and change their email once
+emails can be sent. Until then, neither is offered. To switch it on:
+
+1. Make an account at [Resend](https://resend.com), add the site's domain there, and add
+   the DNS records it shows. It can't send to learners from an address on another domain.
+2. Make an API key that may only send. Put it in `RESEND_API_KEY`, and the sender in
+   `EMAIL_FROM`, e.g. `Loudycat <hello@your-site.com>`. `BETTER_AUTH_URL` must be the
+   site's real address, since the links in the emails open it.
+3. Add them to Vercel, redeploy, and try "Forgot your password?" on the sign-in page.
+
+The texts are in [`src/lib/emails.ts`](src/lib/emails.ts). The free plan sends 100 emails a day.
+
 **Search engines and shared links:** [`src/lib/site.ts`](src/lib/site.ts) lists
 the pages meant to be found (they go in the sitemap); every other page is an app
 screen, kept out of results in `next.config.ts`. A new page must go in one of the

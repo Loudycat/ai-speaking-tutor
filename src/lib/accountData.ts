@@ -41,7 +41,7 @@ export async function exportAccount(userId: string) {
 /** Deletes the account and everything tied to it. Run inside a transaction (q). */
 export async function deleteAccountData(q: Q, who: { id: string; email: string }) {
   await q(`delete from "aiUsage" where "subject" in ($1, $2, $3)`, [`u:${who.id}`, `u:${who.id}|speech`, `u:${who.id}|voice`]);
-  await q(`delete from "verification" where "identifier" = $1`, [who.email]);
+  await q(`delete from "verification" where "identifier" = $1 or "value" = $2`, [who.email, who.id]); // also links to reset the password
   await q(`delete from "user" where "id" = $1`, [who.id]);
 }
 

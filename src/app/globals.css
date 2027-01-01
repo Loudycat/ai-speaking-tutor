@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only the app's own code is searched for class names: the lesson drafts and notes outside src made every build slower. */
+@import "tailwindcss" source("..");
 @import "../styles/tokens.css";
 
 /* A short window (a small laptop), for pages that should fit it without scrolling. */

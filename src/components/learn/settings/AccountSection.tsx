@@ -8,7 +8,7 @@ import { useAccount } from "@/lib/account";
 import { authClient } from "@/lib/auth-client";
 import { clearDevice } from "@/lib/progressStore";
 import { clearLearner } from "@/lib/learnerSync";
-import { NameRow, PasswordRow } from "./SignIn";
+import { EmailRow, NameRow, PasswordRow } from "./SignIn";
 import { PlanRow } from "./PlanRow";
 import { Row, Section } from "./shared";
 
@@ -75,7 +75,8 @@ function OtherDevicesRow() {
   );
 }
 
-export function AccountSection() {
+/** `canEmail`: the server can send the emails that changing the address and a forgotten password need. */
+export function AccountSection({ canEmail }: { canEmail: boolean }) {
   const { user, signedIn, pending } = useAccount();
   const router = useRouter();
   return (
@@ -85,7 +86,7 @@ export function AccountSection() {
         <>
           <NameRow name={user.name} />
           <PlanRow userId={user.id} />
-          <Row label="Email" hint="Used to sign in"><span className="text-lg">{user.email}</span></Row>
+          {canEmail ? <EmailRow email={user.email} /> : <Row label="Email" hint="Used to sign in"><span className="text-lg break-all">{user.email}</span></Row>}
           <Row label="Log out" hint="On this device. Your progress stays saved in your account."><Button variant="secondary" size="lg" onClick={async () => { await authClient.signOut(); router.push("/"); }}>Log out</Button></Row>
         </>
       ) : (
@@ -99,7 +100,7 @@ export function AccountSection() {
     </Section>
     {signedIn && user && (
       <>
-        <Section id="security" title="Security"><PasswordRow email={user.email} /><OtherDevicesRow /></Section>
+        <Section id="security" title="Security"><PasswordRow email={user.email} canReset={canEmail} /><OtherDevicesRow /></Section>
         <Section id="data" title="Your data"><YourData email={user.email} /></Section>
       </>
     )}

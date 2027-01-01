@@ -50,6 +50,7 @@ export default function Page() {
           <li>Anthropic and Google (AI and speech), and Microsoft Azure (optional pronunciation scores).</li>
           <li>Google, if you choose “Continue with Google” to sign in.</li>
           <li>Polar (payments), if you buy Premium: your name, email, country and card go to them. We only learn which plan you have and until when.</li>
+          <li>Resend (email), if you reset your password or change your email: your address and that message go to them.</li>
           <li>Your browser’s push service, if you turn on reminders.</li>
         </ul>
       </section>

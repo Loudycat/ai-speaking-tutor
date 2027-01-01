@@ -3,20 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Cast } from "@/components/buddy/Cast";
-import { pageClass } from "@/components/layout/AppNav";
 import { Button } from "@/components/ui/Button";
 import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
-import { panel } from "./ui";
+import { AuthCard, AuthError, authField as field } from "./AuthCard";
 
 /** Where to go after signing in: the ?next= path, if it's one of ours. */
 function nextPath() {
   const n = new URLSearchParams(window.location.search).get("next");
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/course";
 }
-
-const field = "h-14 w-full rounded-2xl border border-control bg-surface px-4 text-lg outline-none focus:border-primary";
 
 /** The Google "G", in Google's own colours (their sign-in button rules ask for this mark unchanged). */
 function GoogleG() {
@@ -31,7 +27,7 @@ function GoogleG() {
 }
 
 /** Sign up or sign in with email and password, or with Google. A guest's progress is kept and moves to the account. */
-export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-in"; google?: boolean }) {
+export function AuthScreen({ mode, google = false, canReset = false }: { mode: "sign-up" | "sign-in"; google?: boolean; /** Reset emails can be sent. */ canReset?: boolean }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -68,14 +64,7 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
 
   const other = up ? "/sign-in" : "/sign-up";
   return (
-    <main className={cx(pageClass, "grid min-h-dvh place-items-center py-10")}>
-      <section className={cx(panel, "w-full max-w-[440px]")}>
-        <Link href="/" className="mx-auto mb-2 flex w-fit items-center gap-1.5">
-          <Cast kind="maya" mood="talk" className="w-12" />
-          <span className="font-display text-2xl text-accent-ink">Loudycat</span>
-        </Link>
-        <h1 className="text-center font-display text-3xl">{up ? "Create your free account" : "Welcome back"}</h1>
-        <p className="mt-1 text-center text-ink-muted">{up ? "Your streak, phrases and place in the course are saved to it." : "Sign in to carry on where you left off."}</p>
+    <AuthCard title={up ? "Create your free account" : "Welcome back"} note={up ? "Your streak, phrases and place in the course are saved to it." : "Sign in to carry on where you left off."}>
         {google && (
           <>
             <button type="button" onClick={withGoogle} disabled={busy} className="mt-6 flex h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-line bg-surface text-lg font-bold shadow-[3px_3px_0_var(--color-line)] transition-[translate,box-shadow] enabled:hover:translate-x-[1.5px] enabled:hover:translate-y-[1.5px] enabled:hover:shadow-[1.5px_1.5px_0_var(--color-line)] enabled:active:translate-x-[3px] enabled:active:translate-y-[3px] enabled:active:shadow-none disabled:opacity-60">
@@ -100,7 +89,8 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
             <input required type="password" minLength={8} autoComplete={up ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
             {up && <span className="text-sm text-ink-muted">At least 8 characters.</span>}
           </label>
-          {error && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-2.5 text-danger">{error}</p>}
+          {!up && canReset && <Link href="/forgot-password" className="inline-flex min-h-11 w-fit items-center font-bold text-accent-ink">Forgot your password?</Link>}
+          {error && <AuthError>{error}</AuthError>}
           <Button type="submit" size="xl" fullWidth disabled={busy} className="mt-2">{busy ? "One moment…" : up ? "Create account" : "Sign in"}</Button>
         </form>
         <p className="mt-5 text-center text-ink-muted">
@@ -112,7 +102,6 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
             By creating an account you agree to the <Link href="/terms" className="underline hover:text-ink">terms</Link> and <Link href="/privacy" className="underline hover:text-ink">privacy policy</Link>.
           </p>
         )}
-      </section>
-    </main>
+    </AuthCard>
   );
 }
