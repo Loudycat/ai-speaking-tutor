@@ -10,7 +10,7 @@ import { useAccount } from "@/lib/account";
 import { usePremium } from "@/lib/premium";
 import { cx } from "@/lib/cx";
 import { forgetFact, useFacts } from "@/lib/memory";
-import { addToReview, useCourse, wholeMinutes } from "@/lib/progressStore";
+import { addToReview, useCourse, useSaved, wholeMinutes } from "@/lib/progressStore";
 import { rehearsalScene, rehearsalUnit } from "@/lib/rehearsal";
 import { useActiveCourse, useCourseId } from "@/lib/courseStore";
 import { topicsWith } from "@/lib/talkScenes";
@@ -49,6 +49,7 @@ function Picker({ scene, topic }: { scene?: string | null; topic?: string | null
   const { signedIn, pending } = useAccount();
   const premium = usePremium();
   const facts = useFacts();
+  const { remember } = useSaved();
   const sessions = useSessions();
   const [mode, setMode] = useState<"scenarios" | "open" | "past">(topic ? "open" : "scenarios");
   const [confirmClear, setConfirmClear] = useState(false);
@@ -79,7 +80,7 @@ function Picker({ scene, topic }: { scene?: string | null; topic?: string | null
   const memory = (
     <section aria-labelledby="mem">
       <h2 id="mem" className="font-display text-2xl">What {meta.partner} remembers</h2>
-      {facts.length === 0 ? <p className="mt-1 text-ink-muted">Nothing yet. Tell her about yourself and she’ll remember the small things.</p> : (
+      {!remember ? <p className="mt-1 text-ink-muted">Remembering is off. You can turn it on in <Link href="/settings/memory" className="font-bold text-accent-ink underline">Settings</Link>.</p> : facts.length === 0 ? <p className="mt-1 text-ink-muted">Nothing yet. Tell her about yourself and she’ll remember the small things.</p> : (
         <ul className="mt-3 flex flex-wrap gap-2">
           {facts.map((f) => (
             <li key={f} className="flex items-center gap-1.5 rounded-full bg-surface-2 py-1 pl-3 pr-1.5 text-sm">{f}

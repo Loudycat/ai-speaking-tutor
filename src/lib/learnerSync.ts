@@ -1,6 +1,7 @@
 "use client";
 import { syncables as checkpoints } from "@/lib/checkpointStore";
 import { syncable as course } from "@/lib/courseStore";
+import { syncables as kana } from "@/lib/kanaStore";
 import { syncable as memory } from "@/lib/memory";
 import { courseProgress } from "@/lib/progressStore";
 import { syncables as sounds } from "@/lib/soundStore";
@@ -15,7 +16,7 @@ import { syncables as translations } from "@/lib/translateStore";
  */
 export type Syncable = { ns: string; get: () => unknown; set: (d: unknown) => void; clear: () => void; subscribe: (cb: () => void) => () => void };
 // The course choice first, so the right course's data is on screen. Course areas come once per course (see learnerAreas).
-const all: Syncable[] = [course, memory, ...courseProgress, ...sounds, ...stories, ...translations, ...talk, ...checkpoints];
+const all: Syncable[] = [course, memory, ...courseProgress, ...sounds, ...stories, ...translations, ...talk, ...checkpoints, ...kana];
 
 const META = "loudycat-sync-meta";
 const readMeta = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(META) ?? "{}") as Record<string, number>; } catch { return {}; } };

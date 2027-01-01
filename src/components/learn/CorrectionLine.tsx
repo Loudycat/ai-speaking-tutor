@@ -22,7 +22,7 @@ export function CorrectionLine() {
     <svg viewBox="0 0 1000 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-0 -z-10 size-full select-none">
       {/* Along the bottom, under the header's text, then up into a loop beside the picture. */}
       <path id={id} fill="none" d="M -20 150 C 90 205, 250 165, 380 176 S 600 190, 700 130 C 790 75, 790 12, 720 18 C 650 24, 650 120, 735 140 C 820 160, 900 70, 1030 30" />
-      <text className="text-[14px] font-bold" fill="#ffffff" dominantBaseline="middle">
+      <text className="text-[0.875rem] font-bold" fill="#ffffff" dominantBaseline="middle">
         <textPath href={`#${id}`}>
           {/* Said twice over, so the line is full to its end. */}
           {[...parts, ...parts].map((part, k) => typeof part === "string"

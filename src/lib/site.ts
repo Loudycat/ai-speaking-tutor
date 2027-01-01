@@ -12,12 +12,8 @@ import { COMPARISONS } from "@/lib/comparisons";
  */
 export const APP_NAME = "Loudycat";
 
-const address = process.env.NEXT_PUBLIC_APP_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.BETTER_AUTH_URL || "http://localhost:3000";
-/**
- * The live address, with no slash at the end. Unless NEXT_PUBLIC_APP_URL says otherwise, it is the project's own domain
- * on Vercel, and the address sign-in uses anywhere else.
- */
-export const SITE_URL = new URL(address.includes("://") ? address : `https://${address}`).origin;
+/** The site's address, with no slash at the end: in the sitemap, robots.txt, share pictures and each page's own link, wherever the site runs. */
+export const SITE_URL = "https://www.loudycat.com"; // loudycat.com forwards here
 
 /**
  * Courses whose unit guides are public pages (/languages/pt-pt/at-the-cafe). `read`: a native speaker has read them
@@ -32,4 +28,4 @@ export const guideUnits = (id: CourseId) => { const c = getCourse(id); return c.
 const guidePages = GUIDE_COURSES.filter((g) => g.read).flatMap((g) => guideUnits(g.id).map((u) => `/languages/${g.id}/${slug(u.title)}`));
 
 /** The pages someone might search for. Every other page is a screen of the app, kept out of search results in next.config.ts. */
-export const PUBLIC_PAGES = ["/", "/languages", ...COURSES.map((c) => `/languages/${c.meta.id}`), ...guidePages, ...COMPARISONS.map((c) => `/compare/${c.id}`), "/pricing", "/about", "/help", "/privacy", "/terms"];
+export const PUBLIC_PAGES = ["/", "/languages", ...COURSES.map((c) => `/languages/${c.meta.id}`), ...guidePages, ...COMPARISONS.map((c) => `/compare/${c.id}`), "/hiragana-katakana-chart", "/pricing", "/about", "/help", "/privacy", "/terms"];

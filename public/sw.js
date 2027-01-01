@@ -12,8 +12,9 @@
  * - /api and Next's own navigation data: always live. When that data can't
  *   load offline, Next falls back to a normal page load, which lands here.
  *
- * Page copies hold no personal data: every page is a static shell, and the
- * learner's progress lives in the browser and the account, not in HTML.
+ * Page copies hold no personal data: learner pages are static shells, and the
+ * learner's progress lives in the browser and the account, not in HTML. The
+ * admin pages do hold it (names, emails), so they are never saved.
  *
  * It also shows the daily reminder (push) and opens the app when it's tapped.
  * In development it's registered as /sw.js?cache=off: reminders only, no
@@ -26,6 +27,8 @@ const AUDIO = "loudycat-audio-v1";
 const CURRENT = [PAGES, FILES, AUDIO];
 const MAX_FILES = 400;
 const PAGE_WAIT_MS = 4000;
+// Pages with personal data in them. A saved copy could be shown to the next person on this browser.
+const PRIVATE = /^\/(admin|confirm-admin)(\/|$)/;
 // The installed app opens at /home, which online redirects to the landing page. Offline, open the lessons.
 const OFFLINE_START = { "/home": "/course" };
 const CACHING = new URL(self.location.href).searchParams.get("cache") !== "off";
@@ -37,9 +40,17 @@ self.addEventListener("activate", (event) => {
     if (CACHING) await moveOldSaves();
     const old = (await caches.keys()).filter((name) => /^(loudycat|talkly)-/.test(name) && (!CACHING || !CURRENT.includes(name)));
     await Promise.all(old.map((name) => caches.delete(name)));
+    if (CACHING) await dropPrivateSaves();
     await self.clients.claim();
   })());
 });
+
+/** Earlier versions saved the admin pages too. Those copies go. */
+async function dropPrivateSaves() {
+  const saved = await caches.open(PAGES);
+  const keys = (await saved.keys()).filter((req) => PRIVATE.test(new URL(req.url).pathname));
+  await Promise.all(keys.map((req) => saved.delete(req)));
+}
 
 /** The app had another name at first. What was saved under it moves over, so lessons kept for offline stay kept. */
 async function moveOldSaves() {
@@ -62,7 +73,7 @@ if (CACHING) {
     if (req.method !== "GET") return;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
-    if (url.pathname.startsWith("/api/") || req.headers.get("RSC") || url.searchParams.has("_rsc")) return;
+    if (PRIVATE.test(url.pathname) || url.pathname.startsWith("/api/") || req.headers.get("RSC") || url.searchParams.has("_rsc")) return;
 
     if (req.mode === "navigate") event.respondWith(page(req, url));
     else if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/cast/")) event.respondWith(file(req));

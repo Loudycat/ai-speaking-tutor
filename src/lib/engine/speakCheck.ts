@@ -18,15 +18,15 @@ export type SpeakTask =
 export type Correction = { youSaid: string; tryInstead: string; why: string };
 export type SpeakVerdict = { ok: boolean; feedback: string; correction: Correction | null; by: string };
 
-/** A verdict without AI, or null when the case needs judgment. */
-export function instantVerdict(t: SpeakTask): SpeakVerdict | null {
+/** A verdict without AI, or null when the case needs judgment. `lang`: the course, to read numbers in its language. */
+export function instantVerdict(t: SpeakTask, lang?: string): SpeakVerdict | null {
   if (!t.heard.trim()) return { ok: false, feedback: "I didn’t catch anything. Try again a little louder.", correction: null, by: "rules" };
-  if (t.mode === "repeat" && scoreSpeech(t.target, [t.heard]).score === 100) return { ok: true, feedback: "Great, that was clear.", correction: null, by: "rules" };
+  if (t.mode === "repeat" && scoreSpeech(t.target, [t.heard], lang).score === 100) return { ok: true, feedback: "Great, that was clear.", correction: null, by: "rules" };
   return null;
 }
 
 /** What the old rules say, used when the judge is unavailable. */
-export function fallbackVerdict(t: SpeakTask): SpeakVerdict {
-  const ok = t.mode === "repeat" ? scoreSpeech(t.target, [t.heard]).score >= 80 : fitsPattern([t.heard], t.accept);
+export function fallbackVerdict(t: SpeakTask, lang?: string): SpeakVerdict {
+  const ok = t.mode === "repeat" ? scoreSpeech(t.target, [t.heard], lang).score >= 80 : fitsPattern([t.heard], t.accept, lang);
   return { ok, feedback: ok ? "Good." : "Not quite yet. Listen and try again.", correction: null, by: "pattern" };
 }

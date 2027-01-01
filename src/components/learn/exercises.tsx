@@ -336,7 +336,7 @@ export function Match({ ex, done, who, mood, onSubmit, tried, onTry, retry }: Pr
       setTimeout(() => setBad((b) => (b === pair ? null : b)), 600);
     }
   };
-  const base = "min-h-12 rounded-[14px] border-2 px-3 py-1 text-[17px] leading-tight font-bold transition-[opacity,scale,translate,color,background-color,border-color,box-shadow]";
+  const base = "min-h-12 rounded-[14px] border-2 px-3 py-1 text-[1.0625rem] leading-tight font-bold transition-[opacity,scale,translate,color,background-color,border-color,box-shadow]";
   // Colour snaps in, then drains slowly: a right pair to grey, a wrong pair back to normal so it can be tried again.
   const glow = {
     good: "pointer-events-none scale-[1.03] border-success bg-success-soft text-success shadow-[4px_4px_0_var(--color-success)] duration-100",

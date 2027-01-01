@@ -35,7 +35,7 @@ export function ProfileScreen() {
         <p className="lg:text-xl">Goal: {goalName}, {today.goal} minutes a day</p>
         <p className="hidden lg:block lg:text-xl">Speaks {course.forSpeakers}</p>
         {premium && <p className="font-bold lg:text-xl">★ Premium</p>}
-        {!signedIn && <p className="mt-1 text-[15px]">Saved on this device only</p>}
+        {!signedIn && <p className="mt-1 text-[0.9375rem]">Saved on this device only</p>}
         <Link href="/settings" className={cx(buttonClasses("secondary", "lg"), "mt-3 lg:mt-5")}><Icon name="settings" size={20} /> Edit profile</Link>
       </Stage>
     }>

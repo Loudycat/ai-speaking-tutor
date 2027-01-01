@@ -18,11 +18,11 @@ const lists: Record<CourseId, () => Promise<{ default: unknown }>> = {
   ja: () => import("@/lib/audio/clips.ja.json"),
 };
 
-/** Finds Maya's recording of a line: its address, or null if it was never recorded. */
-export async function recordingsOf(id: CourseId): Promise<(text: string) => string | null> {
+/** Finds Maya's recording of a line: its address, or null if it was never recorded. With `slow`, the slow one, which is all that single kana have. */
+export async function recordingsOf(id: CourseId): Promise<(text: string, slow?: boolean) => string | null> {
   const { clips } = (await lists[id]()).default as { clips: Lines };
-  return (text) => {
-    const file = findClip(clips, text)?.[0];
+  return (text, slow = false) => {
+    const file = findClip(clips, text)?.[slow ? 1 : 0];
     return file ? `/audio/${id}/${file}.mp3` : null;
   };
 }

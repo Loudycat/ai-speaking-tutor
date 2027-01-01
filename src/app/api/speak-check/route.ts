@@ -39,11 +39,12 @@ export async function POST(request: Request) {
   const task = parse(b);
   if (!task) return Response.json({ error: "Send mode, heard, and target or question." }, { status: 400 });
 
-  const instant = instantVerdict(task);
+  const lang = getCourse(typeof b.course === "string" ? b.course : null).meta.id;
+  const instant = instantVerdict(task, lang);
   if (instant) return Response.json(instant);
 
   const gate = await aiGate();
-  if (!gate.ok) return Response.json(fallbackVerdict(task)); // not on Premium, or out of AI for today: the old rules still work
+  if (!gate.ok) return Response.json(fallbackVerdict(task, lang)); // not on Premium, or out of AI for today: the old rules still work
 
   try {
     const { meta } = getCourse(typeof b.course === "string" ? b.course : null);
@@ -55,6 +56,6 @@ export async function POST(request: Request) {
     const verdict: SpeakVerdict = { ok: j.ok, feedback: str(j.feedback, 160) || (j.ok ? "Good." : "Not quite yet."), correction, by: "ai" };
     return Response.json(verdict);
   } catch {
-    return Response.json(fallbackVerdict(task));
+    return Response.json(fallbackVerdict(task, lang));
   }
 }

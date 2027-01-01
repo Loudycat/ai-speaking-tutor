@@ -96,7 +96,7 @@ export function TabBar({ current }: { current?: NavKey }) {
       aria-label={t.nav.label}
       className="sticky bottom-0 z-20 mt-auto rounded-t-[24px] bg-side pb-[var(--safe-bottom)] lg:hidden [view-transition-name:tab-bar]"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-2">
+      <ul className="steady mx-auto grid max-w-md grid-cols-4 gap-1 px-2 py-2">
         {navItems.map((item) => {
           const on = item.key === here;
           const icon = tabIcons[item.key]!;
@@ -106,13 +106,13 @@ export function TabBar({ current }: { current?: NavKey }) {
                 href={item.href}
                 aria-current={on ? "page" : undefined}
                 className={cx(
-                  "flex flex-col items-center gap-0.5 rounded-[16px] pt-1 pb-1.5 text-[14px] leading-tight font-bold transition-[background-color,scale] duration-fast focus-visible:outline-[#ffffff] active:scale-95",
+                  "flex flex-col items-center gap-0.5 rounded-[16px] pt-1 pb-1.5 text-[0.875rem] leading-tight font-bold transition-[background-color,scale] duration-fast focus-visible:outline-[#ffffff] active:scale-95",
                   on ? "bg-[#ffffff] text-[#4a24a6] shadow-[3px_3px_0_var(--color-side-deep)]" : "text-[#ffffff] hover:bg-side-deep",
                 )}
               >
                 <span className="relative grid size-[38px] place-items-center rounded-full bg-[#ffffff]">
                   <ClayIcon name={icon.name} tone={icon.tone} size={27} />
-                  {item.key === "review" && due > 0 && <span className="absolute -top-0.5 left-7 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-[#ffc914] px-1 text-[13px] leading-none text-[#23193f]">{due}<span className="sr-only"> due</span></span>}
+                  {item.key === "review" && due > 0 && <span className="absolute -top-0.5 left-7 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-[#ffc914] px-1 text-[0.8125rem] leading-none text-[#23193f]">{due}<span className="sr-only"> due</span></span>}
                 </span>
                 {item.label}
               </Link>

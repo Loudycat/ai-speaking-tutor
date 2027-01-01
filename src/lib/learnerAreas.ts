@@ -11,7 +11,7 @@ import { COURSES, DEFAULT_COURSE, type CourseId } from "@/lib/course";
  * ("progress:fr"); Spanish progress stays in the "progress" table.
  */
 
-export const COURSE_AREAS = ["sounds", "stories", "translations", "talk", "checkpoints"] as const;
+export const COURSE_AREAS = ["sounds", "stories", "translations", "talk", "checkpoints", "kana"] as const;
 /** About the learner, whatever they study: what the tutor remembers, and which course they chose. */
 export const SHARED_AREAS = ["memory", "course"] as const;
 

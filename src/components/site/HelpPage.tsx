@@ -34,7 +34,7 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     title: "Plans and paying",
     items: [
       ["Is it really free?", "Your first lesson is, with no account and no card. Premium opens the rest of the course, its checkpoints and stories, the translator and free talk with Maya."],
-      ["How do I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get a reminder 7 days before renewal."],
+      ["How do I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get an email 30 days before they renew."],
       ["Where can I compare the plans?", <>On the <Link href="/pricing">pricing page</Link>.</>],
     ],
   },
@@ -44,7 +44,7 @@ const topics: { id: string; title: string; items: QA[] }[] = [
     items: [
       ["Do you keep my recordings?", <>No. Your voice is sent to AI services to check what you said, and Loudycat doesn’t store it. The <Link href="/privacy">privacy policy</Link> has the details.</>],
       ["How do I download or delete my data?", <>Anytime in <Link href="/settings/account">Settings</Link>: you can download everything we have about you, or delete your account.</>],
-      ["Maya remembers things I said. Can I remove them?", "Yes. Go to Settings, then What Maya remembers, and delete any fact."],
+      ["Maya remembers things I said. Can I remove them?", "Yes. Go to Settings, then Memory. You can delete any fact, or turn remembering off."],
     ],
   },
 ];

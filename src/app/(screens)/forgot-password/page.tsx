@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ForgotPasswordScreen } from "@/components/learn/PasswordScreens";
-import { delivery } from "@/lib/email";
+import { ForgotScreen } from "@/components/learn/PasswordHelp";
+import { emailReady } from "@/lib/mailer";
 
-export const metadata: Metadata = { title: "Forgot password" };
+export const metadata: Metadata = { title: "Forgot your password?" };
 
 export default function Page() {
-  return <ForgotPasswordScreen delivery={delivery} />;
+  return <ForgotScreen ready={emailReady()} />;
 }

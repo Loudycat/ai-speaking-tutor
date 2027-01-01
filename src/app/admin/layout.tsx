@@ -19,9 +19,9 @@ async function Gate({ children }: { children: React.ReactNode }) {
   const me = await requireAdmin();
   const alerts = await openAlertCount();
   return (
-    <div className="flex min-h-dvh bg-bg text-ink">
+    <div className="min-h-dvh bg-bg text-ink lg:flex">
       <AdminNav email={me.email} alerts={alerts} />
-      <main className="min-w-0 flex-1 px-6 py-8 lg:px-10">{children}</main>
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</main>
     </div>
   );
 }

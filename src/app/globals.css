@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only the app's own code is searched for class names: the lesson drafts and notes outside src made every build slower. */
+@import "tailwindcss" source("..");
 @import "../styles/tokens.css";
 
 /* A short window (a small laptop), for pages that should fit it without scrolling. */
@@ -272,6 +273,9 @@
   100% { transform: scale(1); }
 }
 @utility animate-pop { animation: pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.2s both; }
+/* A stroke of a letter being written. Its path has pathLength 1. */
+@keyframes stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@utility animate-stroke { stroke-dasharray: 1; animation: stroke 0.8s ease-in-out 0.1s both; }
 @utility animate-snap { animation: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 /* Lesson progress: fills from empty when the lesson opens, then a glint on every step. */
 @keyframes fill { from { width: 0; } }
@@ -478,6 +482,12 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  /* Text size in Settings. Sizes are in rem, so text and the space around it grow together. */
+  html[data-text="large"] { font-size: 112.5%; }
+  html[data-text="larger"] { font-size: 125%; }
+  /* Bars with no room to grow (the phone's top bar and tabs, the day's numbers) stay as they are. */
+  html[data-text="large"] .steady { zoom: calc(1 / 1.125); }
+  html[data-text="larger"] .steady { zoom: 0.8; }
 
   body {
     min-height: 100dvh;

@@ -1,8 +1,10 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import { getCurrentSaved } from "@/lib/progressStore";
 
 /* Light memory: a few short facts the learner volunteered ("has a dog named Luna").
- * Kept on this device only, capped, and fully visible and deletable in Settings. */
+ * Capped, kept on this device and in the learner's account, and fully visible and deletable in Settings.
+ * With remembering off there, nothing new is kept and the tutor isn't told what is. */
 const KEY = "loudycat-memory-v1";
 const MAX = 12;
 const EMPTY: string[] = [];
@@ -23,8 +25,11 @@ function write(next: string[]) {
   subs.forEach((f) => f());
 }
 
-export const getFacts = () => (typeof window === "undefined" ? EMPTY : read());
+const allFacts = () => (typeof window === "undefined" ? EMPTY : read());
+/** What the tutor may know: nothing while remembering is off. */
+export const getFacts = () => (getCurrentSaved().remember ? allFacts() : EMPTY);
 export function addFacts(facts: string[]) {
+  if (!getCurrentSaved().remember) return;
   const have = read();
   const fresh = facts.map((f) => f.trim().slice(0, 100)).filter((f) => f && !have.some((h) => h.toLowerCase() === f.toLowerCase()));
   if (fresh.length) write([...fresh, ...have].slice(0, MAX));
@@ -32,7 +37,7 @@ export function addFacts(facts: string[]) {
 export const forgetFact = (fact: string) => write(read().filter((f) => f !== fact));
 export const forgetAll = () => write([]);
 export function useFacts() {
-  return useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, getFacts, () => EMPTY);
+  return useSyncExternalStore((cb) => { subs.add(cb); return () => { subs.delete(cb); }; }, allFacts, () => EMPTY);
 }
 
 /** For syncing with the account (see learnerSync). */

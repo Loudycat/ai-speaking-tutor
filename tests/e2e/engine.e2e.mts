@@ -62,7 +62,7 @@ test("a free account gets no paid AI; Premium does", async () => {
     assert.equal((await call(path, { body })).status, 402, path);
   }
   await pool.query(`insert into "entitlement" ("userId", "plan", "until") values ($1, 'e2e', now() + interval '1 hour')`, [userId]);
-  assert.equal((await json(await call("/api/premium"))).premium, true);
+  assert.equal((await json(await call("/api/billing"))).premium, true);
 });
 
 test("checkpoint: opening line, then a turn that completes tasks", async () => {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
@@ -39,8 +39,10 @@ function problemFrom(error: { code?: string; message?: string }, up: boolean): P
   return { text: error.message ?? (up ? "We couldn’t create your account. Try again." : "We couldn’t sign you in. Try again."), at: "form" };
 }
 
+const noop = () => () => {};
+
 /** Sign up or sign in with email and password, or with Google. A guest's progress is kept and moves to the account. */
-export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-in"; google?: boolean }) {
+export function AuthScreen({ mode, google = false, canReset = false }: { mode: "sign-up" | "sign-in"; google?: boolean; /** Reset emails can be sent. */ canReset?: boolean }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -50,6 +52,9 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
   const up = mode === "sign-up";
   const emailWrong = error?.at === "email" || error?.at === "both";
   const passwordWrong = error?.at === "password" || error?.at === "both";
+  const cameBack = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get("error"), () => null);
+  const fromGoogle = (cameBack === "account_not_linked" ? `That address already has an account with a password. Sign in with the password${canReset ? ", or reset it once to use Google as well" : ""}.` : cameBack ? "Google sign-in didn’t work. Try again, or use your email." : null);
+  const formProblem = error ? (error.at === "form" ? error.text : null) : fromGoogle;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,10 +110,10 @@ export function AuthScreen({ mode, google = false }: { mode: "sign-up" | "sign-i
             <PasswordInput id="password" required minLength={8} autoComplete={up ? "new-password" : "current-password"} value={password} onChange={(e) => { setPassword(e.target.value); setError(null); }} wrong={passwordWrong} aria-describedby={passwordWrong ? "auth-error" : undefined} />
             <span className="flex items-center justify-between gap-3">
               {error && passwordWrong ? <span id="auth-error" role="alert" className={formError}>{error.text}</span> : up && <span className="text-sm text-ink-muted">At least 8 characters.</span>}
-              {!up && <Link href="/forgot-password" className="ml-auto shrink-0 font-bold text-accent-ink underline-offset-4 hover:underline">Forgot password?</Link>}
+              {!up && canReset && <Link href="/forgot-password" className="ml-auto shrink-0 font-bold text-accent-ink underline-offset-4 hover:underline">Forgot password?</Link>}
             </span>
           </div>
-          {error?.at === "form" && <p role="alert" className={formError}>{error.text}</p>}
+          {formProblem && <p role="alert" className={formError}>{formProblem}</p>}
           <Button type="submit" size="xl" fullWidth disabled={busy} className="mt-2 compact:mt-1">{busy ? "One moment…" : up ? "Create account" : "Sign in"}</Button>
         </form>
         <p className="mt-5 text-center text-ink-muted compact:mt-3">

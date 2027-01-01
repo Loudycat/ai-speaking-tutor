@@ -142,7 +142,7 @@ async function Learning({ searchParams }: Props) {
           <tbody>
             {stats.checkpoints.map((c) => (
               <tr key={c.unit} className="border-b border-line last:border-0">
-                <td className="px-3 py-2"><strong>Unit {c.unit}</strong> <span className="text-sm text-ink-muted">{c.title}</span></td>
+                <td className="min-w-44 px-3 py-2"><strong>Unit {c.unit}</strong> <span className="text-sm text-ink-muted">{c.title}</span></td>
                 <td className={td}>{c.tried}</td><td className={td}>{c.passed}</td><td className={td}>{pct(c.passed, c.tried)}</td><td className={td}>{c.attempts}</td>
                 <td className={td}>{num(c.avgScore)}</td><td className={td}>{num(c.triesToPass, 1)}</td><td className={td}>{num(c.avgHints, 1)}</td><td className={td}>{num(c.avgFixes, 1)}</td>
                 <td className={td}>{c.aiShare === null ? "—" : `${Math.round(c.aiShare)}%`}</td>
@@ -161,7 +161,7 @@ async function Learning({ searchParams }: Props) {
             <tbody>
               {stats.stories.map((s) => (
                 <tr key={s.id} className="border-b border-line last:border-0">
-                  <td className="px-3 py-2">{s.title} <span className="text-sm text-ink-muted">Unit {s.unit}</span></td>
+                  <td className="min-w-44 px-3 py-2">{s.title} <span className="text-sm text-ink-muted">Unit {s.unit}</span></td>
                   <td className={td}>{s.readers}</td><td className={td}>{s.avgBest === null ? "—" : `${Math.round(s.avgBest)}%`}</td>
                   <td className={td}>{s.readers ? `${s.understood} (${pct(s.understood, s.readers)})` : "—"}</td><td className={td}>{s.readAloud}</td>
                 </tr>
@@ -178,7 +178,7 @@ async function Learning({ searchParams }: Props) {
               <tbody>
                 {hardestSounds.map((s) => (
                   <tr key={s.id} className="border-b border-line last:border-0">
-                    <td className="px-3 py-2">{s.title}</td><td className={td}>{s.learners}</td><td className={td}>{s.tries}</td>
+                    <td className="min-w-44 px-3 py-2">{s.title}</td><td className={td}>{s.learners}</td><td className={td}>{s.tries}</td>
                     <td className={td}>{s.accuracy === null ? "—" : `${Math.round(s.accuracy)}%`}</td><td className={td}>{s.struggling ? `${s.struggling} (${pct(s.struggling, s.learners)})` : "0"}</td>
                   </tr>
                 ))}
@@ -198,7 +198,7 @@ async function Learning({ searchParams }: Props) {
               <tbody>
                 {stats.fixes.map((f) => (
                   <tr key={f.phrase} className="border-b border-line last:border-0">
-                    <td className="px-3 py-2"><span lang={lang} className="font-bold">{f.phrase}</span> <span className="text-sm text-ink-muted">{f.en}</span></td>
+                    <td className="min-w-44 px-3 py-2"><span lang={lang} className="font-bold">{f.phrase}</span> <span className="text-sm text-ink-muted">{f.en}</span></td>
                     <td className={td}>{f.learners}</td><td className={td}>{f.times}</td><td lang={lang} className="px-3 py-2 text-ink-muted">“{f.example}”</td>
                   </tr>
                 ))}
@@ -215,7 +215,7 @@ async function Learning({ searchParams }: Props) {
               <tbody>
                 {stats.missed.map((m) => (
                   <tr key={m.phrase} className="border-b border-line last:border-0">
-                    <td className="px-3 py-2"><span lang={lang} className="font-bold">{m.phrase}</span> <span className="text-sm text-ink-muted">{m.en}</span></td>
+                    <td className="min-w-44 px-3 py-2"><span lang={lang} className="font-bold">{m.phrase}</span> <span className="text-sm text-ink-muted">{m.en}</span></td>
                     <td className={td}>{m.learners}</td><td className={td}>{m.misses}</td>
                   </tr>
                 ))}

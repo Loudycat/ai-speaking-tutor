@@ -13,7 +13,7 @@ let over: (() => void) | null = null; // tells whoever is playing now that it en
 const stop = () => { player?.pause(); over?.(); over = null; };
 
 /** One recording at a time on a public page. The app's own player follows the learner's course, which a visitor doesn't have. */
-function useRecording() {
+export function useRecording() {
   const [playing, setPlaying] = useState<string | null>(null);
   const play = (src: string) => {
     stop();
@@ -49,7 +49,7 @@ export function TryPhrases({ phrases, locale, lang }: { phrases: SpokenPhrase[];
     setResult(null);
     const r = await listen();
     if (!r.ok) { setResult({ good: false, text: listenMessage[r.reason] }); return; }
-    const good = scoreSpeech(phrases[i].es, r.alternatives).score >= 80;
+    const good = scoreSpeech(phrases[i].es, r.alternatives, locale).score >= 80;
     setResult({ good, text: good ? "That came through." : `I heard “${r.alternatives[0]}”. Listen once more, then try again.` });
   };
 

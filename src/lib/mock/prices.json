@@ -15,7 +15,7 @@
       "pricePerMonth": 5.0,
       "billedAs": "$59.99 once a year",
       "savingsPercent": 50,
-      "cancelNote": "Cancel anytime in Settings. We remind you 7 days before renewal."
+      "cancelNote": "Cancel anytime in Settings. We email you 30 days before it renews."
     }
   ]
 }

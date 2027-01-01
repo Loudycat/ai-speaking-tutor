@@ -1,6 +1,7 @@
 import { pool } from "@/lib/db";
 import { loadSettings, settings } from "@/lib/settings";
 import { aiPlan } from "@/lib/ai";
+import { polarConfig } from "@/lib/polar";
 
 /*
  * Read-only health of everything the console depends on: the database and its
@@ -11,7 +12,7 @@ export type Check = { label: string; ok: boolean | null; detail: string };
 
 const TABLES: [string, string][] = [
   ["user", "Accounts (sign-in)"], ["session", "Sign-in sessions"], ["progress", "Learner progress"], ["learnerData", "Synced practice data"],
-  ["entitlement", "Premium"], ["aiUsage", "Daily AI limits"], ["aiCall", "AI cost & error log"], ["adminAction", "Admin audit log"], ["adminAlert", "Alerts"], ["appSetting", "Console settings"],
+  ["entitlement", "Premium"], ["subscription", "Paid subscriptions"], ["aiUsage", "Daily AI limits"], ["aiCall", "AI cost & error log"], ["adminAction", "Admin audit log"], ["adminAlert", "Alerts"], ["appSetting", "Console settings"],
   ["friendship", "Friends"], ["reminder", "Reminders"],
 ];
 
@@ -29,13 +30,14 @@ export async function getStatus(): Promise<{ database: Check[]; services: Check[
     database.push({ label: "Database", ok: false, detail: `Can’t connect: ${(e as Error).message}` });
   }
 
-  const plan = aiPlan();
+  const plan = aiPlan(), polar = polarConfig();
   const claude = plan.have.claude, gemini = plan.have.gemini;
   const name = (p: string) => (p === "claude" ? "Claude" : "Gemini");
   const orderText = plan.order.length === 0 ? "No AI available: features fall back to scripted versions"
     : `${plan.order.map(name).join(" first, then ")}${plan.order.length === 1 ? " only" : ""}${plan.dev && settings().aiProvider === "auto" ? " (development: cheapest Gemini only, Claude is never billed)" : ""}`;
   const services: Check[] = [
     { label: "Sign-in", ok: !!process.env.BETTER_AUTH_SECRET, detail: process.env.BETTER_AUTH_SECRET ? "Secret set; sessions are signed" : "BETTER_AUTH_SECRET is not set" },
+    { label: "Payments", ok: polar !== null, detail: !polar ? "Not set up: nobody can buy Premium (see Payments in the README)" : polar.live ? "Polar, real money" : "Polar’s sandbox: test cards only" },
     { label: "Claude", ok: claude, detail: !claude ? "No key: Claude is skipped" : plan.order.includes("claude") ? `Key set · model ${plan.claudeModel}` : "Key set, but not used in development" },
     { label: "Gemini", ok: gemini, detail: gemini ? `Key set · model ${plan.geminiModel}` : "No key: Gemini is skipped" },
     { label: "AI order", ok: plan.order.length > 0, detail: orderText },

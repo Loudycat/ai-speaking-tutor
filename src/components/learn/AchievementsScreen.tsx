@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { COURSES } from "@/lib/course";
 import { cx } from "@/lib/cx";
-import { badgeLabel, computeTrophies, GROUPS, howToEarn, newlyEarned, TIER_NAMES, type Frame, type Group, type Inputs, type Result } from "@/lib/achievements";
+import { BADGE_PATH, badgeLabel, computeTrophies, GROUPS, howToEarn, newlyEarned, RING, RING_WIDTH, TIER_NAMES, type Group, type Inputs, type Result } from "@/lib/achievements";
 import { allAttempts, useAttempts } from "@/lib/checkpointStore";
 import { allCourseSaved, addDays, recordEarned, setPrefs, useCourse, useSaved, useToday, wholeMinutes } from "@/lib/progressStore";
 import { allPassedScores, useSounds } from "@/lib/soundStore";
 import { allSessions, useSessions } from "@/lib/talkStore";
 import { allStories, useStories } from "@/lib/storyStore";
+import { ShareButton } from "./Share";
 import { AppPage, Banner, panel } from "./ui";
 
 const EMPTY: Inputs = { days: {}, longest: 0, courses: [], attempts: [], sessions: [], stories: [], soundScores: [] };
@@ -36,25 +37,6 @@ const FILL: Record<Group, string> = {
   going: "var(--color-pastel-butter)",
   explorer: "var(--color-pastel-lilac)",
 };
-/** Ring colours for bronze, silver, gold. The ring is also thicker with each tier, and pips and a word say it too. */
-const RING = ["", "#a8582c", "#6f7a8e", "#a87800"];
-const RING_WIDTH = [3, 4, 5, 6];
-
-const scallop = Array.from({ length: 24 }, (_, k) => {
-  const a = (k / 24) * Math.PI * 2 - Math.PI / 2;
-  const r = k % 2 ? 38 : 45;
-  return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`;
-}).join(" ");
-
-function Shape({ frame, ...p }: { frame: Frame } & React.SVGProps<SVGElement>) {
-  const props = p as React.SVGProps<SVGPathElement>;
-  if (frame === "round") return <circle cx="50" cy="50" r="44" {...(p as React.SVGProps<SVGCircleElement>)} />;
-  if (frame === "star") return <polygon points={scallop} strokeLinejoin="round" {...(p as React.SVGProps<SVGPolygonElement>)} />;
-  const d = frame === "shield"
-    ? "M50 5 L88 17 V50 C88 74 70 90 50 96 C30 90 12 74 12 50 V17 Z"
-    : "M50 5 C82 12 94 40 88 64 C83 84 62 94 50 94 C38 94 17 84 12 64 C6 40 18 12 50 5 Z";
-  return <path d={d} strokeLinejoin="round" {...props} />;
-}
 
 /** The mascot inside the group's frame. Locked: flat grey, dashed edge. Tiers: ring colour and thickness, plus pips. */
 export function Badge({ r, size = 96 }: { r: Result; size?: number }) {
@@ -63,8 +45,9 @@ export function Badge({ r, size = 96 }: { r: Result; size?: number }) {
   const multi = r.maxTier > 1;
   return (
     <svg role="img" aria-label={badgeLabel(r)} viewBox="0 0 100 112" width={size} height={(size * 112) / 100} className="shrink-0">
-      <Shape
-        frame={frame}
+      <path
+        d={BADGE_PATH[frame]}
+        strokeLinejoin="round"
         fill={locked ? "var(--color-surface-2)" : FILL[r.trophy.group]}
         stroke={locked ? "var(--color-ink-muted)" : RING[r.tier]}
         strokeWidth={locked ? 3 : RING_WIDTH[r.tier]}
@@ -202,6 +185,7 @@ export function AchievementsScreen() {
                         <p className="font-display text-xl">{sel.trophy.name}</p>
                         <p>{howToEarn(sel)}</p>
                         {sel.tier > 0 && sel.earnedOn && <p className="text-sm text-ink-muted">Earned {day(sel.earnedOn)}.</p>}
+                        {sel.tier > 0 && <ShareButton className="mt-3" title={`I earned a trophy: ${sel.trophy.name}`} note={sel.maxTier > 1 ? `${TIER_NAMES[sel.tier]}, for speaking out loud` : "For speaking out loud"} badge={{ frame: g.frame, tier: sel.tier, maxTier: sel.maxTier, art: sel.trophy.art }} />}
                         {sel.tier === 0 && <Link href={PRACTISE[sel.trophy.id] ?? "/course"} className={link}>Practice this</Link>}
                       </div>
                     </div>

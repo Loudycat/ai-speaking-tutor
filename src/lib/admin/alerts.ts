@@ -1,3 +1,4 @@
+import { sendMail } from "@/lib/mailer";
 import { pool } from "@/lib/db";
 import { dailyLimit } from "@/lib/usage";
 import { loadSettings, settings } from "@/lib/settings";
@@ -42,22 +43,15 @@ async function metrics(): Promise<Metrics> {
 
 /** Email the admins about newly opened (or worsened) alerts. Needs RESEND_API_KEY; otherwise alerts show in the console only. */
 async function notify(alerts: Firing[]) {
-  const key = process.env.RESEND_API_KEY;
   const to = process.env.ALERT_EMAILS ? process.env.ALERT_EMAILS.split(",").map((s) => s.trim()).filter(Boolean) : await adminEmails();
-  if (!key || !to.length || !alerts.length) return false;
+  if (!process.env.RESEND_API_KEY || !to.length || !alerts.length) return false;
   const worst = alerts.some((a) => a.level === "critical") ? "🔴" : "🟠";
   const base = process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL || "";
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.ALERT_FROM || "Loudycat alerts <onboarding@resend.dev>",
+  return sendMail(process.env.ALERT_FROM || "Loudycat alerts <onboarding@resend.dev>", {
       to,
       subject: `${worst} Loudycat: ${alerts.length === 1 ? alerts[0].title : `${alerts.length} new alerts`}`,
       text: [...alerts.map((a) => `${a.level.toUpperCase()}: ${a.title}\n${a.detail}`), base ? `Open the console: ${base}/admin/alerts` : ""].filter(Boolean).join("\n\n"),
-    }),
-  }).catch(() => null);
-  return !!res?.ok;
+  }).then(() => true, () => false);
 }
 
 let lastRun = 0;

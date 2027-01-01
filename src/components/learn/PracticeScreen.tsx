@@ -31,7 +31,7 @@ export function PracticeScreen() {
         <Door href="/free-talk" tone="lilac" title="Free talk" about="Talk with an AI partner" next={scene ? `Next: ${scene.title}` : "Every situation is done"} picture="/talk/maya-chat.webp" wide />
         <Door href="/story" tone="mint" title="Stories" about="Follow a little play" next={story ? `Next: ${story.title}` : "All your stories are read"} picture="/cast/sunny-read.webp" />
         <Door href="/sound-clinic" tone="peach" title="Sound clinic" about="Train one sound at a time" next={isPassed(sound, sounds) ? "Every sound is done" : `Today: ${sound.title}`} picture="/cast/pip-listen.webp" />
-        {course === "ja" && <Door href="/kana" tone="butter" title="Kana" about="Hear and read the Japanese letters" next={`Now: ${kanaFor(units.find((u) => u.status === "current")?.id ?? units.length).map((s) => s.title).join(" and ")}`} picture="/cast/maya-talk.webp" />}
+        {course === "ja" && <Door href="/kana" tone="butter" title="Kana" about="Read and write the Japanese letters" next={`Now: ${kanaFor(units.find((u) => u.status === "current")?.id ?? units.length).map((s) => s.title).join(" and ")}`} picture="/cast/maya-talk.webp" />}
       </ul>
     </StagePage>
   );

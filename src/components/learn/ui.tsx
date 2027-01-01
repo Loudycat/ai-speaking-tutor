@@ -132,7 +132,7 @@ function Sidebar({ current }: { current: NavKey }) {
             {it.key === "progress" && <span aria-hidden="true" className="mx-2 my-1 h-0.5 bg-side-line" />}
             <Link href={it.href} aria-current={it.key === current ? "page" : undefined} title={mini ? it.label : undefined} className={itemClass(it.key === current)}>
               <SideIcon name={it.clay} /> <span className="mini:sr-only">{it.label}</span>
-              {it.key === "review" && due > 0 && <span className="ml-auto grid h-[26px] min-w-[26px] place-items-center rounded-full bg-[#ffc914] px-1.5 text-[15px] leading-none text-[#23193f] mini:absolute mini:-top-0.5 mini:-right-1 mini:h-[22px] mini:min-w-[22px] mini:px-1 mini:text-[13px]">{due}<span className="sr-only"> due</span></span>}
+              {it.key === "review" && due > 0 && <span className="ml-auto grid h-[26px] min-w-[26px] place-items-center rounded-full bg-[#ffc914] px-1.5 text-[0.9375rem] leading-none text-[#23193f] mini:absolute mini:-top-0.5 mini:-right-1 mini:h-[22px] mini:min-w-[22px] mini:px-1 mini:text-[0.8125rem]">{due}<span className="sr-only"> due</span></span>}
             </Link>
           </Fragment>
         ))}
@@ -159,7 +159,7 @@ function LearnerCard({ on }: { on: boolean }) {
           <span aria-hidden="true" className="grid size-[42px] shrink-0 place-items-center rounded-full bg-[#ece6ff] font-display text-xl leading-none text-[#4a24a6]">{(name || "Guest").charAt(0).toUpperCase()}</span>
           <span className="min-w-0 flex-1 leading-tight mini:sr-only">
             <span className="block truncate text-lg leading-tight font-bold">{name || "Guest"}</span>
-            <span className="block truncate text-[15px]">{meta.language}, {meta.level}</span>
+            <span className="block truncate text-[0.9375rem]">{meta.language}, {meta.level}</span>
           </span>
         </button>
         {open && (
@@ -186,9 +186,9 @@ function LearnerCard({ on }: { on: boolean }) {
 /** Phone top bar: the name, a streak flame and today's minutes, and your avatar. On a narrow phone the two counts lose their boxes. */
 function PhoneTop() {
   const { today } = useCourse();
-  const pill = "inline-flex h-11 items-center gap-1.5 rounded-2xl border-2 border-line bg-surface pr-3 pl-1.5 font-display text-lg font-extrabold tracking-[0.04em] max-[379px]:gap-0.5 max-[379px]:border-0 max-[379px]:bg-transparent max-[379px]:px-0 max-[379px]:text-[16px] max-[379px]:tracking-normal";
+  const pill = "inline-flex h-11 items-center gap-1.5 rounded-2xl border-2 border-line bg-surface pr-3 pl-1.5 font-display text-lg font-extrabold tracking-[0.04em] max-[379px]:gap-0.5 max-[379px]:border-0 max-[379px]:bg-transparent max-[379px]:px-0 max-[379px]:text-[1rem] max-[379px]:tracking-normal";
   return (
-    <header className={cx(pageClass, "flex items-center justify-between gap-2 pt-[calc(var(--safe-top)+0.75rem)]")}>
+    <header className={cx(pageClass, "steady flex items-center justify-between gap-2 pt-[calc(var(--safe-top)+0.75rem)]")}>
       <Link href="/course" className="flex min-h-11 items-center whitespace-nowrap">
         <span className="font-display text-xl text-accent-ink min-[430px]:text-2xl">Loudycat</span>
       </Link>
@@ -257,7 +257,7 @@ export function PictureButton({ span, picture, title, blurb, tag, disabled, onCl
         : <span className="pointer-events-none absolute right-3 -bottom-3 flex h-[68%] gap-1 sm:right-8">{picture.map((src, i) => <Image key={src} src={src} alt="" width={512} height={512} unoptimized loading="eager" draggable={false} className={cx("h-full w-auto select-none", i === 1 && "-scale-x-100")} />)}</span>}
       <span className="relative block font-display text-lg leading-tight sm:text-xl">{title}</span>
       {/* A narrow box in a narrow window has no room for this above the picture. */}
-      <span className={cx("relative mt-0.5 block text-[15px] leading-snug", span === "col-span-2" && "max-sm:sr-only lg:max-xl:sr-only max-w-full short:truncate")}>{blurb}</span>
+      <span className={cx("relative mt-0.5 block text-[0.9375rem] leading-snug", span === "col-span-2" && "max-sm:sr-only lg:max-xl:sr-only max-w-full short:truncate")}>{blurb}</span>
       {tag && <span className="relative mt-auto rounded-full bg-[#4a24a6] px-2.5 py-0.5 text-sm font-bold">{tag}</span>}
     </button>
   );
@@ -342,7 +342,7 @@ export function Banner({ title, note, kind = "maya", mood = "happy", action, art
 export function AudioButtons({ text, who = "maya", className, icons, locale }: { text: string; who?: BuddyKind; className?: string; icons?: boolean; locale?: string }) {
   const say = (slow: boolean) => (locale ? speakIn(locale, text, slow) : speakAs(who, text, slow));
   const label = icons ? "sr-only" : undefined;
-  const b = "inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3.5 text-[15px] font-bold text-accent-ink shadow-[3px_3px_0_var(--color-line)] transition-[translate,box-shadow] duration-fast hover:translate-x-[1.5px] hover:translate-y-[1.5px] hover:shadow-[1.5px_1.5px_0_var(--color-line)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+  const b = "inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3.5 text-[0.9375rem] font-bold text-accent-ink shadow-[3px_3px_0_var(--color-line)] transition-[translate,box-shadow] duration-fast hover:translate-x-[1.5px] hover:translate-y-[1.5px] hover:shadow-[1.5px_1.5px_0_var(--color-line)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
   return (
     <span className={cx("inline-flex gap-2", className)}>
       <button type="button" onClick={() => say(false)} className={b}>
@@ -366,22 +366,22 @@ export function CantSpeakButton({ onPaused, disabled, label = "Can’t speak now
 
 /** Shown in place of the microphone while speaking is paused, or while the device is offline. */
 export function SpeakingPaused({ note, className }: { note?: string; className?: string }) {
-  const { paused, untilLabel, resume } = useSpeakingPause();
+  const { paused, off, untilLabel, resume } = useSpeakingPause();
   const online = useOnline();
   if (!paused && !online) {
     return (
       <div role="status" className={cx("rounded-2xl bg-surface-2 px-4 py-3 text-left", className)}>
         <p className="font-bold">You’re offline</p>
         {note && <p className="text-ink-muted">{note}</p>}
-        <p className="mt-1 text-[15px] text-ink-muted">Checking your speech needs the internet. The microphone comes back when you reconnect.</p>
+        <p className="mt-1 text-[0.9375rem] text-ink-muted">Checking your speech needs the internet. The microphone comes back when you reconnect.</p>
       </div>
     );
   }
   return (
     <div role="status" className={cx("rounded-2xl bg-surface-2 px-4 py-3 text-left", className)}>
-      <p className="font-bold">Speaking is paused until {untilLabel}</p>
+      <p className="font-bold">{off ? "Speaking exercises are off" : `Speaking is paused until ${untilLabel}`}</p>
       {note && <p className="text-ink-muted">{note}</p>}
-      <button type="button" onClick={resume} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-bold text-accent-ink hover:underline">
+      <button type="button" onClick={resume} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-bold text-accent-ink hover:underline">
         <Icon name="mic" size={16} /> Turn speaking back on
       </button>
     </div>
@@ -415,7 +415,7 @@ export function FlowBar({ exit, title, progress, right }: { exit: string; title:
 
 export function Chip({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "good" | "warn" | "blue" }) {
   const t = { plain: "bg-surface-2 text-ink-muted", good: "bg-success-soft text-success", warn: "bg-warning-soft text-warning", blue: "bg-primary-soft text-accent-ink" }[tone];
-  return <span className={cx("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[14px] font-bold", t)}>{children}</span>;
+  return <span className={cx("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.875rem] font-bold", t)}>{children}</span>;
 }
 
 /** The round mark before something you can do: a check, or a lock for what comes next. */

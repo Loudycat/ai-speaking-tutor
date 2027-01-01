@@ -77,7 +77,7 @@ function Ask({ turn: { card, again }, voice, top, onRate, onRemove }: { turn: Tu
     setProblem(null);
     const r = await listen();
     if (!r.ok) { setProblem(listenMessage[r.reason]); return; }
-    const s = scoreSpeech(card.es, r.alternatives);
+    const s = scoreSpeech(card.es, r.alternatives, lang);
     setLast(s);
     if (!shown) { setFirst(s); setShown(true); }
     if (s.score >= GOOD) sfx.right(); else sfx.miss();

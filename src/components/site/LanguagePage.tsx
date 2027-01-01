@@ -43,6 +43,7 @@ export function LanguagePage({ id, phrases }: { id: CourseId; /** The first thin
         <section aria-labelledby="try-title" className={wrap}>
           <SectionHead id="try-title" title={`Say something in ${courseName(meta)}`} note="From the first unit. Hear it, then say it: no account needed." />
           <TryPhrases phrases={phrases} locale={meta.locale} lang={meta.htmlLang} />
+          {id === "ja" && <p className="mt-6 text-[17px]">New to the letters? <Link href="/hiragana-katakana-chart" className="font-bold text-primary underline underline-offset-4">Hear every hiragana and katakana</Link></p>}
         </section>
       </Block>
 

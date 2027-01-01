@@ -6,8 +6,8 @@ import { pool } from "@/lib/db";
  * (password hashes, tokens) are never exported.
  *
  * Deleting the "user" row removes, by foreign key: logins, sessions, progress,
- * synced practice data (incl. what Maya remembers), Premium, friends, friend
- * code, nudges and reminders. Usage counts and pending sign-in codes have no
+ * synced practice data (incl. what Maya remembers), Premium, subscription, friends, friend
+ * code, nudges, reminders and where they came from. Usage counts and pending sign-in codes have no
  * foreign key, so they are deleted here explicitly.
  */
 
@@ -17,7 +17,7 @@ export async function exportAccount(userId: string) {
   const one = async (sql: string) => (await pool.query(sql, [userId])).rows;
   const [user] = await one(`select "id","name","email","emailVerified","image","createdAt","updatedAt" from "user" where "id" = $1`);
   if (!user) return null;
-  const [progress, learnerData, entitlement, friends, friendCode, nudges, aiUsage, reminders, logins, sessions] = await Promise.all([
+  const [progress, learnerData, entitlement, friends, friendCode, nudges, aiUsage, reminders, logins, sessions, source, subscription] = await Promise.all([
     one(`select "data","updatedAt" from "progress" where "userId" = $1`),
     one(`select "namespace","data","updatedAt" from "learnerData" where "userId" = $1`),
     one(`select "plan","until","createdAt" from "entitlement" where "userId" = $1`),
@@ -28,18 +28,20 @@ export async function exportAccount(userId: string) {
     one(`select "hour","timeZone","createdAt" from "reminder" where "userId" = $1`),
     one(`select "providerId","createdAt" from "account" where "userId" = $1`),
     one(`select "createdAt","expiresAt","userAgent" from "session" where "userId" = $1 order by "createdAt" desc`),
+    one(`select "source","createdAt" from "signupSource" where "userId" = $1`),
+    one(`select "plan","status","cancels","date","trialed","createdAt","updatedAt" from "subscription" where "userId" = $1`),
   ]);
   return {
     exportedAt: new Date().toISOString(),
-    user, progress: progress[0] ?? null, learnerData, entitlement: entitlement[0] ?? null,
-    friends, friendCode: friendCode[0] ?? null, nudges, aiUsage, reminders, logins, sessions,
+    user, progress: progress[0] ?? null, learnerData, entitlement: entitlement[0] ?? null, subscription: subscription[0] ?? null,
+    friends, friendCode: friendCode[0] ?? null, nudges, aiUsage, reminders, logins, sessions, cameFrom: source[0] ?? null,
   };
 }
 
 /** Deletes the account and everything tied to it. Run inside a transaction (q). */
 export async function deleteAccountData(q: Q, who: { id: string; email: string }) {
   await q(`delete from "aiUsage" where "subject" in ($1, $2, $3)`, [`u:${who.id}`, `u:${who.id}|speech`, `u:${who.id}|voice`]);
-  await q(`delete from "verification" where "identifier" = $1`, [who.email]);
+  await q(`delete from "verification" where "identifier" = $1 or "value" = $2`, [who.email, who.id]); // also links to reset the password
   await q(`delete from "user" where "id" = $1`, [who.id]);
 }
 

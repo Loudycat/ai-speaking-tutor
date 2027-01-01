@@ -6,6 +6,7 @@ import { activeCourseId, onCourseChange } from "@/lib/courseStore";
 import { openLivePlayer, type LivePlayer } from "@/lib/livePlayer";
 import { wavOf } from "@/lib/pcm";
 import { isPremium } from "@/lib/plan";
+import { getCurrentSaved } from "@/lib/progressStore";
 import { spokenText } from "@/lib/textNorm";
 
 /*
@@ -52,6 +53,8 @@ if (typeof window !== "undefined") {
   onCourseChange(() => void loadManifest(activeCourseId()));
 }
 const audioDir = (c: CourseId) => `/audio/${c}/`;
+/** "Slower" in Settings: easier to follow, and still sounds natural. */
+const SLOWER = 0.85;
 /** Keeps the characters apart in the browser's voice too. */
 const PITCH: Record<BuddyKind, number> = { maya: 1, pip: 0.7, sunny: 1.4, momo: 1.15 };
 
@@ -172,14 +175,19 @@ export function speakIn(locale: string, text: string, slow = false) {
 /**
  * Say `text` in the course's language in a character's voice, normal or slow. `onEnd` runs
  * when it has finished, or right away if this browser can't speak. `faster` speeds the
- * playback up (1.2 is a fifth faster).
+ * playback up (1.2 is a fifth faster). Without `slow` or `faster`, the line follows
+ * "Voice speed" in Settings: Slower plays the normal recording a little slower, Slowest plays
+ * the slow one. Live lines have only two speeds, so either asks for the slow one.
  */
-export function speakAs(who: BuddyKind, text: string, slow = false, onEnd?: () => void, faster = 1) {
+export function speakAs(who: BuddyKind, text: string, slow = false, onEnd?: () => void, faster?: number) {
   if (typeof window === "undefined") { onEnd?.(); return; }
   stopSpeaking();
   const c = activeCourseId();
   // Until the course's list of recordings is here we can't tell what is recorded, so don't pay Gemini to say it again.
-  say({ who, text, slow, locale: getCourse(c).meta.locale, clip: clipFor(text, slow, who), askGemini: !!manifests[c], onEnd, faster });
+  const speed = slow || faster !== undefined ? "normal" : getCurrentSaved().voiceSpeed;
+  const clip = clipFor(text, slow || speed === "slowest", who);
+  if (clip && speed === "slower") clip.rate *= SLOWER;
+  say({ who, text, slow: slow || speed !== "normal", locale: getCourse(c).meta.locale, clip, askGemini: !!manifests[c], onEnd, faster });
 }
 
 type Line = { who: BuddyKind; text: string; slow: boolean; locale: string; clip: { file: string; rate: number } | null; /** Gemini may say it if there's no recording. */ askGemini: boolean; onEnd?: () => void; faster?: number };

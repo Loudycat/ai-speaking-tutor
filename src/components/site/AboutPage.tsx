@@ -54,7 +54,7 @@ export function AboutPage() {
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {cast.map(([kind, name, line]) => (
                 <li key={kind} className={cx(card, "text-center")}>
-                  <Cast kind={kind} mood="happy" className="mx-auto w-36" />
+                  <Cast lazy kind={kind} mood="happy" className="mx-auto w-36" />
                   <h3 className="mt-3 font-display text-[28px] leading-tight font-bold">{name}</h3>
                   <p className="mt-2 text-[17px] leading-[26px] text-ink-muted">{line}</p>
                 </li>

@@ -3,7 +3,7 @@ import { AppServices } from "@/components/AppServices";
 import { DevCorner } from "@/components/dev/DevCorner";
 import { InlineScript } from "@/components/layout/InlineScript";
 import { COURSE_STORAGE_KEY, COURSES, DEFAULT_COURSE } from "@/lib/course";
-import { STORAGE_KEYS } from "@/lib/htmlAttributeStore";
+import { STORAGE_KEYS, TEXT_SIZES } from "@/lib/htmlAttributeStore";
 import { locales } from "@/lib/i18n";
 import { moveOldStorage } from "@/lib/oldName";
 import { APP_NAME, SITE_URL } from "@/lib/site";
@@ -15,7 +15,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description: "Speak Spanish, French, Italian, German, Portuguese, English or Japanese out loud with a friendly AI tutor. Short lessons, role-plays and clear corrections. Start free.",
+  description: "Speak Spanish, French, Italian, German, Portuguese, English or Japanese out loud with a friendly AI tutor. Short lessons and clear corrections. Start free.",
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: APP_NAME, url: "./" }, // the title, description and picture come from each page
   appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
@@ -33,11 +33,12 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint: applies the saved (or system) theme and saved
- * language to <html> so there's no light→dark flash. React hooks then read
+ * Runs before first paint: applies the saved (or system) theme
+ * to <html> so there's no light→dark flash. React hooks then read
  * these attributes (see src/lib/htmlAttributeStore.ts). `?theme=dark` and
  * `?lang=vi` in the URL override them for that visit without saving, so a
  * link can open a page in a given theme or language (handy on a phone).
+ * A chosen text size gets data-text (see src/hooks/useTextSize.ts).
  * A minimized sidebar gets data-sidebar="mini" (see src/hooks/useSidebar.ts).
  * A learner of a course other than the default gets data-course, which keeps
  * the page hidden until it is drawn in their course (see courseStore.ts),
@@ -54,8 +55,10 @@ d.setAttribute("data-theme",t);
 */
 var q=new URLSearchParams(location.search);
 d.setAttribute("data-theme","light");
-var l=localStorage.getItem(${JSON.stringify(STORAGE_KEYS.locale)});
-if(q.get("lang")){l=q.get("lang");}
+/* The app is in English only for now, so a saved language isn't applied: it would make screen readers read English in another voice. To bring it back: var l=q.get("lang")||localStorage.getItem(${JSON.stringify(STORAGE_KEYS.locale)}); */
+var l=q.get("lang");
+var z=localStorage.getItem(${JSON.stringify(STORAGE_KEYS.textSize)});
+if(${JSON.stringify(TEXT_SIZES)}.indexOf(z)>-1){d.setAttribute("data-text",z);}
 if(${JSON.stringify(locales)}.indexOf(l)>-1){d.setAttribute("lang",l);}
 if(localStorage.getItem(${JSON.stringify(STORAGE_KEYS.sidebar)})==="mini"){d.setAttribute("data-sidebar","mini");}
 var c=localStorage.getItem(${JSON.stringify(COURSE_STORAGE_KEY)});

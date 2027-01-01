@@ -18,7 +18,7 @@ Until then, test with **English speakers learning the Portuguese of Portugal**: 
 2. A native speaker has read the Portuguese (Portugal) course.
 3. The microphone has been tried on a real iPhone and a real Android phone.
 4. The daily AI limits are back to normal numbers. A video that does well could otherwise cost a lot in one day.
-5. Each creator has a link of their own, so we can see who came from where.
+5. Each creator has a link of their own, so we can see who came from where: the address with `?from=` and their name, like `loudycat.com/?from=ana`. The console's Overview then counts the learners it brought.
 
 ### Who to ask
 
@@ -29,6 +29,8 @@ Three to five people who already film their life in Portugal or their language l
 1. **"I order in Portuguese for the first time."** They practise the café unit in the morning and order for real in the afternoon. The real order is the ending.
 2. **"The sounds nobody tells you about."** Portugal swallows its vowels. They say a word, compare with the recording, and try again.
 3. **"Seven days, one lesson a day."** Day 1 and day 7, the same sentence, side by side.
+
+Ten more, written out shot by shot: [video scripts](video-scripts.md).
 
 They say what they really think, including what they didn't like. Paid videos are marked as paid, which the law asks for in most countries.
 

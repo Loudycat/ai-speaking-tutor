@@ -5,10 +5,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { useAccount } from "@/lib/account";
-import { usePremium } from "@/lib/premium";
 import { authClient } from "@/lib/auth-client";
 import { clearDevice } from "@/lib/progressStore";
 import { clearLearner } from "@/lib/learnerSync";
+import { EmailRow, NameRow, PasswordRow } from "./SignIn";
+import { PlanRow } from "./PlanRow";
 import { Row, Section } from "./shared";
 
 /** Download or delete the signed-in learner's account (the server does both; see /api/account). */
@@ -58,19 +59,35 @@ function YourData({ email }: { email: string }) {
   );
 }
 
-export function AccountSection() {
+/** For a phone that was lost, or a computer that isn't theirs. */
+function OtherDevicesRow() {
+  const [state, setState] = useState<"idle" | "busy" | "done" | "failed">("idle");
+  const run = async () => {
+    setState("busy");
+    const res = await authClient.revokeOtherSessions().catch(() => null);
+    setState(res && !res.error ? "done" : "failed");
+  };
+  return (
+    <Row label="Other devices" hint={state === "failed" ? "That didn’t work. Check your connection and try again." : "Lost a phone, or used a shared computer? Log out everywhere except here."}>
+      {state === "done" ? <span role="status" className="font-bold text-success">Logged out everywhere else</span>
+        : <Button variant="secondary" size="lg" disabled={state === "busy"} onClick={() => void run()}>{state === "busy" ? "One moment…" : "Log out other devices"}</Button>}
+    </Row>
+  );
+}
+
+/** `canEmail`: the server can send the emails that changing the address and a forgotten password need. */
+export function AccountSection({ canEmail }: { canEmail: boolean }) {
   const { user, signedIn, pending } = useAccount();
-  const premium = usePremium();
   const router = useRouter();
   return (
+    <>
     <Section id="account" title="Account">
       {pending ? <p className="text-ink-muted">Loading…</p> : signedIn && user ? (
         <>
-          <Row label="Name"><span className="text-lg">{user.name}</span></Row>
-          <Row label="Plan"><span className={premium ? "inline-flex items-center gap-1 rounded-full bg-warning-soft px-3 py-1 font-bold text-warning" : "text-lg text-ink-muted"}>{premium ? "★ Premium" : "Free"}</span></Row>
-          <Row label="Email" hint="Used to sign in"><span className="text-lg">{user.email}</span></Row>
-          <Row label="Log out" hint="Your progress stays saved in your account"><Button variant="secondary" size="lg" onClick={async () => { await authClient.signOut(); router.push("/"); }}>Log out</Button></Row>
-          <YourData email={user.email} />
+          <NameRow name={user.name} />
+          <PlanRow userId={user.id} />
+          {canEmail ? <EmailRow email={user.email} /> : <Row label="Email" hint="Used to sign in"><span className="text-lg break-all">{user.email}</span></Row>}
+          <Row label="Log out" hint="On this device. Your progress stays saved in your account."><Button variant="secondary" size="lg" onClick={async () => { await authClient.signOut(); router.push("/"); }}>Log out</Button></Row>
         </>
       ) : (
         <Row label="You’re learning as a guest" hint="Create a free account to save your progress and use it on any device">
@@ -81,5 +98,12 @@ export function AccountSection() {
         </Row>
       )}
     </Section>
+    {signedIn && user && (
+      <>
+        <Section id="security" title="Security"><PasswordRow email={user.email} canReset={canEmail} /><OtherDevicesRow /></Section>
+        <Section id="data" title="Your data"><YourData email={user.email} /></Section>
+      </>
+    )}
+    </>
   );
 }

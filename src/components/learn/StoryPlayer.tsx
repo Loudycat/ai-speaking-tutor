@@ -10,13 +10,14 @@ import { useActiveCourse } from "@/lib/courseStore";
 import { listenMessage, useCanListen } from "@/lib/listen";
 import { useOnline } from "@/lib/online";
 import { useOpenPractice } from "@/lib/practiceClock";
-import { addToReview } from "@/lib/progressStore";
+import { addToReview, getCurrentSaved } from "@/lib/progressStore";
 import { sfx } from "@/lib/sfx";
 import { useSpeakingPause } from "@/lib/speakingPause";
 import { bareWord, isName, peopleIn, stepsOf, wordsIn } from "@/lib/storySteps";
 import { recordQuiz, recordReadAloud, understood, useStories } from "@/lib/storyStore";
 import { ProgressBar } from "./LessonStep";
 import { Foot, Frame, Go, Heard, helpName, MicButton, Said, Tool, Top, useSayLine, useVoice, WordChips, type VoiceControl } from "./Player";
+import { ShareButton } from "./Share";
 import { Asks, Scene, type Player } from "./Scene";
 import { SpeakingPaused } from "./ui";
 
@@ -164,6 +165,7 @@ export function StoryPlayer({ story, next, onExit, onNext }: { story: Story; nex
           <h1 className="font-display text-3xl leading-tight text-balance sm:text-4xl">{right === total ? "You followed the whole story" : pct >= 67 ? "You got the main points" : "Give it one more listen"}</h1>
           <p className="mt-2 text-lg">{right} of {total} questions right{acted !== null && `, and ${acted}% of your lines came through`}.</p>
           {pct >= 67 && next && <p className="mt-1 text-ink-muted">Up next: {next.title}</p>}
+          {pct >= 67 && <ShareButton className="mt-4" label="Share it with a friend" title={`I followed a whole story in ${meta.language}`} note={acted === null ? story.title : `${story.title}. I played a part too.`} people={names.map((n) => `${voiceOf(n)}-cheer`)} />}
           {tapped.length > 0 && (
             <section aria-labelledby="tapped" className="mt-6">
               <h2 id="tapped" className="font-bold">Words you looked up</h2>
@@ -272,7 +274,7 @@ function WholeStory({ story, onBack, voice, voiceOf, words, meaning, saved, onSa
 }) {
   const { glossary, meta } = useActiveCourse();
   const [now, setNow] = useState<number | null>(null);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(() => (getCurrentSaved().voiceSpeed === "normal" ? 1 : 0)); // starts where Settings says, then the buttons decide
   const [english, setEnglish] = useState(false);
   const [hidden, setHidden] = useState(false);
   const used = wordsIn(story.lines, glossary);

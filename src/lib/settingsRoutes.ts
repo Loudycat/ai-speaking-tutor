@@ -3,7 +3,7 @@ export const SETTINGS_SECTIONS = [
   { id: "account", label: "Account", title: "Account" },
   { id: "learning", label: "Learning", title: "Learning" },
   { id: "reminders", label: "Reminders", title: "Reminders" },
-  { id: "sound", label: "Sound", title: "Sound" },
+  { id: "sound", label: "Voice and sound", title: "Voice and sound" },
   { id: "appearance", label: "Appearance", title: "Appearance" },
   { id: "memory", label: "Memory", title: "What Maya remembers" },
   { id: "progress", label: "Progress", title: "Start the course again" },

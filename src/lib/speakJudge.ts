@@ -8,9 +8,9 @@ import { fallbackVerdict, instantVerdict, type SpeakTask, type SpeakVerdict } fr
  * on the device, so the learner can always carry on.
  */
 export async function judgeSpeech(task: SpeakTask): Promise<SpeakVerdict> {
-  const instant = instantVerdict(task);
+  const instant = instantVerdict(task, activeCourseId());
   if (instant) return instant;
-  if (!isPremium() || (typeof navigator !== "undefined" && !navigator.onLine)) return fallbackVerdict(task);
+  if (!isPremium() || (typeof navigator !== "undefined" && !navigator.onLine)) return fallbackVerdict(task, activeCourseId());
   try {
     const res = await fetch("/api/speak-check", {
       method: "POST",
@@ -19,9 +19,9 @@ export async function judgeSpeech(task: SpeakTask): Promise<SpeakVerdict> {
       signal: AbortSignal.timeout(8000),
     });
     const v = (await res.json()) as Partial<SpeakVerdict>;
-    if (!res.ok || typeof v.ok !== "boolean") return fallbackVerdict(task);
+    if (!res.ok || typeof v.ok !== "boolean") return fallbackVerdict(task, activeCourseId());
     return { ok: v.ok, feedback: v.feedback ?? "", correction: v.correction ?? null, by: v.by ?? "ai" };
   } catch {
-    return fallbackVerdict(task);
+    return fallbackVerdict(task, activeCourseId());
   }
 }

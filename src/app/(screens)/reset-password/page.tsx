@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { ResetPasswordScreen } from "@/components/learn/PasswordScreens";
+import { ResetScreen } from "@/components/learn/PasswordHelp";
 
-export const metadata: Metadata = { title: "Choose a new password", referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Choose a new password" };
 
-type Props = { searchParams: Promise<{ token?: string | string[] }> };
-
-/** The email's link lands here with ?token=, or ?error= when it has expired or was already used. */
-async function Reset({ searchParams }: Props) {
-  const { token } = await searchParams;
-  return <ResetPasswordScreen token={typeof token === "string" ? token : null} />;
-}
-
-export default function Page(props: Props) {
-  return <Suspense fallback={null}><Reset {...props} /></Suspense>;
+export default function Page() {
+  return <ResetScreen />;
 }

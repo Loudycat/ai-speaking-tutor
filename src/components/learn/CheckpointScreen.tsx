@@ -249,7 +249,7 @@ function Play(p: {
 
   const check = (alternatives: string[], wrote = false) => {
     if (p.ai) { setProblem(null); setTyped(""); p.onAnswer(alternatives[0]); return; } // the grader decides, not a keyword list
-    if (heardAny(alternatives, cur.keys)) {
+    if (heardAny(alternatives, cur.keys, meta.id)) {
       sfx.right();
       setProblem(null); setMisses(0); setTyped("");
       p.onAnswer(alternatives[0]);
@@ -275,7 +275,7 @@ function Play(p: {
         {checkpoint.tasks.map((k) => {
           const ok = p.done.includes(k.id);
           return (
-            <li key={k.id} className={cx("flex items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-[15px] font-bold", ok ? "border-success bg-success-soft text-success" : "border-line bg-surface text-ink-muted")}>
+            <li key={k.id} className={cx("flex items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-[0.9375rem] font-bold", ok ? "border-success bg-success-soft text-success" : "border-line bg-surface text-ink-muted")}>
               <span className={cx("grid size-5 place-items-center rounded-full", ok ? "bg-success text-bg" : "border-2 border-control")}>{ok && <Icon name="check" size={12} strokeWidth={3.5} />}</span>
               {k.label}
             </li>
@@ -292,7 +292,7 @@ function Play(p: {
             <p className="text-sm font-bold text-ink-muted">{checkpoint.who.charAt(0).toUpperCase() + checkpoint.who.slice(1)} says</p>
             <p lang={meta.htmlLang} className="font-display text-3xl leading-tight sm:text-4xl">{lastWaiter?.es}</p>
             {lastWaiter?.en && <p className="mt-1 text-ink-muted">{lastWaiter.en}</p>}
-            {lastWaiter && <button type="button" onClick={() => speakAs(checkpoint.kind, lastWaiter.es, true)} className="mt-2 inline-flex items-center gap-1.5 text-[15px] font-bold text-accent-ink"><Icon name="play" size={14} /> Hear it again</button>}
+            {lastWaiter && <button type="button" onClick={() => speakAs(checkpoint.kind, lastWaiter.es, true)} className="mt-2 inline-flex items-center gap-1.5 text-[0.9375rem] font-bold text-accent-ink"><Icon name="play" size={14} /> Hear it again</button>}
             <span aria-hidden="true" className="absolute bottom-6 -left-2.5 size-4 rotate-45 border-b-2 border-l-2 border-line bg-surface" />
           </div>
         </div>

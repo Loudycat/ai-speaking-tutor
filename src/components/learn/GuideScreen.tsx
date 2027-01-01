@@ -89,7 +89,7 @@ function Book({ unitId }: { unitId: number }) {
                   <dt className="text-ink-muted">{other}</dt>
                   <dd lang={meta.htmlLang}>{r.latam}</dd>
                 </dl>
-                {r.note && <p className="mt-2 text-[15px] text-ink">{r.note}</p>}
+                {r.note && <p className="mt-2 text-[0.9375rem] text-ink">{r.note}</p>}
               </li>
             ))}
           </ul>
@@ -116,7 +116,7 @@ function Book({ unitId }: { unitId: number }) {
 
       <nav aria-label="Guidebook pages" className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
         <div>{i > 0 && <button type="button" onClick={() => turn(i - 1)} className={cx(button, key, purple)}><Icon name="back" size={18} /> Back</button>}</div>
-        <p className="text-[15px] text-ink-muted">Page {i + 1} of {pages.length}</p>
+        <p className="text-[0.9375rem] text-ink-muted">Page {i + 1} of {pages.length}</p>
         <div className="justify-self-end">{i < pages.length - 1 && <button type="button" onClick={() => turn(i + 1)} className={cx(button, key, purple)}>Next <Icon name="back" size={18} className="rotate-180" /></button>}</div>
       </nav>
     </>

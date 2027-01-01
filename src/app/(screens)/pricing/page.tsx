@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { billingReady } from "@/lib/polar";
 import { PricingPage } from "@/components/site/PricingPage";
 
 export const metadata: Metadata = {
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PricingPage />;
+  return <PricingPage trial={billingReady()} />;
 }

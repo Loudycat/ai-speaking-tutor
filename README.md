@@ -45,12 +45,6 @@ for the live site (where `BETTER_AUTH_URL` must be the live address). Google
 won't redirect to a phone's network address (`192.168.x.x`), so test Google
 sign-in on `localhost` or the live site.
 
-**Password reset:** "Forgot password?" emails a link through Resend. Set
-`RESEND_API_KEY`, and `EMAIL_FROM` with a domain you have verified in Resend
-(without one, Resend only delivers to your own address). With no key,
-development prints the link in the terminal and the live site says reset isn't
-available yet.
-
 **Free learners cost nothing to serve:** they get one lesson, reviews and the phrasebook. Every
 paid route goes through `aiGate` (`src/lib/usage.ts`), which refuses anyone
 without Premium. To test Premium, give your account Premium in the admin
@@ -89,11 +83,50 @@ allow Node through the firewall the first time it asks.
 to any URL, e.g. `/course?theme=dark&lang=pt`. It applies to that
 visit only and doesn't change your saved choice.
 
+**Payments (Polar):** Premium is sold through [Polar](https://polar.sh). Until its
+four values are set, nobody can buy anything and the plan page says so. To switch it on:
+
+1. Make an organization in [Polar's sandbox](https://sandbox.polar.sh) (test cards only)
+   and an access token with the scopes for products, webhooks, checkouts, customer sessions
+   and customers. Put it in `.env.local` as `POLAR_ACCESS_TOKEN`.
+2. Run `npm run db:migrate`, then `npm run polar:setup -- --url https://your-site.com`.
+   It makes the two plans and the webhook in Polar, and prints the other three values.
+3. Add all four to Vercel, redeploy, and buy a plan with the card `4242 4242 4242 4242`.
+4. For real money, do the same in the real Polar with `POLAR_SERVER=production`. Polar
+   reviews the business first.
+
+What a learner pays is decided by Polar: [`src/lib/billing.ts`](src/lib/billing.ts)
+copies it into the database whenever Polar's webhook says something changed. Polar retires
+an API version after about nine months, so `VERSION` in
+[`src/lib/polar.ts`](src/lib/polar.ts) has to move on now and then.
+
+**Admins:** the console at `/admin` opens for the addresses in `ADMIN_EMAILS`, and those
+added in its Settings. The address must also be confirmed, since anyone can sign up with
+someone else's. It is when the admin signed up with Google, or reset their password by email.
+While the site can't send emails, confirm it by hand. This shows the account first:
+
+```bash
+npm run admin:confirm -- someone@example.com          # changes nothing
+npm run admin:confirm -- someone@example.com --yes    # once you're sure it's their account
+```
+
+**Email (Resend):** learners can reset a forgotten password and change their email once
+emails can be sent. Until then, neither is offered. To switch it on:
+
+1. Make an account at [Resend](https://resend.com), add the site's domain there, and add
+   the DNS records it shows. It can't send to learners from an address on another domain.
+2. Make an API key that may only send. Put it in `RESEND_API_KEY`, and the sender in
+   `EMAIL_FROM`, e.g. `Loudycat <hello@your-site.com>`. `BETTER_AUTH_URL` must be the
+   site's real address, since the links in the emails open it.
+3. Add them to Vercel, redeploy, and try "Forgot your password?" on the sign-in page.
+
+The texts are in [`src/lib/emails.ts`](src/lib/emails.ts). The free plan sends 100 emails a day.
+
 **Search engines and shared links:** [`src/lib/site.ts`](src/lib/site.ts) lists
 the pages meant to be found (they go in the sitemap); every other page is an app
 screen, kept out of results in `next.config.ts`. A new page must go in one of the
-two, or `tests/site.test.ts` fails. Set `NEXT_PUBLIC_APP_URL` to the live address
-(on Vercel it defaults to the project's own domain).
+two, or `tests/site.test.ts` fails. The site's address,
+`SITE_URL`, is in the same file.
 
 ## The app: Loudycat
 

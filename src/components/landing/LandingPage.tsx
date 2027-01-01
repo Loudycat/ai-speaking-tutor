@@ -269,7 +269,7 @@ function ProductBand() {
     <section className={wrap}>
       <div className={cx(band, "grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")} style={{ background: "var(--tint-yellow)" }}>
         <div>
-          <Cast kind="maya" mood="cheer" className="w-32" />
+          <Cast lazy kind="maya" mood="cheer" className="w-32" />
           <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02] font-display font-extrabold tracking-[-0.01em]">Every free talk ends with a recap</h2>
           <Link href="/free-talk" className={cx(buttonClasses("primary", "lg"), "mt-7")}>Try free talk</Link>
           <p className="mt-3 text-[15px] font-bold text-ink-muted">Free talk with Maya comes with Premium.</p>
@@ -315,6 +315,6 @@ const faqs: QA[] = [
   ["Is it really free?", "Your first lesson is, with no account and no card. Premium opens the rest of the course, its checkpoints and stories, the translator and free talk with Maya."],
   ["I’m nervous about speaking. Is that okay?", "That’s who we built it for. Choose “Nervous” and Maya slows down and waits longer for you. Mistakes are expected."],
   ["What level do I need?", "None. Every course starts from zero and goes to about A2. A short level check shows where you stand today."],
-  ["Can I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get a reminder 7 days before renewal."],
+  ["Can I cancel Premium?", "Anytime in Settings. You keep access until the end of the period you paid for, and yearly plans get an email 30 days before they renew."],
   ["What if I can’t talk out loud right now?", "Switch to typing. You still get what we heard and a better way to say it."],
 ];
