@@ -8,6 +8,7 @@ import { useAccount } from "@/lib/account";
 import { authClient } from "@/lib/auth-client";
 import { clearDevice } from "@/lib/progressStore";
 import { clearLearner } from "@/lib/learnerSync";
+import { NameRow, PasswordRow } from "./SignIn";
 import { PlanRow } from "./PlanRow";
 import { Row, Section } from "./shared";
 
@@ -58,18 +59,34 @@ function YourData({ email }: { email: string }) {
   );
 }
 
+/** For a phone that was lost, or a computer that isn't theirs. */
+function OtherDevicesRow() {
+  const [state, setState] = useState<"idle" | "busy" | "done" | "failed">("idle");
+  const run = async () => {
+    setState("busy");
+    const res = await authClient.revokeOtherSessions().catch(() => null);
+    setState(res && !res.error ? "done" : "failed");
+  };
+  return (
+    <Row label="Other devices" hint={state === "failed" ? "That didn’t work. Check your connection and try again." : "Lost a phone, or used a shared computer? Log out everywhere except here."}>
+      {state === "done" ? <span role="status" className="font-bold text-success">Logged out everywhere else</span>
+        : <Button variant="secondary" size="lg" disabled={state === "busy"} onClick={() => void run()}>{state === "busy" ? "One moment…" : "Log out other devices"}</Button>}
+    </Row>
+  );
+}
+
 export function AccountSection() {
   const { user, signedIn, pending } = useAccount();
   const router = useRouter();
   return (
+    <>
     <Section id="account" title="Account">
       {pending ? <p className="text-ink-muted">Loading…</p> : signedIn && user ? (
         <>
-          <Row label="Name"><span className="text-lg">{user.name}</span></Row>
+          <NameRow name={user.name} />
           <PlanRow userId={user.id} />
           <Row label="Email" hint="Used to sign in"><span className="text-lg">{user.email}</span></Row>
-          <Row label="Log out" hint="Your progress stays saved in your account"><Button variant="secondary" size="lg" onClick={async () => { await authClient.signOut(); router.push("/"); }}>Log out</Button></Row>
-          <YourData email={user.email} />
+          <Row label="Log out" hint="On this device. Your progress stays saved in your account."><Button variant="secondary" size="lg" onClick={async () => { await authClient.signOut(); router.push("/"); }}>Log out</Button></Row>
         </>
       ) : (
         <Row label="You’re learning as a guest" hint="Create a free account to save your progress and use it on any device">
@@ -80,5 +97,12 @@ export function AccountSection() {
         </Row>
       )}
     </Section>
+    {signedIn && user && (
+      <>
+        <Section id="security" title="Security"><PasswordRow email={user.email} /><OtherDevicesRow /></Section>
+        <Section id="data" title="Your data"><YourData email={user.email} /></Section>
+      </>
+    )}
+    </>
   );
 }

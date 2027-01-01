@@ -159,7 +159,7 @@ export function FriendsScreen() {
                 </div>
                 {state === "ok" && (
                   <div role="radiogroup" aria-label="Ranking" className="mt-3 inline-flex gap-1 rounded-full bg-surface-2 p-1">
-                    {([["streak", "Streak"], ["week", "Minutes this week"]] as const).map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={board === v} onClick={() => setBoard(v)} className={cx("h-9 rounded-full px-4 text-[15px] font-bold", board === v ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink")}>{l}</button>)}
+                    {([["streak", "Streak"], ["week", "Minutes this week"]] as const).map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={board === v} onClick={() => setBoard(v)} className={cx("h-9 rounded-full px-4 text-[0.9375rem] font-bold", board === v ? "bg-primary text-on-primary" : "text-ink-muted hover:text-ink")}>{l}</button>)}
                   </div>
                 )}
                 {state === "down" ? (

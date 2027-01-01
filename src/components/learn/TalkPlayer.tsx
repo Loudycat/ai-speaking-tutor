@@ -385,9 +385,9 @@ function GoalPills({ goals, reached }: { goals: Goal[]; reached: string[] }) {
   return (
     <>
       <ul aria-label="Your goals" className="hidden min-w-0 gap-2.5 lg:flex">
-        {goals.map((g) => { const ok = reached.includes(g.id); return <li key={g.id} className={cx("flex text-[15px] transition-colors", pill, ok ? "bg-success-soft text-success" : "bg-surface")}><Mark ok={ok} /><span>{g.label}<Reached ok={ok} /></span></li>; })}
+        {goals.map((g) => { const ok = reached.includes(g.id); return <li key={g.id} className={cx("flex text-[0.9375rem] transition-colors", pill, ok ? "bg-success-soft text-success" : "bg-surface")}><Mark ok={ok} /><span>{g.label}<Reached ok={ok} /></span></li>; })}
       </ul>
-      <p className={cx("flex min-w-0 text-[15px] leading-tight lg:hidden", pill, next ? "bg-surface" : "bg-success-soft text-success")}><Mark ok={!next} /><span>{next?.label ?? "All done"}</span>{next && <span className="shrink-0 text-ink-muted"><span className="sr-only">Done: </span>{reached.length}/{goals.length}</span>}</p>
+      <p className={cx("flex min-w-0 text-[0.9375rem] leading-tight lg:hidden", pill, next ? "bg-surface" : "bg-success-soft text-success")}><Mark ok={!next} /><span>{next?.label ?? "All done"}</span>{next && <span className="shrink-0 text-ink-muted"><span className="sr-only">Done: </span>{reached.length}/{goals.length}</span>}</p>
     </>
   );
 }

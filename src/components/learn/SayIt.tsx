@@ -78,7 +78,7 @@ export function SayIt({ ex, onDone, onSkip, onPaused }: { ex: Extract<Ex, { t: "
       left={!finished && (
         <>
           <Button variant="secondary" size="xl" disabled={busy} onClick={onSkip}>Skip</Button>
-          <CantSpeakButton className="max-sm:px-2 max-sm:text-[13px]" disabled={busy} onPaused={onPaused} />
+          <CantSpeakButton className="max-sm:px-2 max-sm:text-[0.8125rem]" disabled={busy} onPaused={onPaused} />
         </>
       )}
       action={<Button variant={toneButton[tone]} size="xl" className="sm:min-w-40" disabled={!finished || busy} onClick={() => onDone(ok)}>Continue</Button>}

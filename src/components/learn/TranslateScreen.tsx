@@ -21,7 +21,7 @@ const MAX = 300;
 type View = "translate" | "phrasebook" | "history";
 const PAGE = 4; // phrases or translations on a page, so a list never outgrows the window
 /** A choice in a row of choices: flat, and filled when picked. */
-const tag = (on: boolean) => cx("h-10 rounded-md px-3.5 text-[15px] font-bold transition-colors duration-fast", on ? "bg-primary text-on-primary" : "bg-primary-soft text-accent-ink hover:bg-line");
+const tag = (on: boolean) => cx("h-10 rounded-md px-3.5 text-[0.9375rem] font-bold transition-colors duration-fast", on ? "bg-primary text-on-primary" : "bg-primary-soft text-accent-ink hover:bg-line");
 /** A list on the page itself: a thin line between the rows, no boxes. */
 const rows = "divide-y-2 divide-rule";
 const heading = "font-display text-3xl text-balance lg:text-4xl";
@@ -48,8 +48,8 @@ function LangPicker({ label, value, onChange, align }: { label: string; value: T
     <div className="relative min-w-0 flex-1" onKeyDown={keys} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
       <button ref={button} type="button" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)} className="flex h-12 w-full items-center gap-2 rounded-md bg-primary-soft pr-3 pl-4 text-left font-bold text-accent-ink transition-colors duration-fast hover:bg-line">
         <span className="min-w-0 flex-1 leading-none">
-          <span className="block text-[11px] font-medium text-ink-muted">{label}</span>
-          <span className="block truncate text-[15px] leading-tight">{translateLangs[value].name}</span>
+          <span className="block text-[0.6875rem] font-medium text-ink-muted">{label}</span>
+          <span className="block truncate text-[0.9375rem] leading-tight">{translateLangs[value].name}</span>
         </span>
         <Icon name="chevron" size={16} className={cx("shrink-0 transition-transform duration-fast", open ? "-rotate-90" : "rotate-90")} />
       </button>
@@ -57,7 +57,7 @@ function LangPicker({ label, value, onChange, align }: { label: string; value: T
         <ul ref={list} role="listbox" aria-label={`Translate ${label.toLowerCase()}`} className={cx("absolute bottom-full z-30 mb-2 grid w-[17rem] grid-cols-2 gap-1 rounded-md border-2 border-line bg-surface p-2 shadow-float", align)}>
           {(Object.keys(translateLangs) as TranslateLang[]).map((id) => (
             <li key={id} role="option" aria-selected={id === value} tabIndex={-1} onClick={() => choose(id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(id); } }}
-              className={cx("flex h-10 cursor-pointer items-center justify-between gap-1 rounded-sm px-3 text-[15px] font-bold", id === value ? "bg-primary text-on-primary" : "text-ink hover:bg-primary-soft focus:bg-primary-soft")}>
+              className={cx("flex h-10 cursor-pointer items-center justify-between gap-1 rounded-sm px-3 text-[0.9375rem] font-bold", id === value ? "bg-primary text-on-primary" : "text-ink hover:bg-primary-soft focus:bg-primary-soft")}>
               {translateLangs[id].name}
               {id === value && <Icon name="check" size={16} strokeWidth={2.75} />}
             </li>

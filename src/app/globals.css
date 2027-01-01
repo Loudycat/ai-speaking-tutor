@@ -460,6 +460,12 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
+  /* Text size in Settings. Sizes are in rem, so text and the space around it grow together. */
+  html[data-text="large"] { font-size: 112.5%; }
+  html[data-text="larger"] { font-size: 125%; }
+  /* Bars with no room to grow (the phone's top bar and tabs, the day's numbers) stay as they are. */
+  html[data-text="large"] .steady { zoom: calc(1 / 1.125); }
+  html[data-text="larger"] .steady { zoom: 0.8; }
 
   body {
     min-height: 100dvh;

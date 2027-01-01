@@ -236,7 +236,7 @@ function End({ letters, missed, voice, top, onMore, onExit }: { letters: string[
             <button type="button" onClick={() => voice.say("maya", soundOf(k), { slow: true, aside: true })} className={cx("flex w-full flex-col items-center rounded-[20px] px-2 py-2.5", missed.includes(k) ? "bg-warning-soft" : "bg-success-soft")}>
               <span lang="ja" className="text-4xl leading-tight whitespace-nowrap">{k}</span>
               <b>{readingOf(k)}</b>
-              <span className="text-[15px] leading-tight text-ink-muted">{STAND[stats[k]?.level ?? 0]}</span>
+              <span className="text-[0.9375rem] leading-tight text-ink-muted">{STAND[stats[k]?.level ?? 0]}</span>
             </button>
           </li>
         ))}

@@ -52,6 +52,12 @@ export type Saved = {
   dailyGoal: number;
   onboarded: boolean;
   sounds: boolean;
+  /** How fast the characters talk (see speak.ts). */
+  voiceSpeed: VoiceSpeed;
+  /** Speaking exercises are off until the learner turns them back on (an hour's pause is in speakingPause.ts). */
+  speakingOff: boolean;
+  /** Whether the tutor may keep small facts about the learner (see memory.ts). */
+  remember: boolean;
   updatedAt: number;
   /* streak kindness: a freeze covers a missed day, a rest day is skipped, pause holds the streak */
   freezes: number;           // automatic streak freezes in hand (max MAX_FREEZES)
@@ -65,6 +71,8 @@ export type Saved = {
   /** Trophies earned (see achievements.ts): key -> the day first earned. Only grows; kept through a reset, synced with the rest of this document. */
   earned: Record<string, string>;
 };
+
+export type VoiceSpeed = "normal" | "slower" | "slowest";
 
 export const MAX_FREEZES = 2;
 
@@ -85,6 +93,9 @@ export const initialSaved: Saved = {
   dailyGoal: 10,
   onboarded: false,
   sounds: true,
+  voiceSpeed: "normal",
+  speakingOff: false,
+  remember: true,
   updatedAt: 0,
   freezes: 1,
   restDay: -1,
@@ -413,7 +424,7 @@ export function getSounds() {
   return read().sounds;
 }
 
-export function setPrefs(p: Partial<Pick<Saved, "goal" | "dailyGoal" | "onboarded" | "sounds" | "restDay" | "showStreak">>) {
+export function setPrefs(p: Partial<Pick<Saved, "goal" | "dailyGoal" | "onboarded" | "sounds" | "voiceSpeed" | "speakingOff" | "remember" | "restDay" | "showStreak">>) {
   write({ ...read(), ...p });
 }
 
@@ -431,9 +442,14 @@ export function setPaused(on: boolean) {
   }
 }
 
+/** What "Start the course again" keeps: the trophies, and every choice made in Settings. */
+export const freshStart = (s: Saved): Saved => ({
+  ...initialSaved, earned: s.earned,
+  onboarded: s.onboarded, goal: s.goal, dailyGoal: s.dailyGoal, restDay: s.restDay, showStreak: s.showStreak,
+  sounds: s.sounds, voiceSpeed: s.voiceSpeed, speakingOff: s.speakingOff, remember: s.remember,
+});
 export function resetProgress() {
-  const s = read();
-  write({ ...initialSaved, onboarded: s.onboarded, restDay: s.restDay, showStreak: s.showStreak, earned: s.earned });
+  write(freshStart(read()));
 }
 
 /** Clear everything on this device (used on sign-out). */

@@ -10,7 +10,7 @@ import { useActiveCourse } from "@/lib/courseStore";
 import { listenMessage, useCanListen } from "@/lib/listen";
 import { useOnline } from "@/lib/online";
 import { useOpenPractice } from "@/lib/practiceClock";
-import { addToReview } from "@/lib/progressStore";
+import { addToReview, getCurrentSaved } from "@/lib/progressStore";
 import { sfx } from "@/lib/sfx";
 import { useSpeakingPause } from "@/lib/speakingPause";
 import { bareWord, isName, peopleIn, stepsOf, wordsIn } from "@/lib/storySteps";
@@ -274,7 +274,7 @@ function WholeStory({ story, onBack, voice, voiceOf, words, meaning, saved, onSa
 }) {
   const { glossary, meta } = useActiveCourse();
   const [now, setNow] = useState<number | null>(null);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(() => (getCurrentSaved().voiceSpeed === "normal" ? 1 : 0)); // starts where Settings says, then the buttons decide
   const [english, setEnglish] = useState(false);
   const [hidden, setHidden] = useState(false);
   const used = wordsIn(story.lines, glossary);

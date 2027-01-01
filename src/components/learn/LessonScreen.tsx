@@ -173,11 +173,11 @@ function Meanings({ answer, parts, note }: { answer: Phrase; parts: Phrase[]; no
       <p className="mt-2 text-lg leading-snug"><span lang={lang} className="font-bold">{answer.es}</span> = {answer.en}</p>
       {parts.length > 1 && (
         <>
-          <p className="mt-3 text-[15px] font-bold">Word by word</p>
+          <p className="mt-3 text-[0.9375rem] font-bold">Word by word</p>
           <ul>{parts.map((w) => <li key={w.es}><span lang={lang} className="font-bold">{w.es}</span> = {w.en}</li>)}</ul>
         </>
       )}
-      {note && <p className="mt-3 text-[15px]"><span className="font-bold">Good to know:</span> {note}</p>}
+      {note && <p className="mt-3 text-[0.9375rem]"><span className="font-bold">Good to know:</span> {note}</p>}
     </section>
   );
 }
@@ -338,7 +338,7 @@ function Practise({ c, unitId, idx, onProgress, onMissed, onDone }: { c: LessonC
           <>
             {why.answer.map((t) => <p key={t} className="font-bold text-pretty">{t}</p>)}
             {!asked && why.why.map((t) => <p key={t}>{t}</p>)}
-            {why.notes.map((t) => <p key={t} className={cx("mt-2 text-[15px]", inBox)}><span className="font-bold">Good to know:</span> {t}</p>)}
+            {why.notes.map((t) => <p key={t} className={cx("mt-2 text-[0.9375rem]", inBox)}><span className="font-bold">Good to know:</span> {t}</p>)}
           </>
         ) : !cur.retry && "You’ll get another try at the end.") || (res && (means || note) && (
           <>
@@ -356,7 +356,7 @@ function Practise({ c, unitId, idx, onProgress, onMissed, onDone }: { c: LessonC
           : <Button variant={toneButton[tone]} size="xl" onClick={() => goOn()} className="min-w-40">Continue</Button>}
       >
         {tag && (
-          <p className={cx("mb-2 w-fit rounded-[8px] px-2.5 py-1 text-[13px] font-bold tracking-wide uppercase", cur.retry ? "bg-warning-soft text-warning" : "bg-primary-soft text-accent-ink")}>{tag}</p>
+          <p className={cx("mb-2 w-fit rounded-[8px] px-2.5 py-1 text-[0.8125rem] font-bold tracking-wide uppercase", cur.retry ? "bg-warning-soft text-warning" : "bg-primary-soft text-accent-ink")}>{tag}</p>
         )}
         {cur.ex.t === "pick" && <Pick {...props} />}
         {cur.ex.t === "choose" && <Choose {...props} tip={learning || (unitId === 1 && idx === 0 && i === 0)} />}
@@ -540,7 +540,7 @@ function Answer({ ask, onProgress, onDone }: { ask: Ask; onProgress: (n: number)
       left={!finished && !paused && (
         <>
           <Button variant="secondary" size="xl" disabled={busy} onClick={onDone}>Skip</Button>
-          {mic && <CantSpeakButton className="max-sm:px-2 max-sm:text-[13px]" disabled={busy} onPaused={onDone} />}
+          {mic && <CantSpeakButton className="max-sm:px-2 max-sm:text-[0.8125rem]" disabled={busy} onPaused={onDone} />}
         </>
       )}
       // Narrower on phones: three buttons share the row, and the microphone above needs the space.

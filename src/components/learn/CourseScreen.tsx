@@ -343,7 +343,7 @@ function StatsBar() {
 
   return (
     <div ref={ref} className="relative">
-      <div className="flex min-h-11 items-center gap-2 whitespace-nowrap" role="group" aria-label="Your stats">
+      <div className="steady flex min-h-11 items-center gap-2 whitespace-nowrap" role="group" aria-label="Your stats">
         {today.showStreak && <span className="hidden lg:flex"><Stat open={open} setOpen={setOpen} k="streak" label={`${today.streak} day streak`}><Image src={today.practisedToday ? "/icons/flame-on.svg" : "/icons/flame-off.svg"} alt="" width={30} height={30} /> {today.streak} day{today.streak === 1 ? "" : "s"}</Stat></span>}
         <p className="hidden items-center gap-1.5 text-lg font-extrabold lg:flex"><ClayIcon name="mic" size={30} /> {today.minutes} of {today.goal} min</p>
         <Link href="/free-talk" className={cx(buttonClasses("secondary", "md"), "lg:max-xl:hidden xl:ml-1")}>Practice speaking</Link>
@@ -352,28 +352,28 @@ function StatsBar() {
 
       {open === "lang" && (
         <div className={pop} role="dialog" aria-label="My courses">
-          <p className="text-[13px] uppercase tracking-[0.08em] text-ink-muted">My courses</p>
+          <p className="text-[0.8125rem] uppercase tracking-[0.08em] text-ink-muted">My courses</p>
           <ul className="mt-3 grid gap-2">
             {COURSES.map(({ meta: c }) => (
               <li key={c.id}>
                 {c.id === course.id ? (
-                  <p className="flex items-center gap-3 rounded-xl bg-primary-soft p-3 ring-1 ring-primary"><FlagTile course={c.id} w={40} /><span className="min-w-0"><span className="block text-accent-ink">{c.language}</span><span lang={c.htmlLang} className="block text-[13px] font-bold text-ink-muted">{c.ownName}</span></span><Icon name="check" size={18} className="ml-auto text-accent-ink" strokeWidth={2.75} /><span className="sr-only">(current course)</span></p>
+                  <p className="flex items-center gap-3 rounded-xl bg-primary-soft p-3 ring-1 ring-primary"><FlagTile course={c.id} w={40} /><span className="min-w-0"><span className="block text-accent-ink">{c.language}</span><span lang={c.htmlLang} className="block text-[0.8125rem] font-bold text-ink-muted">{c.ownName}</span></span><Icon name="check" size={18} className="ml-auto text-accent-ink" strokeWidth={2.75} /><span className="sr-only">(current course)</span></p>
                 ) : (
                   <button type="button" onClick={() => { setCourse(c.id); setOpen(null); }} className="flex w-full items-center gap-3 rounded-xl p-3 text-left ring-1 ring-line transition-colors hover:bg-surface-2">
-                    <FlagTile course={c.id} w={40} /><span className="min-w-0"><span className="block">{c.language}</span><span lang={c.htmlLang} className="block text-[13px] font-bold text-ink-muted">{c.ownName}</span></span>
+                    <FlagTile course={c.id} w={40} /><span className="min-w-0"><span className="block">{c.language}</span><span lang={c.htmlLang} className="block text-[0.8125rem] font-bold text-ink-muted">{c.ownName}</span></span>
                   </button>
                 )}
               </li>
             ))}
           </ul>
-          {COURSES.length > 1 && <p className="mt-2 text-[13px] text-ink-muted">Your progress in each course is kept separately.</p>}
+          {COURSES.length > 1 && <p className="mt-2 text-[0.8125rem] text-ink-muted">Your progress in each course is kept separately.</p>}
           {soon.length > 0 && (
             <>
-            <p className="mt-4 text-[13px] uppercase tracking-[0.08em] text-ink-muted">Coming soon</p>
+            <p className="mt-4 text-[0.8125rem] uppercase tracking-[0.08em] text-ink-muted">Coming soon</p>
             <ul className="mt-2 grid gap-2">
               {soon.map((p) => (
                 <li key={p.id} className="flex items-center gap-3 rounded-xl border-2 border-dashed border-line p-3 text-ink-muted">
-                  <FlagTile course={p.id} w={40} /><span>{p.language}</span><span lang={p.htmlLang} className="ml-auto text-[13px] font-bold">{p.ownName}</span>
+                  <FlagTile course={p.id} w={40} /><span>{p.language}</span><span lang={p.htmlLang} className="ml-auto text-[0.8125rem] font-bold">{p.ownName}</span>
                 </li>
               ))}
             </ul>

@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useAccount } from "@/lib/account";
 import { cx } from "@/lib/cx";
 import { SETTINGS_SECTIONS, sectionOfPath, settingsHref, type SettingsSectionId } from "@/lib/settingsRoutes";
+import { SECTION_ICONS } from "./icons";
 import { AppPage, Banner, SideIcon, SidePanel, sideFocus, sideRow } from "../ui";
-
-const ICONS: Record<SettingsSectionId, ComponentProps<typeof SideIcon>["name"]> = { account: "profile", learning: "book", reminders: "bell", sound: "headphones", appearance: "settings", memory: "smalltalk", progress: "chart" };
 
 /** Back to the page the learner came from, or to the course when Settings was opened directly. */
 function BackButton({ className }: { className?: string }) {
@@ -37,7 +36,7 @@ function SettingsSidebar({ active }: { active: SettingsSectionId | null }) {
         {SETTINGS_SECTIONS.map((s) => (
           // Replaces the address, so Back leaves Settings instead of stepping through its sections.
           <Link key={s.id} href={settingsHref(s.id)} replace aria-current={s.id === active ? "page" : undefined} className={sideRow(s.id === active)}>
-            <SideIcon name={ICONS[s.id]} /> {s.label}
+            <SideIcon name={SECTION_ICONS[s.id]} /> {s.label}
           </Link>
         ))}
       </nav>
@@ -59,7 +58,9 @@ export function SettingsShell({ children }: { children: ReactNode }) {
   return (
     <AppPage current="settings" wide side={<SettingsSidebar active={active} />}>
       {!current && <BackButton className="mb-3 -ml-2 h-11 rounded-xl pr-3 pl-1 text-accent-ink hover:bg-surface-2 lg:hidden" />}
-      <div className={cx(active && "max-lg:hidden")}>
+      {/* On a phone the list itself comes first, without the banner. */}
+      {!current && <h1 className="font-display text-3xl lg:hidden">Settings</h1>}
+      <div className="max-lg:hidden">
         <Banner title="Make it yours" kind="maya" note={signedIn ? "Changes save as you make them, to your account." : "Changes save as you make them, on this device."} />
       </div>
       {current && (

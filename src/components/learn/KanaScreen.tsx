@@ -112,7 +112,7 @@ function Kana({ practice }: { practice?: KanaStep["script"] }) {
                 <li key={i}>
                   <button type="button" data-kana={k} onClick={() => tap(k)} className={cx("relative flex w-full scroll-my-24 flex-col items-center rounded-[16px] border-2 pt-1.5 pb-1 transition-colors duration-fast", picked === k ? "border-primary bg-primary text-on-primary" : mine.includes(k) ? "border-transparent bg-[var(--color-pastel-butter)] hover:border-primary" : "border-line bg-surface hover:border-primary")}>
                     <span lang="ja" className="text-[1.7rem] leading-tight whitespace-nowrap">{k}</span>
-                    <span className={cx("text-[15px] leading-tight", picked !== k && "text-ink-muted")}>{readingOf(k)}</span>
+                    <span className={cx("text-[0.9375rem] leading-tight", picked !== k && "text-ink-muted")}>{readingOf(k)}</span>
                     {isKnown(stats[k]) && <span className={cx("absolute top-1 right-1", picked !== k && "text-success")}><Icon name="check" size={14} strokeWidth={3.5} label="You know this one" /></span>}
                   </button>
                 </li>

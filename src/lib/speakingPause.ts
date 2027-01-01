@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { setPrefs, useSaved } from "@/lib/progressStore";
 
 /*
  * "Can't speak now": turns the microphone items off for an hour on this
@@ -8,6 +9,10 @@ import { useSyncExternalStore } from "react";
  * cards show the answer instead, and the checkpoint takes typed answers.
  * Kept on this device only, on purpose: being somewhere quiet here shouldn't
  * silence another device.
+ *
+ * Settings can also turn speaking off until further notice, for a learner who
+ * can't or doesn't want to speak. That choice is saved with their progress, so
+ * it follows them. Every screen treats the two the same.
  */
 
 const KEY = "loudycat-speaking-paused-until";
@@ -40,16 +45,20 @@ export function pauseSpeaking(minutes = PAUSE_MINUTES) {
   emit();
 }
 
+/** Turns speaking back on, whichever way it was turned off. */
 export function resumeSpeaking() {
+  setPrefs({ speakingOff: false });
   try { localStorage.removeItem(KEY); } catch { /* private mode */ }
   emit();
 }
 
-/** Whether speaking is paused right now, and until when (as a time like "4:15 PM"). */
+/** Whether speaking is off right now: `off` until turned back on, or else until `untilLabel` (a time like "4:15 PM"). */
 export function useSpeakingPause() {
   const until = useSyncExternalStore(subscribe, snapshot, () => 0);
+  const off = useSaved().speakingOff;
   return {
-    paused: until > 0,
+    paused: off || until > 0,
+    off,
     untilLabel: until ? new Date(until).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "",
     pause: () => pauseSpeaking(),
     resume: resumeSpeaking,

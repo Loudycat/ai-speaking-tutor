@@ -38,9 +38,13 @@ export function createHtmlAttributeStore<T extends string>(options: {
   return { get, set, subscribe, getServerSnapshot: () => fallback };
 }
 
+export const TEXT_SIZES = ["normal", "large", "larger"] as const;
+export type TextSize = (typeof TEXT_SIZES)[number];
+
 /** Keys shared with the inline pre-hydration script in layout.tsx. */
 export const STORAGE_KEYS = {
   theme: "st-theme",
   locale: "st-locale",
   sidebar: "st-sidebar",
+  textSize: "st-text",
 } as const;

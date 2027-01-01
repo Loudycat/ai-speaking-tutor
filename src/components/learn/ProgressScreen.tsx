@@ -53,7 +53,7 @@ export function ProgressScreen() {
           <span className="block text-2xl leading-tight lg:text-4xl">minute{weekMinutes === 1 ? "" : "s"} this week</span>
         </h1>
         <p className="mt-2 text-pretty lg:text-xl">{praise}{done.length ? `You can now do ${done.length} thing${done.length > 1 ? "s" : ""} in ${meta.language}.` : "Every minute counts."}</p>
-        <ul aria-label="Minutes each day" className="mt-4 flex h-28 items-end gap-1.5 sm:gap-3 lg:mt-6 lg:h-36 short:lg:mt-4 short:lg:h-28">
+        <ul aria-label="Minutes each day" className="steady mt-4 flex h-28 items-end gap-1.5 sm:gap-3 lg:mt-6 lg:h-36 short:lg:mt-4 short:lg:h-28">
           {p.minutesByDay.map((d) => (
             <li key={d.d} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
               <span className="text-sm font-bold">{wholeMinutes(d.m)}</span>

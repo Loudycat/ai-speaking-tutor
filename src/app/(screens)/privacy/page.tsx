@@ -23,7 +23,7 @@ export default function Page() {
         <ul>
           <li><strong>Account:</strong> your name and email, and how you sign in (email and password, or Google). Passwords are stored only as secure hashes.</li>
           <li><strong>Learning progress:</strong> lessons, streak, review phrases, checkpoint results, stories, sounds you practised, and free-talk summaries.</li>
-          <li><strong>What Maya remembers:</strong> a few short facts you mention (like “has a dog”), so she can ask about them. You can delete them in Settings.</li>
+          <li><strong>What Maya remembers:</strong> a few short facts you mention (like “has a dog”), so she can ask about them. You can delete them, or turn this off, in Settings.</li>
           <li><strong>Friends and reminders</strong> if you use them, including your device’s push address for reminders.</li>
           <li><strong>Where you found us:</strong> when you make an account, one word for the place you first came from, like “Google”, “TikTok” or “a friend”. Not the page you were on.</li>
           <li><strong>Usage counts:</strong> how many AI and speaking checks you used each day, to keep the service fair. For guests this is tied to a one-way code made from the internet address, not the address itself.</li>
@@ -64,7 +64,7 @@ export default function Page() {
         <ul>
           <li><strong>Download:</strong> Settings → Account → Download my data gives you a file with everything we store about you.</li>
           <li><strong>Delete:</strong> Settings → Account → Delete my account removes your account and all its data straight away. Our admin log keeps only a note that an account was deleted, without your email.</li>
-          <li><strong>Forget facts:</strong> Settings → What Maya remembers.</li>
+          <li><strong>Forget facts:</strong> Settings → Memory. You can also turn remembering off there.</li>
         </ul>
       </section>
 
