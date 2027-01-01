@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "audio": "tsx --env-file=.env.local scripts/make-audio.mjs",
     "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "admin:confirm": "node --env-file=.env.local scripts/confirm-admin.mjs",
     "polar:setup": "node --env-file=.env.local scripts/setup-polar.mjs",
     "content:draft": "tsx --env-file=.env.local scripts/draft-unit.mts",
     "content:stories": "tsx --env-file=.env.local scripts/draft-stories.mts",

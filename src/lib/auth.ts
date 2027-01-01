@@ -35,7 +35,10 @@ export const auth = betterAuth({
     resetPasswordTokenExpiresIn: 3600,
     ...(canEmail && {
       sendResetPassword: ({ user, token }) => sendReset(user, token),
-      onPasswordReset: async ({ user }) => { after(() => sendPasswordChanged(user.email).catch((e: Error) => console.error("password changed email:", e.message))); },
+      onPasswordReset: async ({ user }) => {
+        // The link was in their inbox, so the address is theirs. Google sign-in and the admin console ask for that.
+        await pool.query(`update "user" set "emailVerified" = true where "id" = $1 and "email" = $2`, [user.id, user.email]);
+        after(() => sendPasswordChanged(user.email).catch((e: Error) => console.error("password changed email:", e.message))); },
     }),
   },
   ...(canEmail && { emailVerification: { sendVerificationEmail: ({ user, token }) => sendEmailChange(user.id, token) } }),
@@ -60,7 +63,7 @@ export const auth = betterAuth({
         },
       }
     : {},
-  // Someone who signed up with email can later use "Continue with Google" for the same address.
+  // Someone who signed up with email can later use "Continue with Google" for the same address, once it is confirmed (by a password reset).
   account: { accountLinking: { enabled: true, trustedProviders: ["google"] } },
   trustedOrigins,
 });

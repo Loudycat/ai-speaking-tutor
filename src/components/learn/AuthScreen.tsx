@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { authClient } from "@/lib/auth-client";
 import { cx } from "@/lib/cx";
@@ -26,6 +26,8 @@ function GoogleG() {
   );
 }
 
+const noop = () => () => {};
+
 /** Sign up or sign in with email and password, or with Google. A guest's progress is kept and moves to the account. */
 export function AuthScreen({ mode, google = false, canReset = false }: { mode: "sign-up" | "sign-in"; google?: boolean; /** Reset emails can be sent. */ canReset?: boolean }) {
   const router = useRouter();
@@ -35,6 +37,8 @@ export function AuthScreen({ mode, google = false, canReset = false }: { mode: "
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const up = mode === "sign-up";
+  const cameBack = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get("error"), () => null);
+  const shown = error ?? (cameBack === "account_not_linked" ? `That address already has an account with a password. Sign in with the password${canReset ? ", or reset it once to use Google as well" : ""}.` : cameBack ? "Google sign-in didn’t work. Try again, or use your email." : null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,7 +94,7 @@ export function AuthScreen({ mode, google = false, canReset = false }: { mode: "
             {up && <span className="text-sm text-ink-muted">At least 8 characters.</span>}
           </label>
           {!up && canReset && <Link href="/forgot-password" className="inline-flex min-h-11 w-fit items-center font-bold text-accent-ink">Forgot your password?</Link>}
-          {error && <AuthError>{error}</AuthError>}
+          {shown && <AuthError>{shown}</AuthError>}
           <Button type="submit" size="xl" fullWidth disabled={busy} className="mt-2">{busy ? "One moment…" : up ? "Create account" : "Sign in"}</Button>
         </form>
         <p className="mt-5 text-center text-ink-muted">

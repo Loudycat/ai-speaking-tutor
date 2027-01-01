@@ -88,6 +88,16 @@ copies it into the database whenever Polar's webhook says something changed. Pol
 an API version after about nine months, so `VERSION` in
 [`src/lib/polar.ts`](src/lib/polar.ts) has to move on now and then.
 
+**Admins:** the console at `/admin` opens for the addresses in `ADMIN_EMAILS`, and those
+added in its Settings. The address must also be confirmed, since anyone can sign up with
+someone else's. It is when the admin signed up with Google, or reset their password by email.
+While the site can't send emails, confirm it by hand. This shows the account first:
+
+```bash
+npm run admin:confirm -- someone@example.com          # changes nothing
+npm run admin:confirm -- someone@example.com --yes    # once you're sure it's their account
+```
+
 **Email (Resend):** learners can reset a forgotten password and change their email once
 emails can be sent. Until then, neither is offered. To switch it on:
 

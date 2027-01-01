@@ -1,9 +1,10 @@
 import { cookies, headers } from "next/headers";
 import { DEFAULT_COURSE, isOpenCourse, type CourseId } from "@/lib/course";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { io } from "next/cache";
 import { auth } from "@/lib/auth";
 import { loadSettings, settings } from "@/lib/settings";
+import { adminAccess } from "./accessRule";
 
 /** Owners: the emails in ADMIN_EMAILS. They can't be removed from the console. */
 export const ownerEmails = () => (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -14,18 +15,25 @@ export async function adminEmails(): Promise<string[]> {
   return [...new Set([...ownerEmails(), ...settings().extraAdmins])];
 }
 
-/** The signed-in admin, or null. */
-export async function currentAdmin() {
+/** Who is signed in, and whether the console is open to them (see accessRule.ts). */
+export async function accessNow() {
   await io(); // the settings check reads the clock, so render this at request time
   const [session, admins] = await Promise.all([auth.api.getSession({ headers: await headers() }), adminEmails()]);
-  return session && admins.includes(session.user.email.toLowerCase()) ? session.user : null;
+  return { user: session?.user ?? null, access: adminAccess(session?.user, admins) };
 }
 
-/** The signed-in admin, or a 404 for everyone else. */
+/** The signed-in admin, or null. */
+export async function currentAdmin() {
+  const { user, access } = await accessNow();
+  return access === "yes" ? user : null;
+}
+
+/** The signed-in admin. One whose address isn't confirmed is sent to do that; everyone else gets a 404. */
 export async function requireAdmin() {
-  const me = await currentAdmin();
-  if (!me) notFound();
-  return me;
+  const { user, access } = await accessNow();
+  if (access === "unconfirmed") redirect("/confirm-admin");
+  if (access !== "yes" || !user) notFound();
+  return user;
 }
 
 export const RANGES = [7, 30, 90] as const;
