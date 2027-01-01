@@ -24,8 +24,7 @@ npm run dev          # http://localhost:3000
 **Setup** (once):
 
 1. `.env` needs `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`.
-2. Create the tables: run `better-auth_migrations/*.sql`, then
-   `db/progress.sql`, against the database.
+2. Create the tables: `npm run db:migrate`.
 3. The translator calls Claude: set `ANTHROPIC_API_KEY` in `.env` (or run
    `ant auth login` on your own machine). Without it, everything else works
    and the translator says it isn't set up.
@@ -87,6 +86,18 @@ What a learner pays is decided by Polar: [`src/lib/billing.ts`](src/lib/billing.
 copies it into the database whenever Polar's webhook says something changed. Polar retires
 an API version after about nine months, so `VERSION` in
 [`src/lib/polar.ts`](src/lib/polar.ts) has to move on now and then.
+
+**Is the live site ready?** This tries it like a visitor, then asks the site which settings are
+there and whether each key works, and says what to do about the rest:
+
+```bash
+npm run launch:check -- https://your-site.com
+```
+
+It makes no accounts, sends nothing and costs nothing. The second part needs the same
+`CRON_SECRET` in Vercel and in `.env.local`. After changing anything in Vercel, redeploy
+before you run it again. A new database needs its tables first: put its address in
+`DATABASE_URL` in `.env.local`, run `npm run db:migrate`, then put the old address back.
 
 **Admins:** the console at `/admin` opens for the addresses in `ADMIN_EMAILS`, and those
 added in its Settings. The address must also be confirmed, since anyone can sign up with

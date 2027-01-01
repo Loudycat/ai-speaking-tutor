@@ -1,6 +1,7 @@
 import { clientAddress, rateLimiter } from "@/lib/rateLimit";
 import { COURSES } from "@/lib/course";
 import { logCall } from "@/lib/aiLog";
+import { LISTEN_MODEL as MODEL } from "@/lib/aiModels";
 import { aiGate } from "@/lib/usage";
 
 /*
@@ -14,7 +15,6 @@ import { aiGate } from "@/lib/usage";
  */
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
-const MODEL = "gemini-transcribe-1";
 /** Every course's language, so a new course can be spoken in the moment it opens. */
 const LANGS = new Set<string>(COURSES.map((c) => c.meta.locale));
 /** US dollars a minute: $0.0019 for the audio and $0.0013 for the text it gives back. */

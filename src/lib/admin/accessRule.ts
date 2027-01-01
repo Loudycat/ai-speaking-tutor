@@ -6,3 +6,6 @@ export function adminAccess(user: { email: string; emailVerified: boolean } | nu
   if (!user || !admins.includes(user.email.trim().toLowerCase())) return "no";
   return user.emailVerified === true ? "yes" : "unconfirmed";
 }
+
+/** Owners: the emails in ADMIN_EMAILS. They can't be removed from the console. */
+export const ownerEmails = () => (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);

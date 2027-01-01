@@ -1,6 +1,7 @@
 /*
  * Database migrations: runs each .sql file once, in order, and records it in
- * "schemaMigration". Order: better-auth_migrations/*.sql, then db/*.sql (by name).
+ * "schemaMigration". Order: better-auth_migrations/*.sql, then the files in db/
+ * without a date (they make the first tables), then the dated ones, oldest first.
  * New changes go in a NEW file in db/ (e.g. db/2027-01-10-add-x.sql); never edit
  * one that has been applied (the checksum check will flag it).
  *
@@ -9,23 +10,20 @@
  *   npm run db:migrate -- --baseline   record every file as applied WITHOUT running it
  *                                      (once, for a database set up by hand before this)
  *
- * Reads DATABASE_URL (npm script loads .env.local).
+ * Reads DATABASE_URL (the npm script loads .env and .env.local; a value set in the shell comes first).
  */
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { migrationFiles } from "./migrationFiles.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
 const mode = args.has("--status") ? "status" : args.has("--baseline") ? "baseline" : "apply";
 
-const dirs = ["better-auth_migrations", "db"];
-const files = dirs.flatMap((d) => {
-  const dir = join(root, d);
-  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".sql")).sort().map((f) => ({ name: `${d}/${f}`, path: join(dir, f) })) : [];
-});
+const files = migrationFiles(root);
 
 if (!process.env.DATABASE_URL) { console.error("DATABASE_URL is not set."); process.exit(1); }
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
@@ -64,6 +62,7 @@ try {
     } catch (e) {
       await client.query("rollback").catch(() => {});
       console.error(`  ✕ ${f.name}  failed: ${e.message}`);
+      if (e.code === "42P07") console.error("    These tables were made by hand. Run npm run db:migrate -- --baseline once, then npm run db:migrate again.");
       process.exitCode = 1;
       break;
     }
